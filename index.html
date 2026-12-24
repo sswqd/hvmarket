@@ -224,6 +224,7 @@ body.busy, body.busy button{cursor:progress}
 .star:hover{color:var(--warn)}.star.on{color:#D9A400}html[data-theme=dark] .star.on{color:#E8C04A}.star.big{font-size:20px;padding:0 6px}
 .rowact{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 th.ck,td.ck{width:28px;padding-right:0;text-align:center}td.ck input,th.ck input{width:16px;height:16px;cursor:pointer;margin:0}
+.ssel-slot,.selbar-slot{display:contents}
 .selbar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;background:var(--panel-2);border-top:2px solid var(--accent);box-shadow:0 -4px 12px rgba(0,0,0,.12)}
 .selbar .grow{flex:1}
 .link.copyb{font-size:12px;margin-left:2px}
@@ -753,6 +754,7 @@ const T={zh:{
  ssel_sold:"標記已售出（{n} 件）",
  ssel_price:"改價（{n} 件）",
  ssel_wd:"下架（{n} 件）",
+ ssel_renew:"續期（{n} 件）",
  ssel_buyer:"勾選交易中的",
  bk_deal:"成交價",
  bk_price_now:"目前售價",
@@ -1203,6 +1205,7 @@ hans:{
  ssel_sold:"标记已售出（{n} 件）",
  ssel_price:"改价（{n} 件）",
  ssel_wd:"下架（{n} 件）",
+ ssel_renew:"续期（{n} 件）",
  ssel_buyer:"勾选交易中的",
  bk_deal:"成交价",
  bk_price_now:"目前售价",
@@ -1653,6 +1656,7 @@ en:{
  ssel_sold:"Mark {n} sold",
  ssel_price:"Change price ({n})",
  ssel_wd:"Withdraw {n}",
+ ssel_renew:"Renew {n}",
  ssel_buyer:"select their items in trade",
  bk_deal:"Final price",
  bk_price_now:"Price now",
@@ -2841,8 +2845,8 @@ function mineListHTML(){
 }
 function sellingListHTML(){
   const selling=mfApply(A.mine.selling);
-  const G={all:()=>true,available:l=>l.status==='available'||l.status==='expired',in_trade:l=>l.status==='in_trade',sold:l=>l.status==='sold',closed:l=>l.status==='withdrawn'||l.status==='archived'};
-  const chips=[['all','mine_all'],['available','st_available'],['in_trade','st_in_trade'],['sold','st_sold'],['closed','mine_closed']].map(([v,k])=>`<button class="chip ${UI.mineStatus===v?'on':''}" data-act="mine-status" data-v="${v}">${t(k)} ${selling.filter(G[v]).length}</button>`).join('');
+  const G={all:()=>true,available:l=>l.status==='available',expired:l=>l.status==='expired',in_trade:l=>l.status==='in_trade',sold:l=>l.status==='sold',closed:l=>l.status==='withdrawn'||l.status==='archived'};
+  const chips=[['all','mine_all'],['available','st_available'],['expired','st_expired'],['in_trade','st_in_trade'],['sold','st_sold'],['closed','mine_closed']].map(([v,k])=>`<button class="chip ${UI.mineStatus===v?'on':''}" data-act="mine-status" data-v="${v}">${t(k)} ${selling.filter(G[v]).length}</button>`).join('');
   let list=selling.filter(G[UI.mineStatus]||G.all);
   if(!UI.mf.sort)list=list.slice().sort((a,b)=>(MINE_RANK[a.status]-MINE_RANK[b.status])||(ts(b.created_at)-ts(a.created_at)));
   const shown=`<span class="muted small">${t('mf_shown',{n:list.length,m:A.mine.selling.length})}</span>`;
@@ -2868,13 +2872,15 @@ function buyerRows(list,rowHTML,cols){
 function movable(l){return l.status==='available'||l.status==='expired';}
 /* rows that can be ticked for a bulk action: for sale / expired (price, drafts, withdraw) and in trade (mark sold) */
 function pickable(l){return movable(l)||l.status==='in_trade';}
+/* rows the renew button applies to: expired, or for sale and in their last 7 days (as the single renew button) */
+function renewable(l){return l.status==='expired'||(l.status==='available'&&daysSince(l.renewed_at)>=EXPIRE_DAYS-7);}
 function sselRows(){return ((A.mine&&A.mine.selling)||[]).filter(l=>UI.ssel.has(l.id)&&pickable(l));}
 function sselLive(){const ok=new Set(((A.mine&&A.mine.selling)||[]).filter(pickable).map(l=>l.id));UI.ssel.forEach(id=>{if(!ok.has(id))UI.ssel.delete(id);});return UI.ssel.size;}
 function sselBarHTML(){
   const n=sselLive();if(!n)return '';
-  const rows=sselRows(),tr=rows.filter(l=>l.status==='in_trade').length,av=rows.filter(movable).length;
+  const rows=sselRows(),tr=rows.filter(l=>l.status==='in_trade').length,av=rows.filter(movable).length,rn=rows.filter(renewable).length;
   const B=(act,k,c,cls)=>`<button type="button" class="btn small ${cls||''}" data-act="${act}">${t(k,{n:c})}</button>`;
-  return `<div class="selbar" role="region" aria-label="${t('sel_bar')}"><b>${t('sel_n',{n})}</b><span class="grow"></span>${tr?B('ssel-sold','ssel_sold',tr,'primary'):''}${av?B('ssel-price','ssel_price',av)+B('ssel-draft','ssel_draft',av)+B('ssel-wd','ssel_wd',av,'danger'):''}<button type="button" class="btn small" data-act="ssel-clear">${t('sel_clear')}</button></div>`;
+  return `<div class="selbar" role="region" aria-label="${t('sel_bar')}"><b>${t('sel_n',{n})}</b><span class="grow"></span>${tr?B('ssel-sold','ssel_sold',tr,'primary'):''}${rn?B('ssel-renew','ssel_renew',rn,'primary'):''}${av?B('ssel-price','ssel_price',av)+B('ssel-draft','ssel_draft',av)+B('ssel-wd','ssel_wd',av,'danger'):''}<button type="button" class="btn small" data-act="ssel-clear">${t('sel_clear')}</button></div>`;
 }
 /* the item list shown in the bulk dialogs */
 function bulkNames(rows){const nm=rows.map(l=>qName(l));return `<ul class="hist">${nm.slice(0,8).map(x=>`<li><b>${x}</b></li>`).join('')}${nm.length>8?`<li class="muted">${t('and_more',{n:nm.length-8})}</li>`:''}</ul>`;}
@@ -2900,7 +2906,10 @@ function bulkPrices(){
 async function bulkRun(action,items,reason){
   closeModal();let r=null;
   /* the selection is cleared before the list reloads, so the boxes and the bar come back empty */
-  const ok=await act(async()=>{r=await api('hv_bulk',{p_action:action,p_items:items,p_reason:reason||null});UI.ssel.clear();});
+  const ok=await act(async()=>{
+    r={ok:0,fail:[]};
+    for(let i=0;i<items.length;i+=300){const x=await api('hv_bulk',{p_action:action,p_items:items.slice(i,i+300),p_reason:reason||null});r.ok+=x.ok||0;r.fail=r.fail.concat(x.fail||[]);}
+    UI.ssel.clear();});
   if(!ok||!r)return;
   const f=(r.fail||[]).length;
   toast(t('bulk_done',{n:r.ok})+(f?' '+t('bulk_fail',{n:f}):''),f>0);
@@ -3176,6 +3185,7 @@ const H={
   'ssel-sold'(){const rows=sselRows().filter(l=>l.status==='in_trade');if(rows.length)mBulkSold(rows);},
   'ssel-price'(){const rows=sselRows().filter(movable);if(rows.length)mBulkPrice(rows);},
   'ssel-wd'(){const rows=sselRows().filter(movable);if(rows.length)mBulkWithdraw(rows);},
+  'ssel-renew'(){const ids=sselRows().filter(renewable).map(l=>l.id);if(ids.length)bulkRun('renew',ids);},
   'bulk-sold-ok'(){const ps=bulkPrices();if(!ps)return;bulkRun('sold',ps.map(([id,p])=>[id,p]));},
   'bulk-price-ok'(){const ps=bulkPrices();if(!ps)return;const ch=ps.filter(([id,p,was])=>p!==was);if(!ch.length){toast(t('bpm_none'),true);return;}bulkRun('price',ch.map(([id,p])=>[id,p]));},
   'bulk-wd-ok'(){const ids=sselRows().filter(movable).map(l=>l.id),r=val('m-reason');if(ids.length)bulkRun('withdraw',ids,r);},
