@@ -64,7 +64,7 @@ a{color:var(--accent-tx,var(--accent))}
 .bellwrap{position:relative}
 .bell{position:relative;display:inline-flex;align-items:center}
 .bell .badge{position:absolute;top:-7px;right:-8px;background:var(--bad);color:#fff;border-radius:9px;font-size:10px;padding:0 5px;line-height:16px;font-weight:700}
-.dropdown{position:absolute;right:0;top:calc(100% + 6px);width:min(360px,92vw);max-height:440px;overflow:auto;z-index:40;background:var(--panel);border:1px solid var(--accent);border-radius:3px;box-shadow:0 8px 24px rgba(40,20,10,.25)}
+.dropdown{position:absolute;right:0;top:calc(100% + 6px);width:min(360px,92vw);max-height:min(440px,70vh);overflow:auto;z-index:40;background:var(--panel);border:1px solid var(--accent);border-radius:3px;box-shadow:0 8px 24px rgba(40,20,10,.25)}
 .dd-h{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);font-weight:700;color:var(--accent-tx,var(--accent))}
 .nitem{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 10px;font:inherit;cursor:pointer;color:var(--ink)}
 .nitem:hover{background:var(--panel-2)}
@@ -2123,7 +2123,17 @@ function renderHeader(){
   $('#hdr').innerHTML=`<div class="wrap hrow"><div class="brand"><a href="#market">${t('brand')}</a><span class="sub">${t('site_sub')}</span></div>
   <nav class="nav">${nav.map(([v,k])=>`<a class="navbtn ${UI.view===v?'on':''}" href="#${v}">${t(k)}</a>`).join('')}</nav>
   <div class="hright">${right}</div></div>`;
+  placeNotif();
 }
+/* keep the notification list on screen: it hangs below the bell, moved sideways so it never runs past
+   either edge (on phones, or with large system fonts, the bell can wrap to the left side of the header) */
+function placeNotif(){
+  const d=$('.dropdown'),w=$('.bellwrap'),b=$('.bell');if(!d||!w||!b)return;
+  const W=document.documentElement.clientWidth,dw=Math.min(360,W-16),br=b.getBoundingClientRect();
+  const L=Math.max(8,Math.min(br.right-dw,W-dw-8));
+  d.style.width=dw+'px';d.style.right='auto';d.style.left=(L-w.getBoundingClientRect().left)+'px';
+}
+window.addEventListener('resize',placeNotif);
 function renderBanner(){
   const u=A.me,b=$('#banner');
   if(!CFG.url||!CFG.key)b.innerHTML=`<div class="wrap"><div class="notice bad">${t('E_CFG')}</div></div>`;
