@@ -126,6 +126,11 @@ td .sub{font-size:11px;color:var(--muted)}
 .pill.sold,.pill.done{background:var(--info-bg);color:var(--accent-tx,var(--accent))}
 .pill.withdrawn,.pill.archived,.pill.expired,.pill.cancelled{background:#E0DBCF;color:var(--muted)}
 .pill.bad{background:var(--bad-bg);color:var(--bad-tx,var(--bad))}
+.pill.ot{background:var(--bad);color:#fff}
+.bids-t tr.ob td{background:var(--bad-bg)}
+.bids-t .mymax-m,.bids-t .left-m{display:none}
+@media (max-width:640px){.bids-t th:nth-child(3),.bids-t td:nth-child(3),.bids-t th:nth-child(5),.bids-t td:nth-child(5),.bids-t th:nth-child(6),.bids-t td:nth-child(6){display:none}.bids-t .mymax-m,.bids-t .left-m{display:block}.bids-t .left-m{margin-top:4px}}
+.auc-ob{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pill.lame{background:var(--warn-bg);color:var(--warn);margin-left:2px}
 .rollin{width:58px;text-align:right}
 .wb{display:inline-block;font-size:10px;font-weight:700;border:1px solid var(--line);border-radius:2px;padding:0 4px;color:var(--muted);vertical-align:1px}
@@ -1065,8 +1070,8 @@ const T={zh:{
  auc_sub:"主世界對名裝備 · 週一到週五上架，週六、週日競價",
  auc_tw:"（台灣 {t}）",
  auc_ph_listing:"<b>預展中</b>：這週的拍品 {when} 開始競價，還有 {cd}。現在可以上架拍品，也可以先加最愛。",
- auc_ph_bidding:"<b>競價中</b>：{when} 結束，還有 {cd}。最後 15 分鐘內有人出價，那件就延長 5 分鐘。",
- auc_ph_overtime:"<b>延長中</b>：還有 {n} 件拍品因為最後幾分鐘有人出價而延長，其餘已結標。",
+ auc_ph_bidding:"<b>競價中</b>：{when} 結束，還有 {cd}。最後 15 分鐘內有人出價，那件延長 10 分鐘；過了結束時間進入加長賽，每次出價都重新倒數 10 分鐘。",
+ auc_ph_overtime:"<b>加長賽</b>：還有 {n} 件拍品因為最後有人出價還在進行，每次出價都會重新倒數 10 分鐘；其餘已結標。",
  auc_ph_closed:"<b>本週拍賣已結束</b>：下次上架從 {when} 開始（還有 {cd}）。",
  auc_tab_lots:"本週拍品",
  auc_tab_mine:"我的拍賣",
@@ -1084,7 +1089,26 @@ const T={zh:{
  auc_cd_h:"{h} 小時 {m} 分",
  auc_starts_in:"開始競價還有",
  auc_ext_n:"已延長 {n} 次",
- auc_ext_n_long:"最後幾分鐘有人出價，已延長 {n} 次（每次 5 分鐘）。",
+ auc_ot:"加長賽",
+ auc_ot_hint:"每次有人出價，結束時間就重新倒數 10 分鐘。",
+ auc_tab_bids:"我的出價",
+ auc_bids_sum:"這週出價 {n} 件：領先 {a} 件、被超標 {b} 件。",
+ auc_bids_none:"你這週還沒有出價。到「本週拍品」點一件拍品就能出價。",
+ auc_bids_hint:"頁面會自動更新，最後 15 分鐘和加長賽期間每 5 秒一次；被超標時會跳出提示。",
+ auc_bids_sum_end:"這週出價 {n} 件，競價已結束。",
+ auc_col_mymax:"我的上限",
+ auc_bid_again:"再出價",
+ auc_view:"查看",
+ auc_go_trades:"到我的交易",
+ auc_st_lost:"未得標",
+ auc_won_sum:"你這週得標 {n} 件，合計 {p} C。賣家會用 MoogleMail 以 CoD 寄給你，付款就完成；這些交易在「我的交易」裡。",
+ auc_bids_last:"上週的出價",
+ auc_outbid_toast:"你在 {item} 被超標了，目前 {p} C。",
+ auc_outbid_toast_n:"你有 {n} 件拍品被超標了。",
+ auc_outbid_note:"你有 {n} 件拍品被超標。",
+ auc_outbid_go:"查看我的出價",
+ auc_title_outbid:"被超標 {n}",
+ auc_ext_n_long:"最後有人出價，已延長 {n} 次。",
  auc_yours:"你的拍品",
  auc_me:"你",
  auc_st_won:"你得標",
@@ -1173,7 +1197,7 @@ const T={zh:{
  auc_rules_list:"拍賣對名清單",
  auc_rules_list_hint:"符合任一條就可以上拍：品質要對、名稱要符合那條的條件（同一區的選項任一符合即可，不同區都要符合），有等級範圍的等級要在範圍內，有 ROLL 下限的 ROLL 也要達到。寫「任何名稱」的，代表那個品質的裝備名稱都可以。",
  auc_rules_none:"管理員還沒設定拍賣對名清單，暫時不能上拍。",
- auc_rules_html:"<ul class=\"rules\"><li><b>時間（台灣時間）</b>：每週一 00:00 到週五 23:59 上架，週六 00:00 到週日 22:00 競價。網站會用你裝置的時區顯示時間。</li><li><b>拍品</b>：只收主世界、符合下方對名清單的裝備（清單寫明品質、名稱條件，以及等級範圍或 ROLL 下限，例如 L 要名稱對、無雙則全部都可以）；每人每週最多上拍 4 件。同一件裝備不能同時在市場上架。</li><li><b>出價</b>：起標價由賣家自訂，最低 50k。第一標可以直接出起標價，之後每次至少要比目前價格多 5%（無條件進位到整 k）。</li><li><b>代理出價</b>：你輸入的是你的最高出價。系統只會出到剛好領先的價格，有人出價時再自動往上加，最多到你的上限。上限一樣時，先出價的人領先。上限不會公開。</li><li><b>防燒秒</b>：最後 15 分鐘內有人出價，那件拍品就延長 5 分鐘。每件分開算；系統自動代理回標不另外延長。</li><li><b>不能反悔</b>：出價不能取消或調低，真的按錯請聯絡管理員。週六開始競價後，賣家也不能修改或撤下拍品。</li><li><b>結標</b>：得標的拍品會變成「交易中」，賣家在 3 天內用 MoogleMail 以 CoD 寄給得標者，付款即完成。沒人出價會自動退回賣家的未上架區。</li><li><b>跑單</b>：得標者放棄或沒有回應會留下紀錄，管理員可以停用他的拍賣權限；賣家可以用次高出價者出過的最高價轉給對方。</li><li><b>隱私</b>：出價紀錄公開，但名字會打碼；賣家在結標後才看得到得標者。</li></ul>",
+ auc_rules_html:"<ul class=\"rules\"><li><b>時間（台灣時間）</b>：每週一 00:00 到週五 23:59 上架，週六 00:00 到週日 22:00 競價。網站會用你裝置的時區顯示時間。</li><li><b>拍品</b>：只收主世界、符合下方對名清單的裝備（清單寫明品質、名稱條件，以及等級範圍或 ROLL 下限，例如 L 要名稱對、無雙則全部都可以）；每人每週最多上拍 4 件。同一件裝備不能同時在市場上架。</li><li><b>出價</b>：起標價由賣家自訂，最低 50k。第一標可以直接出起標價，之後每次至少要比目前價格多 5%（無條件進位到整 k）。</li><li><b>代理出價</b>：你輸入的是你的最高出價。系統只會出到剛好領先的價格，有人出價時再自動往上加，最多到你的上限。上限一樣時，先出價的人領先。上限不會公開。</li><li><b>防燒秒</b>：最後 15 分鐘內（週日 21:45～22:00）有人出價，那件拍品改到 22:10 結束；22:00 前再有人出價，不會再延長。過了 22:00 進入加長賽，每次有人出價，結束時間就重新倒數 10 分鐘（例如 22:02 出價，就改到 22:12 結束）。每件分開算；出價包括第一次設定代理上限，系統替別人自動跟上的價和領先者自己調高上限都不算。</li><li><b>不能反悔</b>：出價不能取消或調低，真的按錯請聯絡管理員。週六開始競價後，賣家也不能修改或撤下拍品。</li><li><b>結標</b>：得標的拍品會變成「交易中」，賣家在 3 天內用 MoogleMail 以 CoD 寄給得標者，付款即完成。沒人出價會自動退回賣家的未上架區。</li><li><b>跑單</b>：得標者放棄或沒有回應會留下紀錄，管理員可以停用他的拍賣權限；賣家可以用次高出價者出過的最高價轉給對方。</li><li><b>隱私</b>：出價紀錄公開，但名字會打碼；賣家在結標後才看得到得標者。</li></ul>",
  E_AUC_NOT_YET:"還沒開始競價（每週六 00:00 台灣時間開始）。",
  E_AUC_ENDED:"這件拍品已經結標了。",
  E_AUC_CLOSED:"現在不是上架時間（每週一 00:00 到週五 23:59，台灣時間）。",
@@ -1777,8 +1801,8 @@ hans:{
  auc_sub:"主世界对名装备 · 周一到周五上架，周六、周日竞价",
  auc_tw:"（台湾 {t}）",
  auc_ph_listing:"<b>预展中</b>：这周的拍品 {when} 开始竞价，还有 {cd}。现在可以上架拍品，也可以先加最爱。",
- auc_ph_bidding:"<b>竞价中</b>：{when} 结束，还有 {cd}。最后 15 分钟内有人出价，那件就延长 5 分钟。",
- auc_ph_overtime:"<b>延长中</b>：还有 {n} 件拍品因为最后几分钟有人出价而延长，其余已结标。",
+ auc_ph_bidding:"<b>竞价中</b>：{when} 结束，还有 {cd}。最后 15 分钟内有人出价，那件延长 10 分钟；过了结束时间进入加时赛，每次出价都重新倒数 10 分钟。",
+ auc_ph_overtime:"<b>加时赛</b>：还有 {n} 件拍品因为最后有人出价还在进行，每次出价都会重新倒数 10 分钟；其余已结标。",
  auc_ph_closed:"<b>本周拍卖已结束</b>：下次上架从 {when} 开始（还有 {cd}）。",
  auc_tab_lots:"本周拍品",
  auc_tab_mine:"我的拍卖",
@@ -1796,7 +1820,26 @@ hans:{
  auc_cd_h:"{h} 小时 {m} 分",
  auc_starts_in:"开始竞价还有",
  auc_ext_n:"已延长 {n} 次",
- auc_ext_n_long:"最后几分钟有人出价，已延长 {n} 次（每次 5 分钟）。",
+ auc_ot:"加时赛",
+ auc_ot_hint:"每次有人出价，结束时间就重新倒数 10 分钟。",
+ auc_tab_bids:"我的出价",
+ auc_bids_sum:"这周出价 {n} 件：领先 {a} 件、被超价 {b} 件。",
+ auc_bids_none:"你这周还没有出价。到「本周拍品」点一件拍品就能出价。",
+ auc_bids_hint:"页面会自动更新，最后 15 分钟和加时赛期间每 5 秒一次；被超价时会弹出提示。",
+ auc_bids_sum_end:"这周出价 {n} 件，竞价已结束。",
+ auc_col_mymax:"我的上限",
+ auc_bid_again:"再出价",
+ auc_view:"查看",
+ auc_go_trades:"到我的交易",
+ auc_st_lost:"未得标",
+ auc_won_sum:"你这周得标 {n} 件，合计 {p} C。卖家会用 MoogleMail 以 CoD 寄给你，付款就完成；这些交易在「我的交易」里。",
+ auc_bids_last:"上周的出价",
+ auc_outbid_toast:"你在 {item} 被超价了，目前 {p} C。",
+ auc_outbid_toast_n:"你有 {n} 件拍品被超价了。",
+ auc_outbid_note:"你有 {n} 件拍品被超价。",
+ auc_outbid_go:"查看我的出价",
+ auc_title_outbid:"被超价 {n}",
+ auc_ext_n_long:"最后有人出价，已延长 {n} 次。",
  auc_yours:"你的拍品",
  auc_me:"你",
  auc_st_won:"你得标",
@@ -1885,7 +1928,7 @@ hans:{
  auc_rules_list:"拍卖对名清单",
  auc_rules_list_hint:"符合任一条就可以上拍：品质要对、名称要符合那条的条件（同一区的选项任一符合即可，不同区都要符合），有等级范围的等级要在范围内，有 ROLL 下限的 ROLL 也要达到。写「任何名称」的，代表那个品质的装备名称都可以。",
  auc_rules_none:"管理员还没设置拍卖对名清单，暂时不能上拍。",
- auc_rules_html:"<ul class=\"rules\"><li><b>时间（台湾时间）</b>：每周一 00:00 到周五 23:59 上架，周六 00:00 到周日 22:00 竞价。网站会用你设备的时区显示时间。</li><li><b>拍品</b>：只收主世界、符合下方对名清单的装备（清单写明品质、名称条件，以及等级范围或 ROLL 下限，例如 L 要名称对、无双则全部都可以）；每人每周最多上拍 4 件。同一件装备不能同时在市场上架。</li><li><b>出价</b>：起标价由卖家自定，最低 50k。第一标可以直接出起标价，之后每次至少要比目前价格多 5%（无条件进位到整 k）。</li><li><b>代理出价</b>：你输入的是你的最高出价。系统只会出到刚好领先的价格，有人出价时再自动往上加，最多到你的上限。上限一样时，先出价的人领先。上限不会公开。</li><li><b>防秒杀</b>：最后 15 分钟内有人出价，那件拍品就延长 5 分钟。每件分开算；系统自动代理回标不另外延长。</li><li><b>不能反悔</b>：出价不能取消或调低，真的按错请联系管理员。周六开始竞价后，卖家也不能修改或撤下拍品。</li><li><b>结标</b>：得标的拍品会变成「交易中」，卖家在 3 天内用 MoogleMail 以 CoD 寄给得标者，付款即完成。没人出价会自动退回卖家的未上架区。</li><li><b>跑单</b>：得标者放弃或没有回应会留下记录，管理员可以停用他的拍卖权限；卖家可以用次高出价者出过的最高价转给对方。</li><li><b>隐私</b>：出价记录公开，但名字会打码；卖家在结标后才看得到得标者。</li></ul>",
+ auc_rules_html:"<ul class=\"rules\"><li><b>时间（台湾时间）</b>：每周一 00:00 到周五 23:59 上架，周六 00:00 到周日 22:00 竞价。网站会用你设备的时区显示时间。</li><li><b>拍品</b>：只收主世界、符合下方对名清单的装备（清单写明品质、名称条件，以及等级范围或 ROLL 下限，例如 L 要名称对、无双则全部都可以）；每人每周最多上拍 4 件。同一件装备不能同时在市场上架。</li><li><b>出价</b>：起标价由卖家自定，最低 50k。第一标可以直接出起标价，之后每次至少要比目前价格多 5%（无条件进位到整 k）。</li><li><b>代理出价</b>：你输入的是你的最高出价。系统只会出到刚好领先的价格，有人出价时再自动往上加，最多到你的上限。上限一样时，先出价的人领先。上限不会公开。</li><li><b>防秒杀</b>：最后 15 分钟内（周日 21:45～22:00）有人出价，那件拍品改到 22:10 结束；22:00 前再有人出价，不会再延长。过了 22:00 进入加时赛，每次有人出价，结束时间就重新倒数 10 分钟（例如 22:02 出价，就改到 22:12 结束）。每件分开算；出价包括第一次设置代理上限，系统替别人自动跟上的价和领先者自己调高上限都不算。</li><li><b>不能反悔</b>：出价不能取消或调低，真的按错请联系管理员。周六开始竞价后，卖家也不能修改或撤下拍品。</li><li><b>结标</b>：得标的拍品会变成「交易中」，卖家在 3 天内用 MoogleMail 以 CoD 寄给得标者，付款即完成。没人出价会自动退回卖家的未上架区。</li><li><b>跑单</b>：得标者放弃或没有回应会留下记录，管理员可以停用他的拍卖权限；卖家可以用次高出价者出过的最高价转给对方。</li><li><b>隐私</b>：出价记录公开，但名字会打码；卖家在结标后才看得到得标者。</li></ul>",
  E_AUC_NOT_YET:"还没开始竞价（每周六 00:00 台湾时间开始）。",
  E_AUC_ENDED:"这件拍品已经结标了。",
  E_AUC_CLOSED:"现在不是上架时间（每周一 00:00 到周五 23:59，台湾时间）。",
@@ -2479,8 +2522,8 @@ en:{
  auc_bids_n_1:"1 bid",
  auc_not_ok_n_1:"1 more item doesn't fit the auction name list (name or ROLL)",
  auc_market_not_ok_n_1:"1 more listing doesn't fit the auction name list (name or ROLL)",
- auc_ph_overtime_1:"<b>Overtime</b>: 1 lot got late bids and runs a little longer; the rest have ended.",
- auc_ext_n_long_1:"Late bids extended this lot once (5 minutes).",
+ auc_ph_overtime_1:"<b>Overtime</b>: 1 lot got late bids and is still running; each new bid restarts a 10-minute countdown. The rest have ended.",
+ auc_ext_n_long_1:"Late bids extended this lot once.",
  ev_auction_1:"Auction ended: {p} C (1 bid)",
  res_total_1:"1 item",
  n_items_1:"1 item",
@@ -2515,8 +2558,8 @@ en:{
  auc_sub:"Persistent-world gear on the auction name list · list Mon–Fri, bid Sat–Sun",
  auc_tw:"(Taiwan {t})",
  auc_ph_listing:"<b>Preview</b>: bidding on this week's lots opens {when}, in {cd}. You can put lots up now, or star the ones you like.",
- auc_ph_bidding:"<b>Bidding open</b>: ends {when}, in {cd}. A bid in a lot's last 15 minutes adds 5 minutes to that lot.",
- auc_ph_overtime:"<b>Overtime</b>: {n} lots got late bids and run a little longer; the rest have ended.",
+ auc_ph_bidding:"<b>Bidding open</b>: ends {when}, in {cd}. A bid in a lot's last 15 minutes extends it by 10 minutes; after the end time, each bid restarts a 10-minute countdown.",
+ auc_ph_overtime:"<b>Overtime</b>: {n} lots got late bids and are still running; each new bid restarts a 10-minute countdown. The rest have ended.",
  auc_ph_closed:"<b>This week's auction has ended</b>: listing for next week opens {when} (in {cd}).",
  auc_tab_lots:"This week",
  auc_tab_mine:"My auctions",
@@ -2534,7 +2577,30 @@ en:{
  auc_cd_h:"{h}h {m}m",
  auc_starts_in:"Opens in",
  auc_ext_n:"Extended ×{n}",
- auc_ext_n_long:"Late bids extended this lot {n} times (5 minutes each).",
+ auc_ot:"Overtime",
+ auc_ot_hint:"Each new bid restarts a 10-minute countdown.",
+ auc_tab_bids:"My bids",
+ auc_bids_sum:"This week you bid on {n} lots: leading on {a}, outbid on {b}.",
+ auc_bids_sum_1:"This week you bid on 1 lot: leading on {a}, outbid on {b}.",
+ auc_bids_none:"You haven't bid this week. Open a lot under This week to bid.",
+ auc_bids_hint:"The page updates by itself, every 5 seconds in the last 15 minutes and in overtime. You get a pop-up when you're outbid.",
+ auc_bids_sum_end:"This week you bid on {n} lots; bidding has ended.",
+ auc_bids_sum_end_1:"This week you bid on 1 lot; bidding has ended.",
+ auc_col_mymax:"My maximum",
+ auc_bid_again:"Bid again",
+ auc_view:"View",
+ auc_go_trades:"Go to My trades",
+ auc_st_lost:"Not won",
+ auc_won_sum:"You won {n} lots this week, {p} C in total. The sellers send them by MoogleMail with CoD; paying completes each trade. They are under My trades.",
+ auc_won_sum_1:"You won 1 lot this week ({p} C). The seller sends it by MoogleMail with CoD; paying completes the trade. It is under My trades.",
+ auc_bids_last:"Last week's bids",
+ auc_outbid_toast:"You were outbid on {item}: now {p} C.",
+ auc_outbid_toast_n:"You were outbid on {n} lots.",
+ auc_outbid_note:"You're outbid on {n} lots.",
+ auc_outbid_note_1:"You're outbid on 1 lot.",
+ auc_outbid_go:"See My bids",
+ auc_title_outbid:"Outbid {n}",
+ auc_ext_n_long:"Late bids extended this lot {n} times.",
  auc_yours:"Your lot",
  auc_me:"you",
  auc_st_won:"You won",
@@ -2623,7 +2689,7 @@ en:{
  auc_rules_list:"Auction name list",
  auc_rules_list_hint:"An item that fits any rule can go up: the quality must match, the name must fit the rule's conditions (any option within a section; every section), the level must be in the rule's range and the ROLL must reach its minimum, if the rule has them. \"Any name\" means every item of that quality.",
  auc_rules_none:"The admin has not set the auction name list yet, so lots cannot be put up.",
- auc_rules_html:"<ul class=\"rules\"><li><b>Times (Taiwan time, UTC+8)</b>: put lots up Monday 00:00 to Friday 23:59; bidding Saturday 00:00 to Sunday 22:00. The site shows times in your device's time zone.</li><li><b>Lots</b>: persistent-world items that fit the list below (each rule gives the qualities, name conditions and any level range or ROLL minimum, e.g. Legendary with the right name, or any Peerless); at most 4 per person per week. An item cannot be on the market at the same time.</li><li><b>Bids</b>: the seller sets the starting price, at least 50k. The first bid may be the starting price; every later bid must be at least 5% above the current price (rounded up to a whole k).</li><li><b>Maximum bids</b>: what you enter is your maximum. The site only bids as much as it takes to lead and raises your bid when others bid, up to your maximum. Equal maximums: the earlier bid leads. Nobody sees your maximum.</li><li><b>No sniping</b>: a bid in a lot's last 15 minutes adds 5 minutes to that lot. Each lot on its own; the site's automatic counter-bids do not add time.</li><li><b>Binding</b>: bids cannot be taken back or lowered; if you mistyped, contact the admin. From Saturday, sellers cannot change or take back lots either.</li><li><b>After the end</b>: a won lot becomes In Trade; the seller sends it to the winner by MoogleMail with CoD within 3 days, and paying completes it. Lots without bids go back to the seller's drafts.</li><li><b>Backing out</b>: a winner who gives up or does not answer gets it on record and may lose auction access; the seller can give the item to the second-highest bidder at that bidder's maximum.</li><li><b>Privacy</b>: bid history is public with masked names; the seller sees the winner only after the end.</li></ul>",
+ auc_rules_html:"<ul class=\"rules\"><li><b>Times (Taiwan time, UTC+8)</b>: put lots up Monday 00:00 to Friday 23:59; bidding Saturday 00:00 to Sunday 22:00. The site shows times in your device's time zone.</li><li><b>Lots</b>: persistent-world items that fit the list below (each rule gives the qualities, name conditions and any level range or ROLL minimum, e.g. Legendary with the right name, or any Peerless); at most 4 per person per week. An item cannot be on the market at the same time.</li><li><b>Bids</b>: the seller sets the starting price, at least 50k. The first bid may be the starting price; every later bid must be at least 5% above the current price (rounded up to a whole k).</li><li><b>Maximum bids</b>: what you enter is your maximum. The site only bids as much as it takes to lead and raises your bid when others bid, up to your maximum. Equal maximums: the earlier bid leads. Nobody sees your maximum.</li><li><b>No sniping</b>: if anyone bids in a lot's last 15 minutes (Sunday 21:45–22:00), that lot runs until 22:10; more bids before 22:00 do not extend it again. After 22:00 the lot is in overtime: every bid restarts a 10-minute countdown (a bid at 22:02 means it ends at 22:12). Each lot on its own. A first maximum bid counts as a bid; the site's automatic counter-bids and the leader raising their own maximum do not.</li><li><b>Binding</b>: bids cannot be taken back or lowered; if you mistyped, contact the admin. From Saturday, sellers cannot change or take back lots either.</li><li><b>After the end</b>: a won lot becomes In Trade; the seller sends it to the winner by MoogleMail with CoD within 3 days, and paying completes it. Lots without bids go back to the seller's drafts.</li><li><b>Backing out</b>: a winner who gives up or does not answer gets it on record and may lose auction access; the seller can give the item to the second-highest bidder at that bidder's maximum.</li><li><b>Privacy</b>: bid history is public with masked names; the seller sees the winner only after the end.</li></ul>",
  E_AUC_NOT_YET:"Bidding has not opened yet (Saturday 00:00 Taiwan time).",
  E_AUC_ENDED:"This lot has ended.",
  E_AUC_CLOSED:"Lots can only be put up Monday 00:00 to Friday 23:59 Taiwan time.",
@@ -2981,13 +3047,17 @@ function parseImport(text){
 }
 
 /* ================= rendering ================= */
+function setTitle(){
+  const n=A.me?A.me.unread:0,ob=UI.view==='auction'&&A.auc?aucOutbidN():0;
+  document.title=(ob?`[${t('auc_title_outbid',{n:ob})}] `:'')+(n?`(${n}) `:'')+t('brand');
+}
 function render(){
   renderHeader();renderBanner();renderMain();
   if($('.selbar-slot'))renderSel();
   if($('.ssel-slot'))renderSsel();
   if(UI.scrollDrafts&&UI.view==='sell'&&A.drafts){UI.scrollDrafts=false;const db=$('#drafts-box');if(db)db.scrollIntoView({block:'start'});}
   renderFoot();
-  const n=A.me?A.me.unread:0;document.title=(n?`(${n}) `:'')+t('brand');
+  setTitle();
   aucSchedule();
 }
 const SUN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
@@ -4029,11 +4099,22 @@ const N=x=>Number(x);
 /* ================= weekly auction =================
    Taiwan time: Monday 00:00 to Saturday 00:00 sellers put lots up (Legendary, name on the admin's list, at most
    4 a week); Saturday 00:00 to Sunday 22:00 bidding. A bid is the bidder's maximum and the site bids for them;
-   a bid in a lot's last 15 minutes moves that lot's end 5 minutes later. The server keeps the clock. */
+   late bids: the first bid in a lot's last 15 minutes moves its end to 22:10; after 22:00 (overtime) each bid restarts
+   a 10-minute countdown. The server keeps the clock and decides; the page only shows it. */
 let aucOff=0;                                   // server clock minus this device's clock (ms)
 const anow=()=>Date.now()+aucOff;
 function aucSync(now){if(now)aucOff=ts(now)-Date.now();}
-async function loadAuc(){A.auc=await rpc('hv_auctions',{p_token:P.token||null});aucSync(A.auc.now);}
+async function loadAuc(){const prev=A.auc;A.auc=await rpc('hv_auctions',{p_token:P.token||null});aucSync(A.auc.now);aucOutbidCheck(prev,A.auc);setTitle();}
+/* lots I bid on this week: still running and someone's maximum is above mine */
+const myBidLots=D=>A.me&&D?D.lots.filter(l=>l.my_max&&!l.mine):[];
+const aucOutbidN=()=>myBidLots(A.auc).filter(l=>lotLive(l)&&!l.leading).length;
+/* a lot I was leading a moment ago is now someone else's: say so right away (the bell also gets a notice) */
+function aucOutbidCheck(a,b){
+  if(!a||!b||!A.me)return;
+  const was=new Set(a.lots.filter(l=>l.leading&&l.status==='listed').map(l=>l.id));
+  const lost=b.lots.filter(l=>was.has(l.id)&&l.status==='listed'&&!l.leading&&l.my_max);
+  if(lost.length)toast(lost.length===1?t('auc_outbid_toast',{item:lost[0].name,p:fmtPrice(lost[0].price)}):t('auc_outbid_toast_n',{n:lost.length}),true);
+}
 function cdText(ms){
   if(ms<=0)return t('auc_done');
   const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
@@ -4052,6 +4133,7 @@ function whenText(x){
 function tsec(x){const d=new Date(ts(x));return fmtDate(d)+' '+d.toTimeString().slice(0,8);}
 const lotPre=l=>l.status==='listed'&&anow()<ts(l.bid_start);
 const lotLive=l=>l.status==='listed'&&anow()>=ts(l.bid_start)&&anow()<ts(l.ends_at);
+const lotOT=l=>l.status==='listed'&&!!l.sched_end&&anow()>=ts(l.sched_end)&&anow()<ts(l.ends_at);
 /* the countdowns tick every second; when one runs out the page asks the server again (a lot ends, bidding opens) */
 setInterval(()=>{
   const els=document.querySelectorAll('[data-cd]');if(!els.length)return;
@@ -4059,15 +4141,17 @@ setInterval(()=>{
   els.forEach(e=>{const ms=N(e.dataset.cd)-n;e.textContent=cdText(ms);e.classList.toggle('hot',ms>0&&ms<15*60e3);if(ms<=0&&!e.dataset.done){e.dataset.done='1';hit=true;}});
   if(hit&&UI.view==='auction')setTimeout(aucTick,1500);
 },1000);
-/* while bidding runs the page refreshes itself: every 20 s, every 5 s for a lot in its last 15 minutes */
+/* while bidding runs the page refreshes itself: every 20 s; every 5 s when a lot I bid on, starred, sell or have open is in its
+   last 15 minutes or overtime; every 10 s when only other lots are */
 let aucTimer=null;
 function aucSchedule(){
   clearTimeout(aucTimer);aucTimer=null;
   if(UI.view!=='auction'||!A.auc)return;
   const n=anow(),run=A.auc.lots.filter(l=>l.status==='listed'&&n>=ts(l.bid_start));
   if(!run.length)return;
-  const hot=run.some(l=>ts(l.ends_at)-n<15*60e3)||(A.lot&&UI.lotId&&A.lot.status==='listed'&&ts(A.lot.ends_at)-n<15*60e3);
-  aucTimer=setTimeout(aucTick,hot?5000:20000);
+  const near=l=>ts(l.ends_at)-n<15*60e3;
+  const mine=run.some(l=>near(l)&&(l.my_max||l.fav||l.mine))||(A.lot&&UI.lotId&&A.lot.status==='listed'&&near(A.lot));
+  aucTimer=setTimeout(aucTick,mine?5000:run.some(near)?10000:20000);
 }
 async function aucTick(){
   if(UI.view!=='auction'||document.hidden||UI.busy){aucSchedule();return;}
@@ -4095,10 +4179,12 @@ function viewAuction(){
   const head=`<div class="mhead"><h1>${t('auc_title')}</h1><span class="muted">${t('auc_sub')}</span></div>`;
   const D=A.auc;if(!D)return head+LOADING();
   const mineN=(D.mine||[]).filter(l=>l.week===D.week.week).length;
-  const tabs=[['lots','auc_tab_lots',D.lots.length],['mine','auc_tab_mine',A.me?mineN:null],['last','auc_tab_last',D.last.length],['rules','auc_tab_rules',null]];
-  return head+aucBanner(D)+`<div class="tabs">${tabs.map(([v,k,n])=>`<button class="tab ${UI.aucTab===v?'on':''}" data-act="auc-tab" data-v="${v}">${t(k)}${n!=null?` <span class="cnt">${n}</span>`:''}</button>`).join('')}</div><div class="panel" id="auc-body">${aucBodyHTML()}</div>`;
+  const bidN=myBidLots(D).length,ob=aucOutbidN();
+  const tabs=[['lots','auc_tab_lots',D.lots.length],['bids','auc_tab_bids',A.me?bidN:null,ob],['mine','auc_tab_mine',A.me?mineN:null],['last','auc_tab_last',D.last.length],['rules','auc_tab_rules',null]];
+  const note=ob&&UI.aucTab!=='bids'?`<div class="notice bad auc-ob">${t('auc_outbid_note',{n:ob})} <button class="btn small" data-act="auc-tab" data-v="bids">${t('auc_outbid_go')}</button></div>`:'';
+  return head+aucBanner(D)+note+`<div class="tabs">${tabs.map(([v,k,n,hot])=>`<button class="tab ${UI.aucTab===v?'on':''}" data-act="auc-tab" data-v="${v}">${t(k)}${n!=null?` <span class="cnt">${n}</span>`:''}${hot?` <span class="cnt hot" title="${esc(t('auc_outbid_note',{n:hot}))}">${hot}</span>`:''}</button>`).join('')}</div><div class="panel" id="auc-body">${aucBodyHTML()}</div>`;
 }
-function aucBodyHTML(){switch(UI.aucTab){case 'mine':return aucMineHTML();case 'last':return aucLastHTML();case 'rules':return aucRulesHTML();default:return aucLotsHTML();}}
+function aucBodyHTML(){switch(UI.aucTab){case 'bids':return aucBidsHTML();case 'mine':return aucMineHTML();case 'last':return aucLastHTML();case 'rules':return aucRulesHTML();default:return aucLotsHTML();}}
 function aucStar(l,big){
   if(!A.me||l.mine||l.status!=='listed')return '';
   const k=l.fav?'fav_remove':'fav_add';
@@ -4111,7 +4197,7 @@ function lotPriceCell(l){
 function lotLeftCell(l){
   if(l.status!=='listed')return `<span class="muted">${t('auc_done')}</span>`;
   if(lotPre(l))return `<span class="muted">${t('auc_starts_in')}</span> ${cdSpan(l.bid_start)}`;
-  return cdSpan(l.ends_at)+(l.ext_n?`<div class="warn-t">${t('auc_ext_n',{n:l.ext_n})}</div>`:'');
+  return cdSpan(l.ends_at)+(lotOT(l)?` <span class="pill ot">${t('auc_ot')}</span>`:'')+(l.ext_n?`<div class="warn-t">${t('auc_ext_n',{n:l.ext_n})}</div>`:'');
 }
 function lotMe(l){
   if(l.mine)return `<span class="tag">${t('auc_yours')}</span>`;
@@ -4150,6 +4236,38 @@ function aucRulesHTML(){
   const R=A.auc.rules;
   return `<div class="pad auc-rules">${t('auc_rules_html')}<h3>${t('auc_rules_list')}</h3><p class="muted small" style="margin:0 0 6px">${t('auc_rules_list_hint')}</p>${R.length?`<ul class="rule-list">${R.map(r=>`<li>${ruleText(r.f)}${r.note?` <span class="muted small">（${esc(r.note)}）</span>`:''}</li>`).join('')}</ul>`:`<p class="muted">${t('auc_rules_none')}</p>`}</div>`;
 }
+/* every lot I bid on: outbid ones first, then the ones I lead, then the ended ones */
+function aucBidsHTML(){
+  if(!A.me)return needLogin('login_needed');
+  const D=A.auc,cur=myBidLots(D),prev=(D.last||[]).filter(l=>l.my_max&&!l.mine);
+  const live=cur.filter(lotLive),lead=live.filter(l=>l.leading).length;
+  const won=cur.filter(l=>l.status==='ended'&&l.leading);
+  let h=`<div class="pad auc-bids">`;
+  if(!cur.length)h+=`<div class="empty">${t('auc_bids_none')}</div>`;
+  else{
+    h+=live.length?`<p style="margin:0 0 4px"><b>${t('auc_bids_sum',{n:cur.length,a:lead,b:live.length-lead})}</b></p><p class="muted small" style="margin:0 0 8px">${t('auc_bids_hint')}</p>`
+                  :`<p style="margin:0 0 8px"><b>${t('auc_bids_sum_end',{n:cur.length})}</b></p>`;
+    if(won.length)h+=`<div class="notice ok" style="margin-top:0">${t('auc_won_sum',{n:won.length,p:fmtPrice(won.reduce((s,l)=>s+N(l.price),0))})} <button class="btn small" data-act="auc-go-trades">${t('auc_go_trades')}</button></div>`;
+    h+=aucBidsTable(cur,false);
+  }
+  if(prev.length)h+=`<h3>${t('auc_bids_last')}</h3>`+aucBidsTable(prev,true);
+  return h+'</div>';
+}
+function aucBidsTable(L,last){
+  const rank=l=>lotLive(l)?(l.leading?1:0):l.status==='listed'?2:l.leading?3:4;
+  L=[...L].sort((a,b)=>rank(a)-rank(b)||ts(a.ends_at)-ts(b.ends_at)||a.id-b.id);
+  const st=l=>{
+    if(l.status==='ended')return l.leading?`<span class="pill available">${t('auc_st_won')}</span>`:`<span class="pill done">${t('auc_st_lost')}</span>`;
+    if(l.status!=='listed')return `<span class="pill cancelled">${t('auc_st_cancelled')}</span>`;
+    return l.leading?`<span class="pill available">${t('auc_st_leading')}</span>`:`<span class="pill bad">${t('auc_st_outbid')}</span>`;
+  };
+  const act=l=>{
+    if(lotLive(l))return `<button class="btn small ${l.leading?'':'primary'}" data-act="auc-open" data-aid="${l.id}">${t(l.leading?'auc_raise_btn':'auc_bid_again')}</button>`;
+    if(l.status==='ended'&&l.leading&&!last)return `<button class="btn small" data-act="auc-go-trades">${t('auc_go_trades')}</button>`;
+    return `<button class="btn small" data-act="auc-open" data-aid="${l.id}">${t('auc_view')}</button>`;
+  };
+  return `<div class="tablewrap"><table class="bids-t"><thead><tr><th>${t('col_equip')}</th><th class="num">${t(last?'auc_col_final':'auc_col_price')}</th><th class="num">${t('auc_col_mymax')}</th><th>${t('col_status')}</th><th>${t('auc_col_left')}</th><th>${t('col_actions')}</th></tr></thead><tbody>${L.map(l=>`<tr class="row${lotLive(l)&&!l.leading?' ob':''}" data-act="auc-open" data-aid="${l.id}"><td>${nameCell(l)}</td><td class="num">${lotPriceCell(l)}<div class="sub mymax-m">${t('auc_col_mymax')} ${fmtPrice(l.my_max)}</div></td><td class="num">${priceHTML(l.my_max)}</td><td>${st(l)}<div class="small left-m">${lotLeftCell(l)}</div></td><td class="small">${lotLeftCell(l)}</td><td class="acts">${act(l)}</td></tr>`).join('')}</tbody></table></div>`;
+}
 /* my lots this week and last week, and the drafts I can put up */
 function aucMineHTML(){
   if(!A.me)return needLogin('login_needed');
@@ -4184,7 +4302,7 @@ function aucMyTable(L){
     return '';
   };
   const info=l=>{
-    if(l.status==='listed')return lotPre(l)?`<span class="muted">${t('auc_starts_in')}</span> ${cdSpan(l.bid_start)}`:cdSpan(l.ends_at)+(l.ext_n?` <span class="warn-t">${t('auc_ext_n',{n:l.ext_n})}</span>`:'');
+    if(l.status==='listed')return lotPre(l)?`<span class="muted">${t('auc_starts_in')}</span> ${cdSpan(l.bid_start)}`:cdSpan(l.ends_at)+(lotOT(l)?` <span class="pill ot">${t('auc_ot')}</span>`:'')+(l.ext_n?` <span class="warn-t">${t('auc_ext_n',{n:l.ext_n})}</span>`:'');
     if(l.status==='ended')return t('auc_won_by',{name:l.leader||'?'})+(l.backout?` <span class="pill bad">${t('auc_backout_tag')}</span>`:'')+(l.second_given?` <span class="tag">${t('auc_second_given')}</span>`:'');
     if(l.status==='unsold')return t('auc_unsold_note');
     if(l.status==='cancelled')return `<span class="bad-t">${t('auc_cancelled_note',{note:l.cancel_note||'—'})}</span>`;
@@ -4216,6 +4334,7 @@ function lotHeadHTML(l){
 function lotDynHTML(l){
   const pre=lotPre(l),open=l.status==='listed';
   let h=`<div class="lot-p"><div><span>${t(l.bid_n?'auc_lot_price':'auc_lot_start')}</span>${l.status==='unsold'?`<b class="muted">${t('auc_st_unsold')}</b>`:priceHTML(l.bid_n?l.price:l.start_price)}</div><div><span>${t('auc_lot_bids')}</span><b>${l.bid_n}</b></div><div><span>${t(pre?'auc_lot_starts':'auc_lot_end')}</span><b>${whenText(pre?l.bid_start:l.ends_at)}</b>${open?`<div>${cdSpan(pre?l.bid_start:l.ends_at)}</div>`:''}</div></div>`;
+  if(lotOT(l))h+=`<div class="warn-t small"><span class="pill ot">${t('auc_ot')}</span> ${t('auc_ot_hint')}</div>`;
   if(l.ext_n)h+=`<div class="warn-t small">${t('auc_ext_n_long',{n:l.ext_n})}</div>`;
   if(l.status==='ended'){
     if(l.leading)h+=`<div class="notice ok">${t('auc_won_you',{p:fmtPrice(l.price),name:l.seller})}</div>`;
@@ -4419,6 +4538,7 @@ const AUC_H={
   'auc-second'(el){openModal(t('auc_second_title'),`<p style="margin:0 0 6px"><b>${eqNm(el)}</b></p><p style="margin:0">${t('auc_second_q',{name:el.dataset.who,p:fmtPrice(N(el.dataset.p))})}</p>${okCancel('auc-second-go',`data-aid="${el.dataset.aid}"`,t('auc_second_go'))}`);},
   async 'auc-second-go'(el){const ok=await act(()=>api('hv_auc_second',{p_id:N(el.dataset.aid)}),t('auc_second_done'));if(ok)closeModal();},
   'go-auc-mine'(){UI.aucTab='mine';go('auction');},
+  'auc-go-trades'(el,e){if(e)e.stopPropagation();go('mine');},
   'auc-move'(el){
     const id=N(el.dataset.lid),inp=document.querySelector(`[data-aucmove="${id}"]`),v=inp?priceIn(inp.value):0;
     if(!v||v<(A.auc?A.auc.min_start:50000)){if(inp){inp.classList.add('err');inp.focus();}toast(t('E_AUC_START'),true);return;}
