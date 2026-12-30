@@ -428,6 +428,21 @@ html:lang(zh-Hans){--font-body: Verdana, "Microsoft YaHei", "PingFang SC", "Noto
 .ar-names{columns:2;column-gap:16px;margin:4px 0 0}
 .price-in.err,#bid-in.err{border-color:var(--bad)}
 @media (max-width:600px){.ar-names{columns:1}.lot-p>div{flex-basis:100%}}
+.ann-pop{display:grid;gap:14px;max-height:min(62vh,600px);overflow:auto;padding-right:4px}
+.ann{border-bottom:1px solid var(--line);padding-bottom:12px}
+.ann:last-child{border-bottom:0;padding-bottom:0}
+.ann h4{margin:0 0 2px;font-size:15px}
+.ann-body p{margin:8px 0 0;line-height:1.7;overflow-wrap:anywhere}
+.ann-img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:3px;margin:4px 0;display:block}
+.ann-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.ann-ok{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}
+.ann-ok input{width:18px;height:18px;margin:0}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.an-form fieldset{border:1px solid var(--line);border-radius:3px;padding:6px 10px 10px;margin:0 0 6px;display:grid;gap:4px}
+.an-form legend{font-weight:700;padding:0 4px}
+.an-form textarea{width:100%;resize:vertical;box-sizing:border-box}
+.ck-line{display:flex;gap:6px;align-items:center;font-weight:400}
+.ann-link{margin-left:6px}
 </style>
 </head>
 <body>
@@ -939,6 +954,46 @@ const T={zh:{
  n_buy:'{u} 想買你的 {item}，已變成交易中。請用 MoogleMail 以 CoD 寄給 {u}。',n_msg:'{u} 在 {item} 傳了私訊給你。',n_buyer_cancel:'{u} 放棄購買 {item}，商品已回到上架中。',n_seller_cancel:'賣家取消了 {item} 的交易：{r}。',n_sold:'{item} 交易完成，賣家已標記售出。',n_wait:'你候補的 {item} 又可以購買了。',n_admin_pm:'管理員訊息：{text}',n_ban:'你的帳號已被停權（{dur}）：{reason}',n_unban:'你的帳號已解除停權。',n_archived:'Isekai 換季，你有 {n} 件 ISK 商品已封存。',n_report_done:'你提交的檢舉已處理，謝謝回報。',n_report:'{a} 檢舉了 {b}，請到管理後台查看。',n_ip:'新註冊的 {u} 與 {others} 使用相同 IP，請到管理後台確認。',
  just_now:'剛剛',hours_ago:'{h} 小時前',days_ago:'{d} 天前',deleted_user:'（已刪除）',
  footer:'本站只是刊登平台，交易請玩家之間自行用 MoogleMail 以 CoD 完成。只接受遊戲內 Credits，禁止任何現金交易。',
+ ann_title:"網站公告",
+ ann_unread_n:"網站公告（{n} 則新公告）",
+ ann_ok:"我已閱讀這則公告",
+ ann_ok_n:"我已閱讀以上公告",
+ ann_close:"關閉",
+ ann_need_tick:"請先勾選「我已閱讀」。",
+ ann_link:"網站公告",
+ ann_none:"目前沒有公告。",
+ ann_new:"未讀",
+ ann_updated:"（{d} 更新）",
+ ad_ann:"公告",
+ an_desc:"發佈後，每個人打開網站時都會跳出這則公告，要勾選「我已閱讀」才能關閉。登入的人記在帳號上，換裝置不用再勾；沒登入的記在瀏覽器裡。收起的公告不會再跳出，但還是留在頁尾的「網站公告」裡。",
+ an_new:"發佈新公告",
+ an_edit:"編輯",
+ an_lang_zh:"繁體中文",
+ an_lang_hans:"简体中文",
+ an_lang_en:"English",
+ an_t:"標題",
+ an_b:"內容",
+ an_b_hint:"至少填一種語言的標題和內容；沒填的語言會顯示其他語言的版本。內容是純文字：空一行會分段，網址會變成連結，單獨一行的圖片網址（.png／.jpg／.gif／.webp）會直接顯示圖片。",
+ an_active:"顯示：大家打開網站時跳出，勾選「我已閱讀」才能關",
+ an_renotify:"要求大家重新確認（內容有重大修改時勾；只改錯字不用勾）",
+ an_save:"發佈",
+ an_save_edit:"儲存",
+ an_saved:"已發佈公告。",
+ an_updated_ok:"已更新公告。",
+ an_list_empty:"還沒有公告。",
+ an_col_title:"標題",
+ an_posted:"發佈日期",
+ an_acks_col:"已確認人數",
+ an_shown:"顯示中",
+ an_archived:"已收起",
+ an_hide:"收起",
+ an_show:"重新顯示",
+ an_del:"刪除",
+ an_del_q:"刪除這則公告？刪除後頁尾的「網站公告」裡也看不到。",
+ an_rev:"第 {n} 版",
+ E_ANN_EMPTY:"至少要填一種語言的標題和內容。",
+ log_ann_save:"發佈／修改公告：{t}",
+ log_ann_del:"刪除公告：{t}",
  nav_auction:"拍賣",
  auc_title:"每週拍賣",
  auc_sub:"主世界 L 品質對名裝備 · 週一到週五上架，週六、週日競價",
@@ -1573,6 +1628,46 @@ hans:{
  n_buy:'{u} 想买你的 {item}，已变成交易中。请用 MoogleMail 以 CoD 寄给 {u}。',n_msg:'{u} 在 {item} 传了私信给你。',n_buyer_cancel:'{u} 放弃购买 {item}，商品已回到上架中。',n_seller_cancel:'卖家取消了 {item} 的交易：{r}。',n_sold:'{item} 交易完成，卖家已标记售出。',n_wait:'你候补的 {item} 又可以购买了。',n_admin_pm:'管理员消息：{text}',n_ban:'你的账号已被封禁（{dur}）：{reason}',n_unban:'你的账号已解除封禁。',n_archived:'Isekai 换季，你有 {n} 件 ISK 商品已封存。',n_report_done:'你提交的举报已处理，谢谢回报。',n_report:'{a} 举报了 {b}，请到管理后台查看。',n_ip:'新注册的 {u} 与 {others} 使用相同 IP，请到管理后台确认。',
  just_now:'刚刚',hours_ago:'{h} 小时前',days_ago:'{d} 天前',deleted_user:'（已删除）',
  footer:'本站只是刊登平台，交易请玩家之间自行用 MoogleMail 以 CoD 完成。只接受游戏内 Credits，禁止任何现金交易。',
+ ann_title:"网站公告",
+ ann_unread_n:"网站公告（{n} 则新公告）",
+ ann_ok:"我已阅读这则公告",
+ ann_ok_n:"我已阅读以上公告",
+ ann_close:"关闭",
+ ann_need_tick:"请先勾选「我已阅读」。",
+ ann_link:"网站公告",
+ ann_none:"目前没有公告。",
+ ann_new:"未读",
+ ann_updated:"（{d} 更新）",
+ ad_ann:"公告",
+ an_desc:"发布后，每个人打开网站时都会弹出这则公告，要勾选「我已阅读」才能关闭。登录的人记在账号上，换设备不用再勾；没登录的记在浏览器里。收起的公告不会再弹出，但还是留在页脚的「网站公告」里。",
+ an_new:"发布新公告",
+ an_edit:"编辑",
+ an_lang_zh:"繁體中文",
+ an_lang_hans:"简体中文",
+ an_lang_en:"English",
+ an_t:"标题",
+ an_b:"内容",
+ an_b_hint:"至少填一种语言的标题和内容；没填的语言会显示其他语言的版本。内容是纯文本：空一行会分段，网址会变成链接，单独一行的图片网址（.png／.jpg／.gif／.webp）会直接显示图片。",
+ an_active:"显示：大家打开网站时弹出，勾选「我已阅读」才能关",
+ an_renotify:"要求大家重新确认（内容有重大修改时勾；只改错字不用勾）",
+ an_save:"发布",
+ an_save_edit:"保存",
+ an_saved:"已发布公告。",
+ an_updated_ok:"已更新公告。",
+ an_list_empty:"还没有公告。",
+ an_col_title:"标题",
+ an_posted:"发布日期",
+ an_acks_col:"已确认人数",
+ an_shown:"显示中",
+ an_archived:"已收起",
+ an_hide:"收起",
+ an_show:"重新显示",
+ an_del:"删除",
+ an_del_q:"删除这则公告？删除后页脚的「网站公告」里也看不到。",
+ an_rev:"第 {n} 版",
+ E_ANN_EMPTY:"至少要填一种语言的标题和内容。",
+ log_ann_save:"发布／修改公告：{t}",
+ log_ann_del:"删除公告：{t}",
  nav_auction:"拍卖",
  auc_title:"每周拍卖",
  auc_sub:"主世界 L 品质对名装备 · 周一到周五上架，周六、周日竞价",
@@ -2207,6 +2302,46 @@ en:{
  n_buy:'{u} wants to buy your {item}. It is now In Trade. Send it to {u} by MoogleMail with CoD.',n_msg:'{u} sent you a message about {item}.',n_buyer_cancel:'{u} withdrew from buying {item}. It is for sale again.',n_seller_cancel:'The seller cancelled the trade for {item}: {r}.',n_sold:'Trade complete: the seller marked {item} as sold.',n_wait:'{item} from your waitlist is for sale again.',n_admin_pm:'Message from the admin: {text}',n_ban:'Your account was suspended ({dur}): {reason}',n_unban:'Your suspension was lifted.',n_archived:'Isekai season ended. {n} of your Isekai listings were archived.',n_report_done:'Your report has been handled. Thank you.',n_report:'{a} reported {b}. Check the admin panel.',n_ip:'New account {u} shares a registration IP with {others}. Check the admin panel.',
  just_now:'just now',hours_ago:'{h}h ago',days_ago:'{d}d ago',deleted_user:'(deleted)',
  footer:'This site only hosts listings. Players complete trades themselves by MoogleMail with CoD. In-game Credits only; real-money trading is not allowed.',
+ ann_title:"Announcements",
+ ann_unread_n:"Announcements ({n} new)",
+ ann_ok:"I have read this announcement",
+ ann_ok_n:"I have read these announcements",
+ ann_close:"Close",
+ ann_need_tick:"Tick \"I have read\" first.",
+ ann_link:"Announcements",
+ ann_none:"No announcements yet.",
+ ann_new:"unread",
+ ann_updated:"(updated {d})",
+ ad_ann:"Announcements",
+ an_desc:"Once posted, the announcement pops up for everyone who opens the site, and it only closes after they tick \"I have read\". For logged-in users this is kept on the account (no need to tick again on another device); for visitors, in their browser. A hidden announcement no longer pops up but stays under \"Announcements\" in the footer.",
+ an_new:"New announcement",
+ an_edit:"Edit",
+ an_lang_zh:"繁體中文",
+ an_lang_hans:"简体中文",
+ an_lang_en:"English",
+ an_t:"Title",
+ an_b:"Text",
+ an_b_hint:"Fill in a title and text in at least one language; a language left empty shows another language instead. Plain text: a blank line starts a new paragraph, links become clickable, and a line holding only an image link (.png / .jpg / .gif / .webp) shows the image.",
+ an_active:"Show: pops up when people open the site and only closes after they tick \"I have read\"",
+ an_renotify:"Ask everyone to read it again (tick for a big change, not for a typo fix)",
+ an_save:"Post",
+ an_save_edit:"Save",
+ an_saved:"Announcement posted.",
+ an_updated_ok:"Announcement updated.",
+ an_list_empty:"No announcements yet.",
+ an_col_title:"Title",
+ an_posted:"Posted",
+ an_acks_col:"Read by",
+ an_shown:"Shown",
+ an_archived:"Hidden",
+ an_hide:"Hide",
+ an_show:"Show again",
+ an_del:"Delete",
+ an_del_q:"Delete this announcement? It also disappears from \"Announcements\" in the footer.",
+ an_rev:"version {n}",
+ E_ANN_EMPTY:"Fill in a title and text in at least one language.",
+ log_ann_save:"Posted / edited announcement: {t}",
+ log_ann_del:"Deleted announcement: {t}",
  nav_auction:"Auction",
  auc_title:"Weekly auction",
  auc_sub:"Persistent-world Legendary gear with the right names · list Mon–Fri, bid Sat–Sun",
@@ -2399,7 +2534,7 @@ function t(k,p){
 }
 
 /* ================= state ================= */
-const P={lang:'zh',world:'main',token:'',langSet:false,theme:'light',bp:null}; // kept in this browser; langSet = the visitor picked a language
+const P={lang:'zh',world:'main',token:'',langSet:false,theme:'light',bp:null,annAck:{}}; // kept in this browser; langSet = the visitor picked a language
 function loadPrefs(){try{const o=JSON.parse(localStorage.getItem(LS_KEY)||'{}');if(o&&typeof o==='object')for(const k of Object.keys(P))if(typeof o[k]===typeof P[k])P[k]=o[k];}catch(e){}if(!LANGS.some(l=>l[0]===P.lang))P.lang='zh';if(!P.langSet)P.lang=browserLang();}
 /* until the visitor picks a language, follow the browser: the first of its languages the site has.
    zh-TW / zh-HK / zh-MO / zh-Hant → 繁中, any other Chinese → 简中, English or nothing usable → English */
@@ -2422,7 +2557,7 @@ function bpFix(){const b=P.bp;if(!b||typeof b!=='object'||!['fixed','mul','range
 function savePrefs(){try{localStorage.setItem(LS_KEY,JSON.stringify(P));}catch(e){}}
 const A={me:null,market:null,mine:null,inbox:null,notifs:null,admin:null,detail:null}; // from the server
 function defaultFilters(){return {q:'',qual:'',lvMin:'',lvMax:'',pMin:'',pMax:'',rMin:'',rMax:'',attrs:[],sort:'price_desc',seller:'',eq:{cat:[],type:[],slot:[],pre:[],suf:[]}};}
-const UI={aucTab:'lots',lotId:null,bidConfirm:null,ruleEq:null,view:'market',tab:'available',page:1,eqOpen:false,filters:defaultFilters(),mineTab:'selling',mineStatus:'all',adminTab:'reports',repStatus:'open',
+const UI={annOpen:false,annShown:null,aucTab:'lots',lotId:null,bidConfirm:null,ruleEq:null,view:'market',tab:'available',page:1,eqOpen:false,filters:defaultFilters(),mineTab:'selling',mineStatus:'all',adminTab:'reports',repStatus:'open',
   sellText:'',sellBad:[],importMsg:'',importWarn:null,dsel:new Set(),notifOpen:false,detailId:null,buyConfirm:null,forcePw:false,busy:false};
 UI.msel=new Map();UI.ssel=new Set();UI.dselBack=null;UI.pageItems=[];UI.mf={q:'',qual:'',type:'',world:'',sort:''};UI.dq={qual:'',type:'',q:''};
 
@@ -2471,7 +2606,7 @@ async function loadViewData(){
     case 'market':await loadMarket();break;
     case 'mine':if(A.me){[A.mine,A.blocks,A.favs]=await Promise.all([api('hv_mine'),api('hv_blocks'),api('hv_favs')]);}else{A.mine=null;A.blocks=null;A.favs=null;}break;
     case 'inbox':A.inbox=A.me?await api('hv_inbox'):null;break;
-    case 'admin':if(isAdmin()){[A.admin,A.adAuc]=await Promise.all([api('hv_admin_data'),api('hv_admin_auctions')]);aucSync(A.adAuc.now);}else{A.admin=null;A.adAuc=null;}break;
+    case 'admin':if(isAdmin()){[A.admin,A.adAuc,A.ann]=await Promise.all([api('hv_admin_data'),api('hv_admin_auctions'),api('hv_announcements')]);annAt=Date.now();aucSync(A.adAuc.now);}else{A.admin=null;A.adAuc=null;}break;
     case 'auction':await loadAuc();break;
     case 'sell':
       A.drafts=A.me?await api('hv_drafts'):null;
@@ -2678,7 +2813,7 @@ function render(){
   if($('.selbar-slot'))renderSel();
   if($('.ssel-slot'))renderSsel();
   if(UI.scrollDrafts&&UI.view==='sell'&&A.drafts){UI.scrollDrafts=false;const db=$('#drafts-box');if(db)db.scrollIntoView({block:'start'});}
-  $('#foot').textContent=t('footer')+(isZh()?' '+t('eq_credit'):'');
+  renderFoot();
   const n=A.me?A.me.unread:0;document.title=(n?`(${n}) `:'')+t('brand');
   aucSchedule();
 }
@@ -3577,9 +3712,9 @@ function viewAdmin(){
   const D=A.admin;const head=`<div class="mhead"><h1>${t('nav_admin')}</h1><button class="btn small" data-act="reload">${t('refresh')}</button></div>`;
   if(!D)return head+LOADING();
   const openN=D.reports.filter(r=>r.status==='open').length,ipN=D.ip_groups.filter(g=>!g.dismissed).length,tryN=(D.attempts||[]).filter(g=>!g.done).length;
-  const tabs=[['reports','ad_reports',openN],['users','ad_users',0],['auction','ad_auction',0],['reserved','ad_reserved',tryN],['ip','ad_ip',ipN],['trades','ad_trades',0],['season','ad_season',0],['log','ad_log',0]];
+  const tabs=[['reports','ad_reports',openN],['users','ad_users',0],['ann','ad_ann',0],['auction','ad_auction',0],['reserved','ad_reserved',tryN],['ip','ad_ip',ipN],['trades','ad_trades',0],['season','ad_season',0],['log','ad_log',0]];
   let body='';
-  switch(UI.adminTab){case 'users':body=adUsers(D);break;case 'auction':body=adAuction();break;case 'reserved':body=adReserved(D);break;case 'ip':body=adIp(D);break;case 'trades':body=adTrades(D);break;case 'season':body=adSeason(D);break;case 'log':body=adLogView(D);break;default:body=adReports(D);}
+  switch(UI.adminTab){case 'users':body=adUsers(D);break;case 'auction':body=adAuction();break;case 'ann':body=adAnn();break;case 'reserved':body=adReserved(D);break;case 'ip':body=adIp(D);break;case 'trades':body=adTrades(D);break;case 'season':body=adSeason(D);break;case 'log':body=adLogView(D);break;default:body=adReports(D);}
   return head+`<div class="tabs">${tabs.map(([v,k,n])=>`<button class="tab ${UI.adminTab===v?'on':''}" data-act="admin-tab" data-v="${v}">${t(k)}${n?` <span class="cnt hot">${n}</span>`:''}</button>`).join('')}</div><div class="panel">${body}</div>`;
 }
 const statsText=(name,s)=>t('ad_target_stats',{name,buy:s.buy,cancel:s.cancel,rep:s.rep,age:s.age});
@@ -3654,7 +3789,7 @@ function openModal(titleHTML,body,opts){
   $('#modal-root').innerHTML=`<div class="modal-back" data-act="modal-back"><div class="modal ${opts.wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${esc(opts.label||titleHTML.replace(/<[^>]+>/g,''))}"><h3><span>${titleHTML}</span>${opts.noClose?'':`<button class="x" data-act="close" aria-label="${t('close')}">×</button>`}</h3><div class="body">${body}</div></div></div>`;
   const f=$('#modal-root [autofocus]');if(f)f.focus();
 }
-function closeModal(){$('#modal-root').innerHTML='';UI.lotId=null;UI.bidConfirm=null;A.lot=null;UI.detailId=null;UI.buyConfirm=null;UI.offerConfirm=null;UI.forcePw=false;}
+function closeModal(){$('#modal-root').innerHTML='';UI.annOpen=false;UI.lotId=null;UI.bidConfirm=null;A.lot=null;UI.detailId=null;UI.buyConfirm=null;UI.offerConfirm=null;UI.forcePw=false;}
 function back(){if(UI.detailId&&A.detail)renderDetail();else closeModal();}
 function okCancel(a,attrs,label,cls){return `<div class="mbtns"><button class="btn" data-act="sub-cancel">${t('cancel')}</button><button class="btn ${cls||'primary'}" data-act="${a}" ${attrs}>${label||t('confirm')}</button></div>`;}
 const nm=el=>esc(el.dataset.name||'');
@@ -4033,10 +4168,103 @@ const AUC_H={
   async 'ad-auc-ban'(el){await act(()=>api('hv_admin_auc_ban',{p_user:N(el.dataset.uid),p_on:el.dataset.on==='1'}),t('toast_done'));},
 };
 
+/* ================= site announcements ("what's new") =================
+   Posted by the admin. Each one pops up for everyone until they tick "I have read this" (the close button
+   stays off until then). Logged in: kept on the account, so other devices do not ask again; logged out: kept
+   in this browser and handed to the account at the next login. */
+let annAt=0;
+function annAcks(){const a=P.annAck;return a&&typeof a==='object'&&!Array.isArray(a)?a:{};}
+function annText(o){o=o||{};const order=P.lang==='en'?['en','zh','hans']:P.lang==='hans'?['hans','zh','en']:['zh','hans','en'];for(const k of order)if(o[k])return o[k];return '';}
+function annRead(a){return !!a.acked||(annAcks()[a.id]||0)>=a.rev;}
+const ANN_IMG=/^https:\/\/[^\s<>"']+\.(?:png|jpe?g|gif|webp)(?:\?[^\s<>"']*)?$/i;
+function annLinkify(line){
+  const re=/https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)）。，、」]/g;let out='',i=0,m;
+  while((m=re.exec(line))){out+=esc(line.slice(i,m.index))+`<a href="${esc(m[0])}" target="_blank" rel="noopener">${esc(m[0])}</a>`;i=m.index+m[0].length;}
+  return out+esc(line.slice(i));
+}
+/* plain text: blank lines make paragraphs, line breaks stay, links work, a line that is only an image link shows the image */
+function annBodyHTML(text){
+  return String(text||'').replace(/\r/g,'').split(/\n{2,}/).map(par=>`<p>${par.split('\n').map(line=>{
+    const l=line.trim();
+    return ANN_IMG.test(l)?`<a href="${esc(l)}" target="_blank" rel="noopener"><img class="ann-img" src="${esc(l)}" alt="" loading="lazy"></a>`:annLinkify(line);
+  }).join('<br>')}</p>`).join('');
+}
+function annArticle(a,isNew){
+  const up=ts(a.updated_at)-ts(a.created_at)>60e3;
+  return `<article class="ann"><h4>${esc(annText(a.title))}${isNew?` <span class="pill bad">${t('ann_new')}</span>`:''}</h4><div class="muted small">${fmtDate(ts(a.created_at))}${up?' '+t('ann_updated',{d:fmtDate(ts(a.updated_at))}):''}</div><div class="ann-body">${annBodyHTML(annText(a.body))}</div></article>`;
+}
+async function loadAnn(){try{A.ann=await rpc('hv_announcements',{p_token:P.token||null});annAt=Date.now();}catch(e){}}
+/* announcements read while logged out count for the account too */
+async function annSyncLocal(){
+  if(!P.token||!A.ann)return;
+  const L=annAcks(),items=A.ann.filter(a=>!a.acked&&(L[a.id]||0)>=a.rev).map(a=>[a.id,a.rev]);
+  if(!items.length)return;
+  try{await api('hv_ann_ack',{p_items:items});items.forEach(([id])=>{const a=A.ann.find(x=>x.id===id);if(a)a.acked=true;});}catch(e){}
+}
+const annUnread=()=>(A.ann||[]).filter(a=>a.active&&!annRead(a));
+async function annCheck(force){
+  if(UI.annOpen)return;
+  if(force||Date.now()-annAt>10*60e3){await loadAnn();await annSyncLocal();renderFoot();}
+  const L=annUnread();
+  if(!L.length||UI.forcePw||(A.me&&A.me.pw_reset)||UI.annOpen)return;
+  if($('#modal-root').innerHTML)return;          // something else is open; the next check shows it
+  annShow(L);
+}
+function annShow(L){
+  UI.annOpen=true;UI.annShown=L.map(a=>[a.id,a.rev]);
+  openModal(L.length>1?t('ann_unread_n',{n:L.length}):t('ann_title'),`<div class="ann-pop">${L.map(a=>annArticle(a,false)).join('')}</div><div class="ann-foot"><label class="ann-ok"><input type="checkbox" id="ann-ok"> ${t(L.length>1?'ann_ok_n':'ann_ok')}</label><button class="btn primary" data-act="ann-close" id="ann-close" disabled>${t('ann_close')}</button></div>`,{wide:true,noClose:true});
+}
+function renderFoot(){
+  const f=$('#foot');if(!f)return;
+  const n=annUnread().length;
+  f.innerHTML=esc(t('footer')+(isZh()?' '+t('eq_credit'):''))+` <button type="button" class="link ann-link" data-act="ann-list">${t('ann_link')}${n?` <span class="cnt hot">${n}</span>`:''}</button>`;
+}
+function annListHTML(){const L=A.ann||[];return L.length?`<div class="ann-pop">${L.map(a=>annArticle(a,a.active&&!annRead(a))).join('')}</div>`:`<p class="muted" style="margin:0">${t('ann_none')}</p>`;}
+
+/* ---- admin: announcements tab ---- */
+function adAnn(){
+  const L=A.ann||[];
+  const h=`<div class="pad"><p class="muted small" style="margin:0 0 8px">${t('an_desc')}</p><div class="row-btns" style="margin-bottom:10px"><button class="btn primary small" data-act="an-new">${t('an_new')}</button></div>`;
+  if(!L.length)return h+`<div class="empty">${t('an_list_empty')}</div></div>`;
+  return h+`<div class="tablewrap"><table><thead><tr><th>${t('an_col_title')}</th><th>${t('col_status')}</th><th class="num">${t('an_posted')}</th><th class="num">${t('an_acks_col')}</th><th>${t('col_actions')}</th></tr></thead><tbody>${L.map(a=>`<tr><td><b>${esc(annText(a.title))}</b><div class="muted small">${['zh','hans','en'].filter(k=>a.title[k]).map(k=>t('an_lang_'+k)).join(' · ')}${a.rev>1?' · '+t('an_rev',{n:a.rev}):''}</div></td><td>${a.active?`<span class="pill available">${t('an_shown')}</span>`:`<span class="pill cancelled">${t('an_archived')}</span>`}</td><td class="num">${fmtDate(ts(a.created_at))}</td><td class="num">${a.acks??0}</td><td class="acts"><button class="btn small" data-act="an-edit" data-id="${a.id}">${t('an_edit')}</button><button class="btn small" data-act="an-active" data-id="${a.id}" data-on="${a.active?0:1}">${t(a.active?'an_hide':'an_show')}</button><button class="btn small danger" data-act="an-del" data-id="${a.id}">${t('an_del')}</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function anModal(a){
+  const v=(o,k)=>esc((o||{})[k]||'');
+  openModal(t(a?'an_edit':'an_new'),`<div class="form an-form">${['zh','hans','en'].map(k=>`<fieldset class="an-lang"><legend>${t('an_lang_'+k)}</legend><label for="an-t-${k}">${t('an_t')}</label><input id="an-t-${k}" maxlength="120" value="${v(a&&a.title,k)}" autocomplete="off"><label for="an-b-${k}">${t('an_b')}</label><textarea id="an-b-${k}" rows="6" maxlength="6000">${v(a&&a.body,k)}</textarea></fieldset>`).join('')}<p class="muted small" style="margin:0">${t('an_b_hint')}</p><label class="ck-line"><input type="checkbox" id="an-active" ${!a||a.active?'checked':''}> ${t('an_active')}</label>${a?`<label class="ck-line"><input type="checkbox" id="an-renotify"> ${t('an_renotify')}</label>`:''}<div id="m-err" class="err-t small"></div></div>${okCancel('an-save',a?`data-id="${a.id}"`:'',t(a?'an_save_edit':'an_save'))}`,{wide:true});
+}
+const ANN_H={
+  async 'ann-close'(){
+    const ck=$('#ann-ok');if(!ck||!ck.checked){toast(t('ann_need_tick'),true);return;}
+    const items=UI.annShown||[],keep=new Set((A.ann||[]).map(a=>String(a.id))),L={};
+    for(const [k,v] of Object.entries(annAcks()))if(keep.has(k))L[k]=v;      // only announcements that still exist
+    items.forEach(([id,rev])=>{L[id]=rev;});P.annAck=L;savePrefs();
+    (A.ann||[]).forEach(a=>{if(items.some(([id,rev])=>id===a.id&&rev===a.rev))a.acked=true;});
+    UI.annOpen=false;closeModal();renderFoot();
+    if(P.token){try{await api('hv_ann_ack',{p_items:items});}catch(e){}}
+  },
+  async 'ann-list'(){
+    openModal(t('ann_title'),annListHTML(),{wide:true});
+    if(!A.ann||Date.now()-annAt>60e3){await loadAnn();const b=$('#modal-root .body');if(b&&!UI.annOpen&&$('#modal-root h3 span').textContent===t('ann_title'))b.innerHTML=annListHTML();renderFoot();}
+  },
+  'an-new'(){anModal(null);},
+  'an-edit'(el){const a=(A.ann||[]).find(x=>x.id===N(el.dataset.id));if(a)anModal(a);},
+  async 'an-save'(el){
+    const ti={},bo={};
+    ['zh','hans','en'].forEach(k=>{const x=val('an-t-'+k).trim(),y=val('an-b-'+k).trim();if(x)ti[k]=x;if(y)bo[k]=y;});
+    if(!Object.keys(ti).some(k=>bo[k])){setErr('E_ANN_EMPTY');return;}
+    const id=el.dataset.id?N(el.dataset.id):null,rn=$('#an-renotify');
+    const ok=await act(()=>api('hv_admin_ann_save',{p_id:id,p_title:ti,p_body:bo,p_active:$('#an-active').checked,p_renotify:!!(rn&&rn.checked)}),t(id?'an_updated_ok':'an_saved'));
+    if(ok){closeModal();annCheck(true);}
+  },
+  async 'an-active'(el){const ok=await act(()=>api('hv_admin_ann_active',{p_id:N(el.dataset.id),p_active:el.dataset.on==='1'}),t('toast_done'));if(ok)annCheck(true);},
+  'an-del'(el){const a=(A.ann||[]).find(x=>x.id===N(el.dataset.id));openModal(t('an_del'),`<p style="margin:0 0 6px"><b>${esc(a?annText(a.title):'')}</b></p><p style="margin:0">${t('an_del_q')}</p>${okCancel('an-del-go',`data-id="${el.dataset.id}"`,t('an_del'),'danger')}`);},
+  async 'an-del-go'(el){const ok=await act(()=>api('hv_admin_ann_delete',{p_id:N(el.dataset.id)}),t('toast_done'));if(ok){closeModal();await loadAnn();renderFoot();}},
+};
+
 const H={
   noop(){},
   close(){closeModal();},
-  'modal-back'(el,e){if(e.target===el&&!UI.forcePw)closeModal();},
+  'modal-back'(el,e){if(e.target===el&&!UI.forcePw&&!UI.annOpen)closeModal();},
   'sub-cancel'(){back();},
   world(el){P.world=el.dataset.v;savePrefs();UI.filters.seller='';UI.page=1;A.market=null;if(UI.view!=='market')go('market');else{render();refresh(true);}},
   theme(){P.theme=P.theme==='dark'?'light':'dark';applyTheme();savePrefs();renderHeader();const b=$('.theme-btn');if(b)b.focus();},
@@ -4197,14 +4425,14 @@ const H={
   season(){mSeason();},
   'season-ok'(){const v=val('season-next').trim();if(!SEASON_RE.test(v)){toast(t('E_SEASON'),true);return;}closeModal();let r=null;act(async()=>{r=await api('hv_admin_season_end',{p_next:v});}).then(ok=>{if(ok&&r)toast(t('ad_season_done',{n:r.n,s:r.s}));});},
 };
-Object.assign(H,AUC_H);
+Object.assign(H,AUC_H,ANN_H);
 async function doLogin(){
   const name=val('m-user').trim(),pw=val('m-pw');
   if(!name){setErr('err_name_req');return;}
   try{
     const r=await rpc('hv_login',{p_name:name,p_pw:pw});
     if(r.error){setErr(r.error);return;}
-    P.token=r.token;A.me=r.me;savePrefs();closeModal();toast(t('welcome',{name:r.me.name}));await refresh(true);checkForcedPw();
+    P.token=r.token;A.me=r.me;savePrefs();closeModal();toast(t('welcome',{name:r.me.name}));await refresh(true);checkForcedPw();annCheck(true);
   }catch(e){if(e.code&&T.zh[e.code]!==undefined)setErr(e.code);else handleErr(e);}
 }
 async function doRegister(){
@@ -4226,7 +4454,7 @@ async function doChangePw(){
   if(pw!==pw2){setErr('err_pw_match');return;}
   try{
     A.me=await api('hv_change_pw',{p_cur:forced?'':val('m-cur'),p_new:pw});
-    UI.forcePw=false;closeModal();toast(t('pw_changed'));await refresh(true);
+    UI.forcePw=false;closeModal();toast(t('pw_changed'));await refresh(true);annCheck(true);
   }catch(e){if(e.code==='E_CUR_PW'||e.code==='E_PW_SHORT'||e.code==='E_RESET_PW')setErr(e.code);else handleErr(e);}
 }
 
@@ -4240,6 +4468,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.datas
 document.addEventListener('input',e=>{
   const el=e.target;
   if(el.dataset.bprice!==undefined){el.classList.remove('bad');el.classList.toggle('chg',el.dataset.was!==undefined&&priceIn(el.value)!==N(el.dataset.was));return;}
+  if(el.id==='ann-ok'){const b=$('#ann-close');if(b)b.disabled=!el.checked;return;}
   if(el.id==='bid-in'){const c=el.value.replace(/[^0-9.,kKmMcC]/g,'');if(c!==el.value)el.value=c;bidPrev();const e=$('#m-err');if(e)e.textContent='';return;}
   if(el.dataset.aucstart!==undefined){el.classList.remove('err');return;}
   if(el.id==='offer-in'){const c=el.value.replace(/[^0-9.,kKmMcC]/g,'');if(c!==el.value)el.value=c;offerPrev();return;}
@@ -4277,7 +4506,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target&&e.target.dataset&&e.target.dataset.aucstart!==undefined){e.preventDefault();const b=document.querySelector(`[data-act="auc-add"][data-did="${e.target.dataset.aucstart}"]`);if(b)b.click();return;}
   if(e.key==='Enter'&&e.target&&e.target.id==='offer-in'){e.preventDefault();const b=$('[data-act="offer-send"]');if(b)b.click();return;}
   if(e.key==='Escape'&&UI.eqOpen&&!$('#modal-root').innerHTML){eqClose(true);return;}
-  if(e.key==='Escape'&&$('#modal-root').innerHTML&&!UI.forcePw){if($('#modal-root .detail'))closeModal();else back();}
+  if(e.key==='Escape'&&$('#modal-root').innerHTML&&!UI.forcePw&&!UI.annOpen){if($('#modal-root .detail'))closeModal();else back();}
   if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.id&&e.target.id.startsWith('pm-in-')){const b=e.target.parentElement.querySelector('[data-act="pm-send"]');if(b)b.click();}
 });
 function route(){
@@ -4298,7 +4527,9 @@ applyTheme();
   try{await loadMe();}catch(e){}
   route();
   checkForcedPw();
+  annCheck(true);
 })();
+setInterval(()=>{if(!document.hidden&&!UI.busy&&!$('#modal-root').innerHTML)annCheck(false);},60000);
 
 </script>
 </body>
