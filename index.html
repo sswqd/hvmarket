@@ -399,6 +399,35 @@ line-height: inherit;
 .hv-eq-heavy { background:#111; color:#fff; }
 @media (max-width:640px){.seg button{padding:3px 7px}}
 html:lang(zh-Hans){--font-body: Verdana, "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; --font-display: Georgia, "Times New Roman", "Microsoft YaHei", serif}
+.auc-banner{margin:0 0 12px}
+.cd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd.hot{color:var(--bad-tx,var(--bad));font-weight:700}
+.lot-h{display:grid;gap:4px;margin-bottom:8px}
+.lot-nm{font-size:15px;font-weight:700}
+.lot-p{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.lot-p>div{flex:1 1 150px;border:1px solid var(--line);border-radius:3px;padding:6px 10px;background:var(--bg)}
+.lot-p>div>span{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.lot-p .price{font-size:18px}
+.lot .notice{margin-top:6px}
+.bidbox{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:grid;gap:6px}
+.bidrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bidrow input{width:160px}
+.auc-hist li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tag.auc{border-style:solid;color:var(--q-legendary);border-color:currentColor}
+.auc-rules ul.rules{padding-left:18px;display:grid;gap:6px;margin:0 0 14px}
+.rule-list{margin:0;padding-left:18px;display:grid;gap:4px}
+.rl{white-space:nowrap}
+.rl b{color:var(--muted);font-weight:400;margin-right:2px}
+.auc-mine h3,.adauc h3{margin:16px 0 6px}
+.auc-mine h3:first-child{margin-top:0}
+.auc-no{margin-top:8px;font-size:12px}
+.auc-no summary{cursor:pointer;color:var(--muted)}
+.ar-body{max-height:min(50vh,520px);overflow:auto;border:1px solid var(--line);border-radius:3px;padding:2px 12px;margin:6px 0;background:var(--panel-2,var(--panel))}
+.ar-build .eqf-sel{border:0;padding:4px 0}
+.ar-prev{margin:6px 0 4px}
+.ar-names{columns:2;column-gap:16px;margin:4px 0 0}
+.price-in.err,#bid-in.err{border-color:var(--bad)}
+@media (max-width:600px){.ar-names{columns:1}.lot-p>div{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -909,7 +938,190 @@ const T={zh:{
  log_warn:'警告 {name}：{msg}',log_ban:'停權 {name}（{dur}）：{reason}',log_unban:'解除 {name} 的停權',log_pw:'重設 {name} 的密碼',log_del:'刪除帳號 {name}',log_resolve:'處理檢舉 #{id}：{note}',log_ip:'確認同 IP 帳號沒問題：{names}',log_exclude:'排除成交紀錄：{item}',log_include:'恢復成交紀錄：{item}',log_season:"Isekai 換季，封存 {n} 件，進入賽季 {s}",
  n_buy:'{u} 想買你的 {item}，已變成交易中。請用 MoogleMail 以 CoD 寄給 {u}。',n_msg:'{u} 在 {item} 傳了私訊給你。',n_buyer_cancel:'{u} 放棄購買 {item}，商品已回到上架中。',n_seller_cancel:'賣家取消了 {item} 的交易：{r}。',n_sold:'{item} 交易完成，賣家已標記售出。',n_wait:'你候補的 {item} 又可以購買了。',n_admin_pm:'管理員訊息：{text}',n_ban:'你的帳號已被停權（{dur}）：{reason}',n_unban:'你的帳號已解除停權。',n_archived:'Isekai 換季，你有 {n} 件 ISK 商品已封存。',n_report_done:'你提交的檢舉已處理，謝謝回報。',n_report:'{a} 檢舉了 {b}，請到管理後台查看。',n_ip:'新註冊的 {u} 與 {others} 使用相同 IP，請到管理後台確認。',
  just_now:'剛剛',hours_ago:'{h} 小時前',days_ago:'{d} 天前',deleted_user:'（已刪除）',
- footer:'本站只是刊登平台，交易請玩家之間自行用 MoogleMail 以 CoD 完成。只接受遊戲內 Credits，禁止任何現金交易。'
+ footer:'本站只是刊登平台，交易請玩家之間自行用 MoogleMail 以 CoD 完成。只接受遊戲內 Credits，禁止任何現金交易。',
+ nav_auction:"拍賣",
+ auc_title:"每週拍賣",
+ auc_sub:"主世界 L 品質對名裝備 · 週一到週五上架，週六、週日競價",
+ auc_tw:"（台灣 {t}）",
+ auc_ph_listing:"<b>預展中</b>：這週的拍品 {when} 開始競價，還有 {cd}。現在可以上架拍品，也可以先加最愛。",
+ auc_ph_bidding:"<b>競價中</b>：{when} 結束，還有 {cd}。最後 15 分鐘內有人出價，那件就延長 5 分鐘。",
+ auc_ph_overtime:"<b>延長中</b>：還有 {n} 件拍品因為最後幾分鐘有人出價而延長，其餘已結標。",
+ auc_ph_closed:"<b>本週拍賣已結束</b>：下次上架從 {when} 開始（還有 {cd}）。",
+ auc_tab_lots:"本週拍品",
+ auc_tab_mine:"我的拍賣",
+ auc_tab_last:"上週結果",
+ auc_tab_rules:"規則與對名",
+ auc_col_price:"目前價格",
+ auc_col_left:"剩餘時間",
+ auc_col_final:"成交價",
+ auc_col_winner:"得標者",
+ auc_start_col:"起標價",
+ auc_start_lbl:"起標",
+ auc_bids_n:"{n} 次出價",
+ auc_done:"已結束",
+ auc_cd_d:"{d} 天 {h} 小時",
+ auc_cd_h:"{h} 小時 {m} 分",
+ auc_starts_in:"開始競價還有",
+ auc_ext_n:"已延長 {n} 次",
+ auc_ext_n_long:"最後幾分鐘有人出價，已延長 {n} 次（每次 5 分鐘）。",
+ auc_yours:"你的拍品",
+ auc_me:"你",
+ auc_st_won:"你得標",
+ auc_st_ended:"已結標",
+ auc_st_unsold:"流標",
+ auc_st_preview:"預展",
+ auc_st_leading:"領先",
+ auc_st_outbid:"被超標",
+ auc_st_live:"競價中",
+ auc_st_sold:"已結標",
+ auc_st_cancelled:"已取消",
+ auc_none_yet:"這週還沒有拍品。週一到週五都可以上架。",
+ auc_none:"這週沒有拍品。",
+ auc_last_none:"上週沒有拍品。",
+ auc_lot:"拍品",
+ auc_lot_seller:"賣家",
+ auc_favs_n:"{n} 人加入最愛",
+ auc_lot_price:"目前價格",
+ auc_lot_start:"起標價（尚無出價）",
+ auc_lot_bids:"出價次數",
+ auc_lot_end:"結束時間",
+ auc_lot_starts:"開始競價",
+ auc_won_you:"你以 {p} C 得標！請等賣家 {name} 用 MoogleMail 以 CoD 寄給你，收到後付款完成交易（3 天內）。",
+ auc_sold_you:"你的拍品由 {name} 以 {p} C 得標，已變成交易中。請在 3 天內用 MoogleMail 以 CoD 寄給 {name}。",
+ auc_ended_win:"已結標：{name} 以 {p} C 得標。",
+ auc_ended_none:"流標：沒有人出價，已退回賣家。",
+ auc_cancelled_note:"已被管理員取消：{note}",
+ auc_your_lot:"這是你的拍品。",
+ auc_you_lead:"你目前領先。你的代理上限是 {max} C，別人出價時系統會自動幫你往上加。",
+ auc_you_outbid:"你已被超標（你的上限是 {max} C）。要繼續競標，請出更高的價格。",
+ auc_not_yet:"週六 00:00（台灣時間）開始競價。可以先加最愛，開始時會通知你。",
+ auc_need_login:"登入後才能出價。",
+ auc_banned_note:"你的拍賣權限已被管理員停用，不能出價或上拍。",
+ auc_bid_label:"你的最高出價（代理上限）",
+ auc_raise_label:"調高你的代理上限",
+ auc_bid_btn:"出價",
+ auc_raise_btn:"調高上限",
+ auc_bid_hint:"最低 {min} C。系統只會出到剛好領先的價格，有人出價時再自動往上加（每次至少 5%），最多到你的上限。上限不會公開。",
+ auc_raise_hint:"你目前領先。要比你現在的上限 {max} C 高；調高上限不會讓價格上漲。",
+ auc_bid_need:"請輸入金額，例如 120k 或 1.5m。",
+ auc_raise_low:"要比你目前的上限高。",
+ auc_confirm_body:"你的最高出價：<b>{amt} C</b>（{full} Credits）。出價後不能取消或調低。",
+ auc_confirm_raise:"把你的代理上限調高到 <b>{amt} C</b>（{full} Credits）？調高後不能調低。",
+ auc_confirm_big:"注意：這是目前價格的 {x} 倍以上，請確認沒有多打一個 0。",
+ auc_confirm_btn:"確認出價",
+ auc_bid_ok_lead:"出價成功，你目前領先，價格 {p} C。",
+ auc_bid_ok_out:"已出價，但有人的代理上限比你高，目前價格 {p} C。",
+ auc_bid_ok_raise:"已調高你的上限。",
+ auc_ext_toast:"這件拍品延長到 {t} 結束。",
+ auc_hist:"出價紀錄",
+ auc_hist_auto:"自動",
+ auc_hist_none:"還沒有人出價。",
+ auc_fav_on:"已加入最愛，開始競價時會通知你。",
+ auc_fav_off:"已從最愛移除。",
+ auc_my_lots:"我這週的拍品",
+ auc_my_last:"上週的拍品",
+ auc_my_none:"這週還沒有上拍。",
+ auc_slots:"本週還能上 {n} 件（每人每週最多 {max} 件）。",
+ auc_add_title:"上拍：從未上架區選裝備",
+ auc_add_hint:"這裡只列出未上架區裡主世界、L 品質的裝備。先到「上架」頁用 HVUT 匯入，裝備會放進未上架區。起標價最低 50k。",
+ auc_add_none:"未上架區沒有符合拍賣對名的 L 裝備。",
+ auc_not_ok_n:"另有 {n} 件 L 裝備不在拍賣對名清單內",
+ auc_add_btn:"上拍",
+ auc_added:"已上拍。",
+ auc_closed_add:"上架時間是每週一 00:00 到週五 23:59（台灣時間），現在不能新增拍品。下次上架：{when}。",
+ auc_start_hint:"最低 50k，週六開始競價前都可以改。",
+ auc_edit_start:"改起標價",
+ auc_withdraw:"撤下",
+ auc_withdrawn:"已撤下，裝備回到未上架區。",
+ auc_withdraw_q:"撤下這件拍品？裝備會回到未上架區，並空出本週的一個名額。",
+ auc_locked_short:"競價中，不能修改",
+ auc_won_by:"得標者：{name}",
+ auc_unsold_note:"沒有人出價，已退回未上架區。",
+ auc_backout_tag:"得標者未完成",
+ auc_second_given:"已轉給次高出價者",
+ auc_go_trade:"查看交易",
+ auc_second_btn:"轉給次高出價者（{name}，{p} C）",
+ auc_second_title:"轉給次高出價者",
+ auc_second_q:"得標者沒有完成交易。要把這件以 {p} C（對方出過的最高價）轉給次高出價者 {name} 嗎？會直接變成交易中；對方不想買了可以放棄。",
+ auc_second_go:"轉給對方",
+ auc_second_done:"已轉給次高出價者，請用 MoogleMail 以 CoD 寄出。",
+ auc_tag:"拍賣",
+ auc_deadline:"請在 {d} 前完成",
+ auc_wd_note:"拍賣得標者未完成交易，可以轉給次高出價者。",
+ btn_auc_second:"轉給次高出價者…",
+ auc_rules_list:"拍賣對名清單",
+ auc_rules_list_hint:"名稱符合任一條就可以上拍（同一條裡同一區的選項任一符合即可，不同區都要符合）。",
+ auc_rules_none:"管理員還沒設定拍賣對名清單，暫時不能上拍。",
+ auc_rules_html:"<ul class=\"rules\"><li><b>時間（台灣時間）</b>：每週一 00:00 到週五 23:59 上架，週六 00:00 到週日 22:00 競價。網站會用你裝置的時區顯示時間。</li><li><b>拍品</b>：只收主世界、L 品質、名稱在下方對名清單內的裝備；每人每週最多上拍 4 件。同一件裝備不能同時在市場上架。</li><li><b>出價</b>：起標價由賣家自訂，最低 50k。第一標可以直接出起標價，之後每次至少要比目前價格多 5%（無條件進位到整 k）。</li><li><b>代理出價</b>：你輸入的是你的最高出價。系統只會出到剛好領先的價格，有人出價時再自動往上加，最多到你的上限。上限一樣時，先出價的人領先。上限不會公開。</li><li><b>防燒秒</b>：最後 15 分鐘內有人出價，那件拍品就延長 5 分鐘。每件分開算；系統自動代理回標不另外延長。</li><li><b>不能反悔</b>：出價不能取消或調低，真的按錯請聯絡管理員。週六開始競價後，賣家也不能修改或撤下拍品。</li><li><b>結標</b>：得標的拍品會變成「交易中」，賣家在 3 天內用 MoogleMail 以 CoD 寄給得標者，付款即完成。沒人出價會自動退回賣家的未上架區。</li><li><b>跑單</b>：得標者放棄或沒有回應會留下紀錄，管理員可以停用他的拍賣權限；賣家可以用次高出價者出過的最高價轉給對方。</li><li><b>隱私</b>：出價紀錄公開，但名字會打碼；賣家在結標後才看得到得標者。</li></ul>",
+ E_AUC_NOT_YET:"還沒開始競價（每週六 00:00 台灣時間開始）。",
+ E_AUC_ENDED:"這件拍品已經結標了。",
+ E_AUC_CLOSED:"現在不是上架時間（每週一 00:00 到週五 23:59，台灣時間）。",
+ E_AUC_START:"起標價最低 50k。",
+ E_AUC_NAME:"這件裝備不在拍賣對名清單內。",
+ E_AUC_MAX:"每人每週最多上拍 4 件。",
+ E_AUC_WORLD:"拍賣目前只開放主世界。",
+ E_AUC_LOCKED:"已經開始競價，不能修改或撤下。",
+ E_AUC_BANNED:"你的拍賣權限已被管理員停用。",
+ E_AUC_OWN:"不能對自己的拍品出價。",
+ E_BID_LOW:"出價太低了，請至少出到最低出價。",
+ E_AUC_RULE_EMPTY:"至少要選一個條件。",
+ E_AUC_RULE_DUP:"已經有一模一樣的規則了。",
+ E_IN_AUCTION:"這件裝備正在拍賣中。",
+ n_auc_outbid:"你在 {item} 的出價被超過了，目前價格 {price} C。",
+ n_auc_won:"你以 {price} C 得標 {item}！請等 {u} 用 MoogleMail 以 CoD 寄給你，3 天內付款完成交易。",
+ n_auc_sold:"你的拍品 {item} 由 {u} 以 {price} C 得標，已變成交易中。請在 3 天內用 MoogleMail 以 CoD 寄給 {u}。",
+ n_auc_unsold:"你的拍品 {item} 沒有人出價，已退回未上架區。",
+ n_auc_start:"你加入最愛的拍品 {item} 開始競價了（起標價 {price} C）。",
+ n_auc_second:"得標者沒有完成交易，{u} 把 {item} 以你出過的最高價 {price} C 轉給你，已變成交易中。如果不想買了，可以在「我的交易」放棄。",
+ n_auc_cancelled:"拍品 {item} 已被管理員取消：{note}",
+ n_auc_bid_cancelled:"你對 {item} 的出價 {price} C 已被管理員取消。",
+ ev_auction:"拍賣結標：{p} C（{n} 次出價）",
+ r_auction:"改送拍賣",
+ ad_auction:"拍賣",
+ ar_title:"拍賣對名規則",
+ ar_desc:"只有 L 品質、而且名稱符合任一條規則的裝備可以上拍。每條規則用「裝備篩選」設定：同一區可以選好幾個（任一符合），不同區都要符合。刪除規則不影響已經上拍的拍品。",
+ ar_add:"新增規則",
+ ar_rule:"規則",
+ ar_note:"備註",
+ ar_note_ph:"選填，例如「火抗相位手套」",
+ ar_build_hint:"選出這條規則要符合的條件。L 品質一定有前綴和後綴，所以這裡沒有「無前綴／無後綴」。",
+ ar_pick:"先在上面選條件，這裡會列出市場上目前符合的 L 裝備給你核對。",
+ ar_preview:"目前市場上符合的 L 裝備：上架中 {a} 件、已售出 {s} 件。例如：",
+ ar_preview_none:"目前市場上沒有符合的 L 裝備（規則還是可以存）。",
+ ar_save:"儲存規則",
+ ar_saved:"已新增規則。",
+ ar_del:"刪除規則",
+ ar_deleted:"已刪除規則。",
+ ar_del_q:"刪除這條規則？已經上拍的拍品不受影響，之後就不能再用這條規則上拍。",
+ ar_empty:"還沒有任何規則，賣家現在不能上拍。",
+ al_title:"本週與上週的拍品",
+ al_desc:"可以取消打錯的出價（拍品會依其他出價重新計算），或取消整件拍品（裝備退回賣家）。「與賣家同 IP」表示這筆出價來自賣家用過的網路，可能是自己灌價。",
+ al_none:"本週和上週都沒有拍品。",
+ al_week:"{d} 週",
+ al_who:"出價者",
+ al_max:"上限",
+ al_when:"時間",
+ al_bids:"全部出價（{n}）",
+ al_bids_hint:"只有管理員看得到：真實名稱和每個人的代理上限。",
+ al_same_ip:"與賣家同 IP",
+ al_cancelled:"已取消",
+ al_cancel_bid:"取消出價",
+ al_cancel_bid_q:"取消 {who} 的出價（上限 {p} C）？拍品會依其他出價重新計算，並通知對方。",
+ al_cancel_lot:"取消拍品",
+ al_note:"取消原因（會通知賣家和出價者）",
+ al_note_need:"請填寫取消原因。",
+ ad_u_auc:"拍賣",
+ ad_auc_ban:"停權拍賣",
+ ad_auc_unban:"恢復拍賣",
+ ad_auc_banned:"拍賣停權中",
+ ad_auc_backout:"跑單 {n} 次",
+ log_auc_rule_add:"新增拍賣對名規則：{rule}",
+ log_auc_rule_del:"刪除拍賣對名規則：{rule}",
+ log_auc_cancel:"取消 {u} 的拍品 {item}：{note}",
+ log_auc_bid_cancel:"取消 {u} 對 {item} 的出價（{p}）",
+ log_auc_ban:"停用 {name} 的拍賣權限",
+ log_auc_unban:"恢復 {name} 的拍賣權限",
+ log_auc_error:"拍賣 #{id} 結標時出錯：{e}",
 },
 hans:{
  brand:"HV 装备市集",
@@ -1360,7 +1572,190 @@ hans:{
  log_warn:'警告 {name}：{msg}',log_ban:'封禁 {name}（{dur}）：{reason}',log_unban:'解除 {name} 的封禁',log_pw:'重设 {name} 的密码',log_del:'删除账号 {name}',log_resolve:'处理举报 #{id}：{note}',log_ip:'确认同 IP 账号没问题：{names}',log_exclude:'排除成交纪录：{item}',log_include:'恢复成交纪录：{item}',log_season:"Isekai 换季，封存 {n} 件，进入赛季 {s}",
  n_buy:'{u} 想买你的 {item}，已变成交易中。请用 MoogleMail 以 CoD 寄给 {u}。',n_msg:'{u} 在 {item} 传了私信给你。',n_buyer_cancel:'{u} 放弃购买 {item}，商品已回到上架中。',n_seller_cancel:'卖家取消了 {item} 的交易：{r}。',n_sold:'{item} 交易完成，卖家已标记售出。',n_wait:'你候补的 {item} 又可以购买了。',n_admin_pm:'管理员消息：{text}',n_ban:'你的账号已被封禁（{dur}）：{reason}',n_unban:'你的账号已解除封禁。',n_archived:'Isekai 换季，你有 {n} 件 ISK 商品已封存。',n_report_done:'你提交的举报已处理，谢谢回报。',n_report:'{a} 举报了 {b}，请到管理后台查看。',n_ip:'新注册的 {u} 与 {others} 使用相同 IP，请到管理后台确认。',
  just_now:'刚刚',hours_ago:'{h} 小时前',days_ago:'{d} 天前',deleted_user:'（已删除）',
- footer:'本站只是刊登平台，交易请玩家之间自行用 MoogleMail 以 CoD 完成。只接受游戏内 Credits，禁止任何现金交易。'
+ footer:'本站只是刊登平台，交易请玩家之间自行用 MoogleMail 以 CoD 完成。只接受游戏内 Credits，禁止任何现金交易。',
+ nav_auction:"拍卖",
+ auc_title:"每周拍卖",
+ auc_sub:"主世界 L 品质对名装备 · 周一到周五上架，周六、周日竞价",
+ auc_tw:"（台湾 {t}）",
+ auc_ph_listing:"<b>预展中</b>：这周的拍品 {when} 开始竞价，还有 {cd}。现在可以上架拍品，也可以先加最爱。",
+ auc_ph_bidding:"<b>竞价中</b>：{when} 结束，还有 {cd}。最后 15 分钟内有人出价，那件就延长 5 分钟。",
+ auc_ph_overtime:"<b>延长中</b>：还有 {n} 件拍品因为最后几分钟有人出价而延长，其余已结标。",
+ auc_ph_closed:"<b>本周拍卖已结束</b>：下次上架从 {when} 开始（还有 {cd}）。",
+ auc_tab_lots:"本周拍品",
+ auc_tab_mine:"我的拍卖",
+ auc_tab_last:"上周结果",
+ auc_tab_rules:"规则与对名",
+ auc_col_price:"目前价格",
+ auc_col_left:"剩余时间",
+ auc_col_final:"成交价",
+ auc_col_winner:"得标者",
+ auc_start_col:"起标价",
+ auc_start_lbl:"起标",
+ auc_bids_n:"{n} 次出价",
+ auc_done:"已结束",
+ auc_cd_d:"{d} 天 {h} 小时",
+ auc_cd_h:"{h} 小时 {m} 分",
+ auc_starts_in:"开始竞价还有",
+ auc_ext_n:"已延长 {n} 次",
+ auc_ext_n_long:"最后几分钟有人出价，已延长 {n} 次（每次 5 分钟）。",
+ auc_yours:"你的拍品",
+ auc_me:"你",
+ auc_st_won:"你得标",
+ auc_st_ended:"已结标",
+ auc_st_unsold:"流拍",
+ auc_st_preview:"预展",
+ auc_st_leading:"领先",
+ auc_st_outbid:"被超价",
+ auc_st_live:"竞价中",
+ auc_st_sold:"已结标",
+ auc_st_cancelled:"已取消",
+ auc_none_yet:"这周还没有拍品。周一到周五都可以上架。",
+ auc_none:"这周没有拍品。",
+ auc_last_none:"上周没有拍品。",
+ auc_lot:"拍品",
+ auc_lot_seller:"卖家",
+ auc_favs_n:"{n} 人加入最爱",
+ auc_lot_price:"目前价格",
+ auc_lot_start:"起标价（尚无出价）",
+ auc_lot_bids:"出价次数",
+ auc_lot_end:"结束时间",
+ auc_lot_starts:"开始竞价",
+ auc_won_you:"你以 {p} C 得标！请等卖家 {name} 用 MoogleMail 以 CoD 寄给你，收到后付款完成交易（3 天内）。",
+ auc_sold_you:"你的拍品由 {name} 以 {p} C 得标，已变成交易中。请在 3 天内用 MoogleMail 以 CoD 寄给 {name}。",
+ auc_ended_win:"已结标：{name} 以 {p} C 得标。",
+ auc_ended_none:"流拍：没有人出价，已退回卖家。",
+ auc_cancelled_note:"已被管理员取消：{note}",
+ auc_your_lot:"这是你的拍品。",
+ auc_you_lead:"你目前领先。你的代理上限是 {max} C，别人出价时系统会自动帮你往上加。",
+ auc_you_outbid:"你已被超价（你的上限是 {max} C）。要继续竞标，请出更高的价格。",
+ auc_not_yet:"周六 00:00（台湾时间）开始竞价。可以先加最爱，开始时会通知你。",
+ auc_need_login:"登录后才能出价。",
+ auc_banned_note:"你的拍卖权限已被管理员停用，不能出价或上拍。",
+ auc_bid_label:"你的最高出价（代理上限）",
+ auc_raise_label:"调高你的代理上限",
+ auc_bid_btn:"出价",
+ auc_raise_btn:"调高上限",
+ auc_bid_hint:"最低 {min} C。系统只会出到刚好领先的价格，有人出价时再自动往上加（每次至少 5%），最多到你的上限。上限不会公开。",
+ auc_raise_hint:"你目前领先。要比你现在的上限 {max} C 高；调高上限不会让价格上涨。",
+ auc_bid_need:"请输入金额，例如 120k 或 1.5m。",
+ auc_raise_low:"要比你目前的上限高。",
+ auc_confirm_body:"你的最高出价：<b>{amt} C</b>（{full} Credits）。出价后不能取消或调低。",
+ auc_confirm_raise:"把你的代理上限调高到 <b>{amt} C</b>（{full} Credits）？调高后不能调低。",
+ auc_confirm_big:"注意：这是目前价格的 {x} 倍以上，请确认没有多打一个 0。",
+ auc_confirm_btn:"确认出价",
+ auc_bid_ok_lead:"出价成功，你目前领先，价格 {p} C。",
+ auc_bid_ok_out:"已出价，但有人的代理上限比你高，目前价格 {p} C。",
+ auc_bid_ok_raise:"已调高你的上限。",
+ auc_ext_toast:"这件拍品延长到 {t} 结束。",
+ auc_hist:"出价记录",
+ auc_hist_auto:"自动",
+ auc_hist_none:"还没有人出价。",
+ auc_fav_on:"已加入最爱，开始竞价时会通知你。",
+ auc_fav_off:"已从最爱移除。",
+ auc_my_lots:"我这周的拍品",
+ auc_my_last:"上周的拍品",
+ auc_my_none:"这周还没有上拍。",
+ auc_slots:"本周还能上 {n} 件（每人每周最多 {max} 件）。",
+ auc_add_title:"上拍：从未上架区选装备",
+ auc_add_hint:"这里只列出未上架区里主世界、L 品质的装备。先到「上架」页用 HVUT 导入，装备会放进未上架区。起标价最低 50k。",
+ auc_add_none:"未上架区没有符合拍卖对名的 L 装备。",
+ auc_not_ok_n:"另有 {n} 件 L 装备不在拍卖对名清单内",
+ auc_add_btn:"上拍",
+ auc_added:"已上拍。",
+ auc_closed_add:"上架时间是每周一 00:00 到周五 23:59（台湾时间），现在不能新增拍品。下次上架：{when}。",
+ auc_start_hint:"最低 50k，周六开始竞价前都可以改。",
+ auc_edit_start:"改起标价",
+ auc_withdraw:"撤下",
+ auc_withdrawn:"已撤下，装备回到未上架区。",
+ auc_withdraw_q:"撤下这件拍品？装备会回到未上架区，并空出本周的一个名额。",
+ auc_locked_short:"竞价中，不能修改",
+ auc_won_by:"得标者：{name}",
+ auc_unsold_note:"没有人出价，已退回未上架区。",
+ auc_backout_tag:"得标者未完成",
+ auc_second_given:"已转给次高出价者",
+ auc_go_trade:"查看交易",
+ auc_second_btn:"转给次高出价者（{name}，{p} C）",
+ auc_second_title:"转给次高出价者",
+ auc_second_q:"得标者没有完成交易。要把这件以 {p} C（对方出过的最高价）转给次高出价者 {name} 吗？会直接变成交易中；对方不想买了可以放弃。",
+ auc_second_go:"转给对方",
+ auc_second_done:"已转给次高出价者，请用 MoogleMail 以 CoD 寄出。",
+ auc_tag:"拍卖",
+ auc_deadline:"请在 {d} 前完成",
+ auc_wd_note:"拍卖得标者未完成交易，可以转给次高出价者。",
+ btn_auc_second:"转给次高出价者…",
+ auc_rules_list:"拍卖对名清单",
+ auc_rules_list_hint:"名称符合任一条就可以上拍（同一条里同一区的选项任一符合即可，不同区都要符合）。",
+ auc_rules_none:"管理员还没设置拍卖对名清单，暂时不能上拍。",
+ auc_rules_html:"<ul class=\"rules\"><li><b>时间（台湾时间）</b>：每周一 00:00 到周五 23:59 上架，周六 00:00 到周日 22:00 竞价。网站会用你设备的时区显示时间。</li><li><b>拍品</b>：只收主世界、L 品质、名称在下方对名清单内的装备；每人每周最多上拍 4 件。同一件装备不能同时在市场上架。</li><li><b>出价</b>：起标价由卖家自定，最低 50k。第一标可以直接出起标价，之后每次至少要比目前价格多 5%（无条件进位到整 k）。</li><li><b>代理出价</b>：你输入的是你的最高出价。系统只会出到刚好领先的价格，有人出价时再自动往上加，最多到你的上限。上限一样时，先出价的人领先。上限不会公开。</li><li><b>防秒杀</b>：最后 15 分钟内有人出价，那件拍品就延长 5 分钟。每件分开算；系统自动代理回标不另外延长。</li><li><b>不能反悔</b>：出价不能取消或调低，真的按错请联系管理员。周六开始竞价后，卖家也不能修改或撤下拍品。</li><li><b>结标</b>：得标的拍品会变成「交易中」，卖家在 3 天内用 MoogleMail 以 CoD 寄给得标者，付款即完成。没人出价会自动退回卖家的未上架区。</li><li><b>跑单</b>：得标者放弃或没有回应会留下记录，管理员可以停用他的拍卖权限；卖家可以用次高出价者出过的最高价转给对方。</li><li><b>隐私</b>：出价记录公开，但名字会打码；卖家在结标后才看得到得标者。</li></ul>",
+ E_AUC_NOT_YET:"还没开始竞价（每周六 00:00 台湾时间开始）。",
+ E_AUC_ENDED:"这件拍品已经结标了。",
+ E_AUC_CLOSED:"现在不是上架时间（每周一 00:00 到周五 23:59，台湾时间）。",
+ E_AUC_START:"起标价最低 50k。",
+ E_AUC_NAME:"这件装备不在拍卖对名清单内。",
+ E_AUC_MAX:"每人每周最多上拍 4 件。",
+ E_AUC_WORLD:"拍卖目前只开放主世界。",
+ E_AUC_LOCKED:"已经开始竞价，不能修改或撤下。",
+ E_AUC_BANNED:"你的拍卖权限已被管理员停用。",
+ E_AUC_OWN:"不能对自己的拍品出价。",
+ E_BID_LOW:"出价太低了，请至少出到最低出价。",
+ E_AUC_RULE_EMPTY:"至少要选一个条件。",
+ E_AUC_RULE_DUP:"已经有一模一样的规则了。",
+ E_IN_AUCTION:"这件装备正在拍卖中。",
+ n_auc_outbid:"你在 {item} 的出价被超过了，目前价格 {price} C。",
+ n_auc_won:"你以 {price} C 得标 {item}！请等 {u} 用 MoogleMail 以 CoD 寄给你，3 天内付款完成交易。",
+ n_auc_sold:"你的拍品 {item} 由 {u} 以 {price} C 得标，已变成交易中。请在 3 天内用 MoogleMail 以 CoD 寄给 {u}。",
+ n_auc_unsold:"你的拍品 {item} 没有人出价，已退回未上架区。",
+ n_auc_start:"你加入最爱的拍品 {item} 开始竞价了（起标价 {price} C）。",
+ n_auc_second:"得标者没有完成交易，{u} 把 {item} 以你出过的最高价 {price} C 转给你，已变成交易中。如果不想买了，可以在「我的交易」放弃。",
+ n_auc_cancelled:"拍品 {item} 已被管理员取消：{note}",
+ n_auc_bid_cancelled:"你对 {item} 的出价 {price} C 已被管理员取消。",
+ ev_auction:"拍卖结标：{p} C（{n} 次出价）",
+ r_auction:"改送拍卖",
+ ad_auction:"拍卖",
+ ar_title:"拍卖对名规则",
+ ar_desc:"只有 L 品质、而且名称符合任一条规则的装备可以上拍。每条规则用「装备筛选」设置：同一区可以选好几个（任一符合），不同区都要符合。删除规则不影响已经上拍的拍品。",
+ ar_add:"新增规则",
+ ar_rule:"规则",
+ ar_note:"备注",
+ ar_note_ph:"选填，例如「火抗相位手套」",
+ ar_build_hint:"选出这条规则要符合的条件。L 品质一定有前缀和后缀，所以这里没有「无前缀／无后缀」。",
+ ar_pick:"先在上面选条件，这里会列出市场上目前符合的 L 装备给你核对。",
+ ar_preview:"目前市场上符合的 L 装备：上架中 {a} 件、已售出 {s} 件。例如：",
+ ar_preview_none:"目前市场上没有符合的 L 装备（规则还是可以存）。",
+ ar_save:"保存规则",
+ ar_saved:"已新增规则。",
+ ar_del:"删除规则",
+ ar_deleted:"已删除规则。",
+ ar_del_q:"删除这条规则？已经上拍的拍品不受影响，之后就不能再用这条规则上拍。",
+ ar_empty:"还没有任何规则，卖家现在不能上拍。",
+ al_title:"本周与上周的拍品",
+ al_desc:"可以取消打错的出价（拍品会依其他出价重新计算），或取消整件拍品（装备退回卖家）。「与卖家同 IP」表示这笔出价来自卖家用过的网络，可能是自己抬价。",
+ al_none:"本周和上周都没有拍品。",
+ al_week:"{d} 周",
+ al_who:"出价者",
+ al_max:"上限",
+ al_when:"时间",
+ al_bids:"全部出价（{n}）",
+ al_bids_hint:"只有管理员看得到：真实名称和每个人的代理上限。",
+ al_same_ip:"与卖家同 IP",
+ al_cancelled:"已取消",
+ al_cancel_bid:"取消出价",
+ al_cancel_bid_q:"取消 {who} 的出价（上限 {p} C）？拍品会依其他出价重新计算，并通知对方。",
+ al_cancel_lot:"取消拍品",
+ al_note:"取消原因（会通知卖家和出价者）",
+ al_note_need:"请填写取消原因。",
+ ad_u_auc:"拍卖",
+ ad_auc_ban:"停权拍卖",
+ ad_auc_unban:"恢复拍卖",
+ ad_auc_banned:"拍卖停权中",
+ ad_auc_backout:"跑单 {n} 次",
+ log_auc_rule_add:"新增拍卖对名规则：{rule}",
+ log_auc_rule_del:"删除拍卖对名规则：{rule}",
+ log_auc_cancel:"取消 {u} 的拍品 {item}：{note}",
+ log_auc_bid_cancel:"取消 {u} 对 {item} 的出价（{p}）",
+ log_auc_ban:"停用 {name} 的拍卖权限",
+ log_auc_unban:"恢复 {name} 的拍卖权限",
+ log_auc_error:"拍卖 #{id} 结标时出错：{e}",
 },
 en:{
  brand:"HV Gear Market",
@@ -1811,7 +2206,190 @@ en:{
  log_warn:'Warned {name}: {msg}',log_ban:'Suspended {name} ({dur}): {reason}',log_unban:'Lifted suspension for {name}',log_pw:'Reset password for {name}',log_del:'Deleted account {name}',log_resolve:'Resolved report #{id}: {note}',log_ip:'Marked same-IP accounts as OK: {names}',log_exclude:'Excluded sale: {item}',log_include:'Restored sale: {item}',log_season:"Ended Isekai season, archived {n}, started season {s}",
  n_buy:'{u} wants to buy your {item}. It is now In Trade. Send it to {u} by MoogleMail with CoD.',n_msg:'{u} sent you a message about {item}.',n_buyer_cancel:'{u} withdrew from buying {item}. It is for sale again.',n_seller_cancel:'The seller cancelled the trade for {item}: {r}.',n_sold:'Trade complete: the seller marked {item} as sold.',n_wait:'{item} from your waitlist is for sale again.',n_admin_pm:'Message from the admin: {text}',n_ban:'Your account was suspended ({dur}): {reason}',n_unban:'Your suspension was lifted.',n_archived:'Isekai season ended. {n} of your Isekai listings were archived.',n_report_done:'Your report has been handled. Thank you.',n_report:'{a} reported {b}. Check the admin panel.',n_ip:'New account {u} shares a registration IP with {others}. Check the admin panel.',
  just_now:'just now',hours_ago:'{h}h ago',days_ago:'{d}d ago',deleted_user:'(deleted)',
- footer:'This site only hosts listings. Players complete trades themselves by MoogleMail with CoD. In-game Credits only; real-money trading is not allowed.'
+ footer:'This site only hosts listings. Players complete trades themselves by MoogleMail with CoD. In-game Credits only; real-money trading is not allowed.',
+ nav_auction:"Auction",
+ auc_title:"Weekly auction",
+ auc_sub:"Persistent-world Legendary gear with the right names · list Mon–Fri, bid Sat–Sun",
+ auc_tw:"(Taiwan {t})",
+ auc_ph_listing:"<b>Preview</b>: bidding on this week's lots opens {when}, in {cd}. You can put lots up now, or star the ones you like.",
+ auc_ph_bidding:"<b>Bidding open</b>: ends {when}, in {cd}. A bid in a lot's last 15 minutes adds 5 minutes to that lot.",
+ auc_ph_overtime:"<b>Overtime</b>: {n} lots got late bids and run a little longer; the rest have ended.",
+ auc_ph_closed:"<b>This week's auction has ended</b>: listing for next week opens {when} (in {cd}).",
+ auc_tab_lots:"This week",
+ auc_tab_mine:"My auctions",
+ auc_tab_last:"Last week",
+ auc_tab_rules:"Rules & names",
+ auc_col_price:"Current price",
+ auc_col_left:"Time left",
+ auc_col_final:"Final price",
+ auc_col_winner:"Winner",
+ auc_start_col:"Starting price",
+ auc_start_lbl:"start",
+ auc_bids_n:"{n} bids",
+ auc_done:"Ended",
+ auc_cd_d:"{d}d {h}h",
+ auc_cd_h:"{h}h {m}m",
+ auc_starts_in:"Opens in",
+ auc_ext_n:"Extended ×{n}",
+ auc_ext_n_long:"Late bids extended this lot {n} times (5 minutes each).",
+ auc_yours:"Your lot",
+ auc_me:"you",
+ auc_st_won:"You won",
+ auc_st_ended:"Ended",
+ auc_st_unsold:"No bids",
+ auc_st_preview:"Preview",
+ auc_st_leading:"Leading",
+ auc_st_outbid:"Outbid",
+ auc_st_live:"Bidding",
+ auc_st_sold:"Ended",
+ auc_st_cancelled:"Cancelled",
+ auc_none_yet:"No lots this week yet. Lots can be put up Monday to Friday.",
+ auc_none:"No lots this week.",
+ auc_last_none:"No lots last week.",
+ auc_lot:"Lot",
+ auc_lot_seller:"Seller",
+ auc_favs_n:"{n} starred",
+ auc_lot_price:"Current price",
+ auc_lot_start:"Starting price (no bids yet)",
+ auc_lot_bids:"Bids",
+ auc_lot_end:"Ends",
+ auc_lot_starts:"Bidding opens",
+ auc_won_you:"You won at {p} C! Wait for {name} to send it by MoogleMail with CoD, then pay to complete the trade (within 3 days).",
+ auc_sold_you:"{name} won your lot at {p} C; it is now In Trade. Send it to {name} by MoogleMail with CoD within 3 days.",
+ auc_ended_win:"Ended: {name} won at {p} C.",
+ auc_ended_none:"No bids; it went back to the seller.",
+ auc_cancelled_note:"Cancelled by the admin: {note}",
+ auc_your_lot:"This is your lot.",
+ auc_you_lead:"You are leading. Your maximum is {max} C; when others bid, the site raises your bid for you up to it.",
+ auc_you_outbid:"You have been outbid (your maximum was {max} C). Bid higher to get back in.",
+ auc_not_yet:"Bidding opens Saturday 00:00 Taiwan time. Star it to be told when it opens.",
+ auc_need_login:"Log in to bid.",
+ auc_banned_note:"The admin has turned off your auction access; you cannot bid or put lots up.",
+ auc_bid_label:"Your maximum bid",
+ auc_raise_label:"Raise your maximum",
+ auc_bid_btn:"Bid",
+ auc_raise_btn:"Raise maximum",
+ auc_bid_hint:"At least {min} C. The site only bids as much as it takes to lead, and raises your bid when others bid (5% steps), up to your maximum. Nobody sees your maximum.",
+ auc_raise_hint:"You are leading. Enter more than your current maximum of {max} C; raising it does not raise the price.",
+ auc_bid_need:"Enter an amount, e.g. 120k or 1.5m.",
+ auc_raise_low:"Enter more than your current maximum.",
+ auc_confirm_body:"Your maximum bid: <b>{amt} C</b> ({full} Credits). Bids cannot be taken back or lowered.",
+ auc_confirm_raise:"Raise your maximum to <b>{amt} C</b> ({full} Credits)? It cannot be lowered afterwards.",
+ auc_confirm_big:"Careful: that is {x}× the current price or more. Check you did not type an extra 0.",
+ auc_confirm_btn:"Confirm bid",
+ auc_bid_ok_lead:"Bid placed. You are leading at {p} C.",
+ auc_bid_ok_out:"Bid placed, but someone's maximum is higher. Current price {p} C.",
+ auc_bid_ok_raise:"Your maximum was raised.",
+ auc_ext_toast:"This lot now ends {t}.",
+ auc_hist:"Bid history",
+ auc_hist_auto:"auto",
+ auc_hist_none:"No bids yet.",
+ auc_fav_on:"Starred. You will be told when bidding opens.",
+ auc_fav_off:"Removed from your favourites.",
+ auc_my_lots:"My lots this week",
+ auc_my_last:"My lots last week",
+ auc_my_none:"You have no lots this week.",
+ auc_slots:"{n} more this week (at most {max} per person per week).",
+ auc_add_title:"Put up a lot from your drafts",
+ auc_add_hint:"Only persistent-world Legendary items in your drafts are listed here. Import from HVUT on the Sell page first; items land in your drafts. Starting price at least 50k.",
+ auc_add_none:"No Legendary item in your drafts matches the auction name list.",
+ auc_not_ok_n:"{n} more Legendary items are not on the auction name list",
+ auc_add_btn:"Put up",
+ auc_added:"Lot put up.",
+ auc_closed_add:"Lots can be put up Monday 00:00 to Friday 23:59 Taiwan time, not now. Next listing opens {when}.",
+ auc_start_hint:"At least 50k. You can change it until bidding opens on Saturday.",
+ auc_edit_start:"Change starting price",
+ auc_withdraw:"Take back",
+ auc_withdrawn:"Taken back; the item is in your drafts again.",
+ auc_withdraw_q:"Take this lot back? The item goes back to your drafts and frees one of this week's slots.",
+ auc_locked_short:"Bidding; locked",
+ auc_won_by:"Winner: {name}",
+ auc_unsold_note:"No bids; back in your drafts.",
+ auc_backout_tag:"Winner backed out",
+ auc_second_given:"Given to second bidder",
+ auc_go_trade:"View trade",
+ auc_second_btn:"Give to second bidder ({name}, {p} C)",
+ auc_second_title:"Give to the second-highest bidder",
+ auc_second_q:"The winner did not complete the trade. Give this item to the second-highest bidder {name} at {p} C (their maximum bid)? It goes straight to In Trade; they may still back out.",
+ auc_second_go:"Give it to them",
+ auc_second_done:"Given to the second bidder. Send it by MoogleMail with CoD.",
+ auc_tag:"Auction",
+ auc_deadline:"complete by {d}",
+ auc_wd_note:"The auction winner did not complete; you can give it to the second-highest bidder.",
+ btn_auc_second:"Second bidder…",
+ auc_rules_list:"Auction name list",
+ auc_rules_list_hint:"A name that fits any rule can go up (within a rule, any option in a section may match; every section must match).",
+ auc_rules_none:"The admin has not set the auction name list yet, so lots cannot be put up.",
+ auc_rules_html:"<ul class=\"rules\"><li><b>Times (Taiwan time, UTC+8)</b>: put lots up Monday 00:00 to Friday 23:59; bidding Saturday 00:00 to Sunday 22:00. The site shows times in your device's time zone.</li><li><b>Lots</b>: persistent-world Legendary items whose name is on the list below; at most 4 per person per week. An item cannot be on the market at the same time.</li><li><b>Bids</b>: the seller sets the starting price, at least 50k. The first bid may be the starting price; every later bid must be at least 5% above the current price (rounded up to a whole k).</li><li><b>Maximum bids</b>: what you enter is your maximum. The site only bids as much as it takes to lead and raises your bid when others bid, up to your maximum. Equal maximums: the earlier bid leads. Nobody sees your maximum.</li><li><b>No sniping</b>: a bid in a lot's last 15 minutes adds 5 minutes to that lot. Each lot on its own; the site's automatic counter-bids do not add time.</li><li><b>Binding</b>: bids cannot be taken back or lowered; if you mistyped, contact the admin. From Saturday, sellers cannot change or take back lots either.</li><li><b>After the end</b>: a won lot becomes In Trade; the seller sends it to the winner by MoogleMail with CoD within 3 days, and paying completes it. Lots without bids go back to the seller's drafts.</li><li><b>Backing out</b>: a winner who gives up or does not answer gets it on record and may lose auction access; the seller can give the item to the second-highest bidder at that bidder's maximum.</li><li><b>Privacy</b>: bid history is public with masked names; the seller sees the winner only after the end.</li></ul>",
+ E_AUC_NOT_YET:"Bidding has not opened yet (Saturday 00:00 Taiwan time).",
+ E_AUC_ENDED:"This lot has ended.",
+ E_AUC_CLOSED:"Lots can only be put up Monday 00:00 to Friday 23:59 Taiwan time.",
+ E_AUC_START:"The starting price must be at least 50k.",
+ E_AUC_NAME:"This item is not on the auction name list.",
+ E_AUC_MAX:"At most 4 lots per person per week.",
+ E_AUC_WORLD:"The auction is for the persistent world only for now.",
+ E_AUC_LOCKED:"Bidding has opened; the lot can no longer be changed or taken back.",
+ E_AUC_BANNED:"The admin has turned off your auction access.",
+ E_AUC_OWN:"You cannot bid on your own lot.",
+ E_BID_LOW:"That bid is too low; bid at least the minimum.",
+ E_AUC_RULE_EMPTY:"Pick at least one condition.",
+ E_AUC_RULE_DUP:"That exact rule already exists.",
+ E_IN_AUCTION:"This item is in the auction.",
+ n_auc_outbid:"You have been outbid on {item}; it is now {price} C.",
+ n_auc_won:"You won {item} at {price} C! Wait for {u} to send it by MoogleMail with CoD, and pay within 3 days.",
+ n_auc_sold:"{u} won your lot {item} at {price} C; it is now In Trade. Send it to {u} by MoogleMail with CoD within 3 days.",
+ n_auc_unsold:"Your lot {item} got no bids and is back in your drafts.",
+ n_auc_start:"Bidding opened on {item} from your favourites (starting at {price} C).",
+ n_auc_second:"The winner did not complete, so {u} gave you {item} at your maximum bid of {price} C; it is now In Trade. If you no longer want it, back out in My trades.",
+ n_auc_cancelled:"The admin cancelled the lot {item}: {note}",
+ n_auc_bid_cancelled:"The admin took back your bid of {price} C on {item}.",
+ ev_auction:"Auction ended: {p} C ({n} bids)",
+ r_auction:"Moved to the auction",
+ ad_auction:"Auction",
+ ar_title:"Auction name rules",
+ ar_desc:"Only Legendary items whose name fits at least one rule can go up. Each rule is set with the equipment filter: pick several options in a section (any may match); every section with picks must match. Deleting a rule does not touch lots already up.",
+ ar_add:"New rule",
+ ar_rule:"Rule",
+ ar_note:"Note",
+ ar_note_ph:"Optional, e.g. \"fire-res Phase gloves\"",
+ ar_build_hint:"Pick what this rule must match. Legendary items always have a prefix and a suffix, so \"no prefix / no suffix\" is not offered here.",
+ ar_pick:"Pick conditions above; matching Legendary items on the market show up here for checking.",
+ ar_preview:"Legendary items on the market that match: {a} for sale, {s} sold. For example:",
+ ar_preview_none:"No Legendary item on the market matches right now (you can still save the rule).",
+ ar_save:"Save rule",
+ ar_saved:"Rule added.",
+ ar_del:"Delete rule",
+ ar_deleted:"Rule deleted.",
+ ar_del_q:"Delete this rule? Lots already up are not affected; it just cannot be used for new lots.",
+ ar_empty:"No rules yet, so sellers cannot put lots up.",
+ al_title:"Lots this week and last week",
+ al_desc:"Take back a mistyped bid (the lot is worked out again from the other bids) or cancel a whole lot (the item goes back to the seller). \"Seller's IP\" means the bid came from a network the seller has used, possibly shill bidding.",
+ al_none:"No lots this week or last week.",
+ al_week:"week of {d}",
+ al_who:"Bidder",
+ al_max:"max",
+ al_when:"Time",
+ al_bids:"All bids ({n})",
+ al_bids_hint:"Admin only: real names and each bidder's maximum.",
+ al_same_ip:"Seller's IP",
+ al_cancelled:"taken back",
+ al_cancel_bid:"Take back bid",
+ al_cancel_bid_q:"Take back {who}'s bid (maximum {p} C)? The lot is worked out again from the other bids and they are told.",
+ al_cancel_lot:"Cancel lot",
+ al_note:"Reason (the seller and bidders are told)",
+ al_note_need:"Enter a reason.",
+ ad_u_auc:"Auction",
+ ad_auc_ban:"Ban from auction",
+ ad_auc_unban:"Allow auction",
+ ad_auc_banned:"Auction banned",
+ ad_auc_backout:"backed out {n}×",
+ log_auc_rule_add:"Added auction name rule: {rule}",
+ log_auc_rule_del:"Deleted auction name rule: {rule}",
+ log_auc_cancel:"Cancelled {u}'s lot {item}: {note}",
+ log_auc_bid_cancel:"Took back {u}'s bid on {item} ({p})",
+ log_auc_ban:"Turned off auction access for {name}",
+ log_auc_unban:"Turned auction access back on for {name}",
+ log_auc_error:"Auction #{id} failed to end: {e}"
 }};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function t(k,p){
@@ -1844,7 +2422,7 @@ function bpFix(){const b=P.bp;if(!b||typeof b!=='object'||!['fixed','mul','range
 function savePrefs(){try{localStorage.setItem(LS_KEY,JSON.stringify(P));}catch(e){}}
 const A={me:null,market:null,mine:null,inbox:null,notifs:null,admin:null,detail:null}; // from the server
 function defaultFilters(){return {q:'',qual:'',lvMin:'',lvMax:'',pMin:'',pMax:'',rMin:'',rMax:'',attrs:[],sort:'price_desc',seller:'',eq:{cat:[],type:[],slot:[],pre:[],suf:[]}};}
-const UI={view:'market',tab:'available',page:1,eqOpen:false,filters:defaultFilters(),mineTab:'selling',mineStatus:'all',adminTab:'reports',repStatus:'open',
+const UI={aucTab:'lots',lotId:null,bidConfirm:null,ruleEq:null,view:'market',tab:'available',page:1,eqOpen:false,filters:defaultFilters(),mineTab:'selling',mineStatus:'all',adminTab:'reports',repStatus:'open',
   sellText:'',sellBad:[],importMsg:'',importWarn:null,dsel:new Set(),notifOpen:false,detailId:null,buyConfirm:null,forcePw:false,busy:false};
 UI.msel=new Map();UI.ssel=new Set();UI.dselBack=null;UI.pageItems=[];UI.mf={q:'',qual:'',type:'',world:'',sort:''};UI.dq={qual:'',type:'',q:''};
 
@@ -1893,7 +2471,8 @@ async function loadViewData(){
     case 'market':await loadMarket();break;
     case 'mine':if(A.me){[A.mine,A.blocks,A.favs]=await Promise.all([api('hv_mine'),api('hv_blocks'),api('hv_favs')]);}else{A.mine=null;A.blocks=null;A.favs=null;}break;
     case 'inbox':A.inbox=A.me?await api('hv_inbox'):null;break;
-    case 'admin':A.admin=isAdmin()?await api('hv_admin_data'):null;break;
+    case 'admin':if(isAdmin()){[A.admin,A.adAuc]=await Promise.all([api('hv_admin_data'),api('hv_admin_auctions')]);aucSync(A.adAuc.now);}else{A.admin=null;A.adAuc=null;}break;
+    case 'auction':await loadAuc();break;
     case 'sell':
       A.drafts=A.me?await api('hv_drafts'):null;
       if(A.drafts&&UI.dselBack){const b=UI.dselBack;UI.dselBack=null;UI.dq={qual:'',type:'',q:''};UI.dsel=new Set(A.drafts.filter(d=>b.has(d.listing_id)).map(d=>d.id));}
@@ -1908,7 +2487,7 @@ const FRESH_MS=60000;
 let lastMe=0;const viewAt={};
 function viewFresh(){
   const now=Date.now();
-  if(now-(viewAt[UI.view]||0)>=FRESH_MS||now-lastMe>=FRESH_MS)return false;
+  if(UI.view==='auction'||now-(viewAt[UI.view]||0)>=FRESH_MS||now-lastMe>=FRESH_MS)return false;
   return UI.view!=='market'||!!(A.market&&A.market.world===P.world&&A.market.tab===UI.tab);
 }
 async function refresh(force){
@@ -1919,10 +2498,12 @@ async function refresh(force){
 }
 async function after(){
   clearCaches();   /* an action can change what every page shows */
-  try{await loadMe();await loadView();if(UI.detailId)A.detail=await rpc('hv_listing',{p_token:P.token||null,p_id:UI.detailId});}
+  try{await loadMe();await loadView();if(UI.detailId)A.detail=await rpc('hv_listing',{p_token:P.token||null,p_id:UI.detailId});
+    if(UI.lotId&&$('#modal-root .lot')){A.lot=await rpc('hv_auc_lot',{p_token:P.token||null,p_id:UI.lotId});aucSync(A.lot.now);}}
   catch(e){if(e.code==='E_NOT_FOUND'){UI.detailId=null;closeModal();}else handleErr(e);}
   render();
   if(UI.detailId&&A.detail&&$('#modal-root .detail'))renderDetail();
+  if(UI.lotId&&A.lot&&$('#modal-root .lot'))renderLot();
   checkForcedPw();
 }
 
@@ -2011,7 +2592,7 @@ function queryGroups(q){
   return groups.slice(0,8);
 }
 function qName(l){if(isZh())return eqZhHTML(l.name);const q=l.quality||'';const rest=q&&l.name.startsWith(q+' ')?l.name.slice(q.length+1):l.name;return q?`<span class="q" style="color:${QCOLOR[q]||'var(--ink)'}">${esc(q)}</span> ${esc(rest)}`:esc(rest);}
-function nameCell(l){return `<span class="nm"${isZh()?` title="${esc(l.name)}"`:''}>${qName(l)}</span><a class="ext" href="${esc(eqUrl(l))}" target="_blank" rel="noopener" data-act="noop" title="${t('open_in_hv')}" aria-label="${t('open_in_hv')}">↗</a>`;}
+function nameCell(l){return `<span class="nm"${isZh()?` title="${esc(l.name)}"`:''}>${qName(l)}</span><a class="ext" href="${esc(eqUrl(l))}" target="_blank" rel="noopener" data-act="noop" title="${t('open_in_hv')}" aria-label="${t('open_in_hv')}">↗</a>${l.auction_id?` <span class="tag auc">${t('auc_tag')}</span>`:''}`;}
 function worldBadge(l){return l.world==='isekai'?`<span class="wb isk">ISK</span>`:`<span class="wb">${t('world_main')}</span>`;}
 function attrHTML(a){return a?`<span class="attr">${a.split('').map(x=>`<b title="${ATTR_NAME[x]||x}">${x}</b>`).join('')}</span>`:'<span class="muted">—</span>';}
 function lameHTML(l){return l&&l.lame?` <span class="pill lame" title="${t('lame_t',{x:l.lame})}">${t('lame')}</span>`:'';}
@@ -2099,13 +2680,14 @@ function render(){
   if(UI.scrollDrafts&&UI.view==='sell'&&A.drafts){UI.scrollDrafts=false;const db=$('#drafts-box');if(db)db.scrollIntoView({block:'start'});}
   $('#foot').textContent=t('footer')+(isZh()?' '+t('eq_credit'):'');
   const n=A.me?A.me.unread:0;document.title=(n?`(${n}) `:'')+t('brand');
+  aucSchedule();
 }
 const SUN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
 const MOON='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>';
 const BELL='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a6 6 0 0 0-6 6v3.6l-1.7 2.8A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zm0 19a2.5 2.5 0 0 0 2.4-2H9.6a2.5 2.5 0 0 0 2.4 2z"/></svg>';
 function renderHeader(){
   const u=A.me,unread=u?u.unread:0;
-  const nav=[['market','nav_market'],['sell','nav_sell'],['mine','nav_mine'],['inbox','nav_inbox']];
+  const nav=[['market','nav_market'],['auction','nav_auction'],['sell','nav_sell'],['mine','nav_mine'],['inbox','nav_inbox']];
   if(isAdmin())nav.push(['admin','nav_admin']);
   let right=`<div class="seg" role="group" aria-label="World"><button data-act="world" data-v="main" class="${P.world==='main'?'on':''}" aria-pressed="${P.world==='main'}">${t('world_main')}</button><button data-act="world" data-v="isekai" class="${P.world==='isekai'?'on':''}" aria-pressed="${P.world==='isekai'}">Isekai</button></div>
   <div class="seg" role="group" aria-label="Language">${LANGS.map(([v,b,full])=>`<button data-act="lang" data-v="${v}" class="${P.lang===v?'on':''}" aria-pressed="${P.lang===v}" title="${full}" aria-label="${full}">${b}</button>`).join('')}</div><button type="button" class="btn theme-btn" data-act="theme" aria-pressed="${P.theme==='dark'}" title="${t(P.theme==='dark'?'theme_light':'theme_dark')}" aria-label="${t(P.theme==='dark'?'theme_light':'theme_dark')}">${P.theme==='dark'?SUN:MOON}</button>`;
@@ -2143,7 +2725,7 @@ function renderBanner(){
 const LOADING=()=>`<div class="panel pad"><div class="empty">${t('loading')}</div></div>`;
 function renderMain(){
   let h='';
-  switch(UI.view){case 'sell':h=viewSell();break;case 'mine':h=viewMine();break;case 'inbox':h=viewInbox();break;case 'admin':h=viewAdmin();break;default:h=viewMarket();}
+  switch(UI.view){case 'auction':h=viewAuction();break;case 'sell':h=viewSell();break;case 'mine':h=viewMine();break;case 'inbox':h=viewInbox();break;case 'admin':h=viewAdmin();break;default:h=viewMarket();}
   $('#main').innerHTML=h;
   if(UI.view==='market'&&A.market)renderResults();
 }
@@ -2211,11 +2793,11 @@ function eqZhOpt(sec,opt){
   return eqZh(opt);
 }
 const EQ_SECS=['cat','type','slot','pre','suf'];
-const eqPicked=(sec,opt)=>UI.filters.eq[sec].includes(opt);
+const eqPicked=(sec,opt)=>eqSt()[sec].includes(opt);
 const eqAnyIn=(arr,list)=>arr.some(v=>v==='-'||list.includes(v));
 /* does this type fit every section except `skip`? */
 function eqTypeFits(ty,skip){
-  const e=UI.filters.eq;
+  const e=eqSt();
   if(skip!=='cat'&&e.cat.length&&!e.cat.includes(ty.cat))return false;
   if(skip!=='type'&&e.type.length&&!e.type.includes(ty.key))return false;
   if(skip!=='slot'&&e.slot.length&&!ty.armor)return false;
@@ -2238,11 +2820,11 @@ function eqLabel(sec,opt){
   const en=sec==='slot'?EQ_SLOT_EN[opt]:opt;
   return isZh()?`${esc(eqZhOpt(sec,opt))}<span class="en">${esc(en)}</span>`:esc(en);
 }
-const eqChip=(sec,opt)=>`<button type="button" class="chip ${eqPicked(sec,opt)?'on':''}" data-act="eqf" data-sec="${sec}" data-opt="${esc(opt)}" aria-pressed="${eqPicked(sec,opt)}">${eqLabel(sec,opt)}</button>`;
+const eqChip=(sec,opt)=>`<button type="button" class="chip ${eqPicked(sec,opt)?'on':''}" data-act="${EQS?'ar-eqf':'eqf'}" data-sec="${sec}" data-opt="${esc(opt)}" aria-pressed="${eqPicked(sec,opt)}">${eqLabel(sec,opt)}</button>`;
 function eqRows(sec,groups,labelOf){
   let h='',n=0;
   for(const [g,opts] of groups){
-    const vis=opts.filter(o=>eqVisible(sec,o));if(!vis.length)continue;n+=vis.length;
+    const vis=opts.filter(o=>!(EQS&&o==='-')&&eqVisible(sec,o));if(!vis.length)continue;n+=vis.length;
     h+=`<div class="eqf-grp"><span class="eqf-gl">${esc(labelOf(g))}</span><div class="eqf-cs">${vis.map(o=>eqChip(sec,o)).join('')}</div></div>`;
   }
   return n?h:`<div class="eqf-none">${esc(t('eqf_nothing'))}</div>`;
@@ -2261,7 +2843,7 @@ function eqBodyHTML(){
 const eqCount=()=>EQ_SECS.reduce((n,k)=>n+UI.filters.eq[k].length,0);
 function eqBtnHTML(){const n=eqCount();return `${esc(t('eqf_open'))} ▾${n?`<span class="eqf-n">${n}</span>`:''}`;}
 function eqSelHTML(){
-  return EQ_SECS.flatMap(sec=>UI.filters.eq[sec].map(o=>`<span class="chip on"><b>${esc(t('eqf_s_'+sec))}</b>${eqLabel(sec,o)}<button type="button" data-act="eqf-x" data-sec="${sec}" data-opt="${esc(o)}" aria-label="${esc(t('f_clear'))} ${esc(eqText(sec,o))}">×</button></span>`)).join('');
+  return EQ_SECS.flatMap(sec=>eqSt()[sec].map(o=>`<span class="chip on"><b>${esc(t('eqf_s_'+sec))}</b>${eqLabel(sec,o)}<button type="button" data-act="${EQS?'ar-eqf-x':'eqf-x'}" data-sec="${sec}" data-opt="${esc(o)}" aria-label="${esc(t('f_clear'))} ${esc(eqText(sec,o))}">×</button></span>`)).join('');
 }
 /* plain-text summary of the picks, used as the title of the price reference */
 function eqSummary(){return EQ_SECS.map(sec=>UI.filters.eq[sec].map(o=>eqText(sec,o)).join('／')).filter(Boolean).join(' + ');}
@@ -2567,6 +3149,7 @@ function sellerBtns(l){
   if(st==='expired')out.push(B('renew','btn_renew','primary'),B('to-draft','btn_to_draft'),B('withdraw','btn_withdraw'));
   if(st==='paused')out.push(B('go-drafts','btn_go_drafts','primary'));
   if(st==='in_trade')out.push(B('mark-sold','btn_mark_sold','primary').replace(`data-price="${l.price}"`,`data-price="${l.deal_price||l.price}"`),B('cancel-trade','btn_cancel_trade'));
+  if(st==='withdrawn'&&l.auc_second)out.push(`<button class="btn small primary" data-act="go-auc-mine">${t('btn_auc_second')}</button>`);
   if(st==='withdrawn')out.push(B('relist','btn_relist'),B('hide-listing','btn_delete_listing','danger'));
   return out.join('');
 }
@@ -2606,6 +3189,7 @@ function evText(e){
     case 'hidden':return t('ev_hidden');
     case 'offer_ok':return t('ev_offer_ok',{p:fmtPrice(x.p)});
     case 'offer_no':return t('ev_offer_no',{p:fmtPrice(x.p)});
+    case 'auction':return t('ev_auction',{p:fmtPrice(x.p),n:x.n??0});
   }
   return esc(e.type);
 }
@@ -2970,9 +3554,9 @@ function infoCell(l){
   const st=l.status;
   if(st==='available'){const age=daysSince(l.renewed_at);return t('age_listed',{d:daysSince(l.created_at)})+(l.offers_open?` · <b class="warn-t">${t('offers_n',{n:l.offers_open})}</b>`:'')+(age>=EXPIRE_DAYS-7?` · <span class="warn-t">${t('expires_in',{d:Math.max(0,EXPIRE_DAYS-age)})}</span>`:'');}
   if(st==='expired')return `<span class="warn-t">${t('expired_note')}</span>`;
-  if(st==='in_trade'){const dd=daysSince(l.trade_at);return t('buyer_is',{name:l.buyer||'?'})+(l.buyer?' '+copyBtn(l.buyer):'')+(l.deal_price?' · '+t('deal_is',{p:{html:priceHTML(l.deal_price)}}):'')+' · '+t('trade_days',{d:dd})+(dd>=STALE_DAYS?`<div class="bad-t">${t('stale_warn',{d:STALE_DAYS})}</div>`:'');}
+  if(st==='in_trade'){const dd=daysSince(l.trade_at);return t('buyer_is',{name:l.buyer||'?'})+(l.buyer?' '+copyBtn(l.buyer):'')+(l.deal_price?' · '+t('deal_is',{p:{html:priceHTML(l.deal_price)}}):'')+' · '+t('trade_days',{d:dd})+(l.auction_id?' · '+t('auc_deadline',{d:fmtDate(ts(l.trade_at)+3*DAY)}):'')+(dd>=STALE_DAYS?`<div class="bad-t">${t('stale_warn',{d:STALE_DAYS})}</div>`:'');}
   if(st==='sold')return t('buyer_is',{name:l.buyer||'?'})+(l.buyer?' '+copyBtn(l.buyer):'')+' · '+t('sold_date',{d:fmtDate(ts(l.sold_at))});
-  if(st==='withdrawn')return l.withdraw_reason?t(l.withdraw_reason):'';
+  if(st==='withdrawn')return l.auc_second?`<span class="warn-t">${t('auc_wd_note')}</span>`:l.withdraw_reason?t(l.withdraw_reason):'';
   if(st==='archived')return t('isk_season',{n:l.season??'?'});
   return '';
 }
@@ -2993,9 +3577,9 @@ function viewAdmin(){
   const D=A.admin;const head=`<div class="mhead"><h1>${t('nav_admin')}</h1><button class="btn small" data-act="reload">${t('refresh')}</button></div>`;
   if(!D)return head+LOADING();
   const openN=D.reports.filter(r=>r.status==='open').length,ipN=D.ip_groups.filter(g=>!g.dismissed).length,tryN=(D.attempts||[]).filter(g=>!g.done).length;
-  const tabs=[['reports','ad_reports',openN],['users','ad_users',0],['reserved','ad_reserved',tryN],['ip','ad_ip',ipN],['trades','ad_trades',0],['season','ad_season',0],['log','ad_log',0]];
+  const tabs=[['reports','ad_reports',openN],['users','ad_users',0],['auction','ad_auction',0],['reserved','ad_reserved',tryN],['ip','ad_ip',ipN],['trades','ad_trades',0],['season','ad_season',0],['log','ad_log',0]];
   let body='';
-  switch(UI.adminTab){case 'users':body=adUsers(D);break;case 'reserved':body=adReserved(D);break;case 'ip':body=adIp(D);break;case 'trades':body=adTrades(D);break;case 'season':body=adSeason(D);break;case 'log':body=adLogView(D);break;default:body=adReports(D);}
+  switch(UI.adminTab){case 'users':body=adUsers(D);break;case 'auction':body=adAuction();break;case 'reserved':body=adReserved(D);break;case 'ip':body=adIp(D);break;case 'trades':body=adTrades(D);break;case 'season':body=adSeason(D);break;case 'log':body=adLogView(D);break;default:body=adReports(D);}
   return head+`<div class="tabs">${tabs.map(([v,k,n])=>`<button class="tab ${UI.adminTab===v?'on':''}" data-act="admin-tab" data-v="${v}">${t(k)}${n?` <span class="cnt hot">${n}</span>`:''}</button>`).join('')}</div><div class="panel">${body}</div>`;
 }
 const statsText=(name,s)=>t('ad_target_stats',{name,buy:s.buy,cancel:s.cancel,rep:s.rep,age:s.age});
@@ -3017,10 +3601,10 @@ function adUsers(D){
   const rows=D.users.map(u=>{
     const st=isBanned(u)?`<span class="pill bad">${u.banned_until==='infinity'?t('ad_banned_perm'):t('ad_banned_until',{d:fmtDate(ts(u.banned_until))})}</span>`:`<span class="pill available">${t('ad_normal')}</span>`;
     const isAdm=u.role==='admin';
-    return `<tr><td><b>${esc(u.name)}</b>${isAdm?` <span class="tag">${t('role_admin')}</span>`:''}${u.pw_reset?` <span class="tag">${t('pw_pending')}</span>`:''}${u.ip_with?`<div class="warn-t small">${t('ad_ip_with',{names:u.ip_with})}</div>`:''}${u.tried?`<div class="bad-t small">${t('ad_tried',{names:u.tried})}</div>`:''}</td><td class="num">${fmtDate(ts(u.created_at))}</td><td class="num">${u.listed}</td><td class="num">${u.sold}</td><td class="num">${u.bought}</td><td class="num ${u.cancel30>=3?'bad-t':''}">${u.cancel30}</td><td class="num">${u.reports}</td><td>${st}${u.warnings?` <span class="muted small">${t('ad_warned',{n:u.warnings})}</span>`:''}</td>
+    return `<tr><td><b>${esc(u.name)}</b>${isAdm?` <span class="tag">${t('role_admin')}</span>`:''}${u.pw_reset?` <span class="tag">${t('pw_pending')}</span>`:''}${u.ip_with?`<div class="warn-t small">${t('ad_ip_with',{names:u.ip_with})}</div>`:''}${u.tried?`<div class="bad-t small">${t('ad_tried',{names:u.tried})}</div>`:''}</td><td class="num">${fmtDate(ts(u.created_at))}</td><td class="num">${u.listed}</td><td class="num">${u.sold}</td><td class="num">${u.bought}</td><td class="num ${u.cancel30>=3?'bad-t':''}">${u.cancel30}</td><td class="num">${u.reports}</td><td>${st}${u.warnings?` <span class="muted small">${t('ad_warned',{n:u.warnings})}</span>`:''}</td><td class="small">${u.auc_backout?`<span class="bad-t">${t('ad_auc_backout',{n:u.auc_backout})}</span> `:''}${u.auc_ban?`<span class="pill bad">${t('ad_auc_banned')}</span> `:''}${isAdm?'':`<button class="btn small" data-act="ad-auc-ban" data-uid="${u.id}" data-on="${u.auc_ban?0:1}">${t(u.auc_ban?'ad_auc_unban':'ad_auc_ban')}</button>`}</td>
     <td class="acts">${isAdm?'':modBtns(u.id,u.name,isBanned(u))+`<button class="btn small" data-act="ad-pw" data-uid="${u.id}" data-name="${esc(u.name)}">${t('ad_reset_pw')}</button><button class="btn small danger" data-act="ad-del" data-uid="${u.id}" data-name="${esc(u.name)}">${t('ad_delete')}</button>`}</td></tr>`;
   }).join('');
-  return `<div class="tablewrap"><table><thead><tr><th>${t('ad_u_name')}</th><th class="num">${t('ad_u_joined')}</th><th class="num">${t('ad_u_listing')}</th><th class="num">${t('ad_u_sold')}</th><th class="num">${t('ad_u_bought')}</th><th class="num">${t('ad_u_cancel')}</th><th class="num">${t('ad_u_reports')}</th><th>${t('ad_u_state')}</th><th>${t('col_actions')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="tablewrap"><table><thead><tr><th>${t('ad_u_name')}</th><th class="num">${t('ad_u_joined')}</th><th class="num">${t('ad_u_listing')}</th><th class="num">${t('ad_u_sold')}</th><th class="num">${t('ad_u_bought')}</th><th class="num">${t('ad_u_cancel')}</th><th class="num">${t('ad_u_reports')}</th><th>${t('ad_u_state')}</th><th>${t('ad_u_auc')}</th><th>${t('col_actions')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function adIp(D){
   const gs=D.ip_groups;
@@ -3061,7 +3645,7 @@ function adSeason(D){
 }
 function adLogView(D){
   if(!D.log.length)return `<div class="empty">${t('ad_log_empty')}</div>`;
-  return `<ol class="loglist" reversed>${D.log.map(e=>{const p=Object.assign({},e.params);if(p.dk)p.dur=t(p.dk);if(e.kind.startsWith('reserve_')&&p.mode)p.mode=t('rs_mode_'+p.mode);if(p.item)p.item=eqZh(p.item);if(e.kind==='exclude'||e.kind==='include')p.item=(p.item||'')+' · '+fmtPrice(p.p||0);const d=new Date(ts(e.at));return `<li><span class="muted small">${fmtDate(d)} ${d.toTimeString().slice(0,5)}</span> · ${t('log_'+e.kind,p)}</li>`;}).join('')}</ol>`;
+  return `<ol class="loglist" reversed>${D.log.map(e=>{const p=Object.assign({},e.params);if(p.dk)p.dur=t(p.dk);if(e.kind.startsWith('reserve_')&&p.mode)p.mode=t('rs_mode_'+p.mode);if(p.item)p.item=eqZh(p.item);if(e.kind==='exclude'||e.kind==='include')p.item=(p.item||'')+' · '+fmtPrice(p.p||0);if(p.f)p.rule={html:ruleText(p.f)};if(e.kind==='auc_bid_cancel')p.p=fmtPrice(p.p||0);const d=new Date(ts(e.at));return `<li><span class="muted small">${fmtDate(d)} ${d.toTimeString().slice(0,5)}</span> · ${t('log_'+e.kind,p)}</li>`;}).join('')}</ol>`;
 }
 
 /* ================= modals ================= */
@@ -3070,7 +3654,7 @@ function openModal(titleHTML,body,opts){
   $('#modal-root').innerHTML=`<div class="modal-back" data-act="modal-back"><div class="modal ${opts.wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${esc(opts.label||titleHTML.replace(/<[^>]+>/g,''))}"><h3><span>${titleHTML}</span>${opts.noClose?'':`<button class="x" data-act="close" aria-label="${t('close')}">×</button>`}</h3><div class="body">${body}</div></div></div>`;
   const f=$('#modal-root [autofocus]');if(f)f.focus();
 }
-function closeModal(){$('#modal-root').innerHTML='';UI.detailId=null;UI.buyConfirm=null;UI.offerConfirm=null;UI.forcePw=false;}
+function closeModal(){$('#modal-root').innerHTML='';UI.lotId=null;UI.bidConfirm=null;A.lot=null;UI.detailId=null;UI.buyConfirm=null;UI.offerConfirm=null;UI.forcePw=false;}
 function back(){if(UI.detailId&&A.detail)renderDetail();else closeModal();}
 function okCancel(a,attrs,label,cls){return `<div class="mbtns"><button class="btn" data-act="sub-cancel">${t('cancel')}</button><button class="btn ${cls||'primary'}" data-act="${a}" ${attrs}>${label||t('confirm')}</button></div>`;}
 const nm=el=>esc(el.dataset.name||'');
@@ -3134,6 +3718,321 @@ let toastTimer;
 function toast(msg,bad){const el=$('#toast');el.innerHTML=msg;el.className='toast show'+(bad?' bad':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.className='toast';},3200);}
 function go(view){if(location.hash==='#'+view)route();else location.hash='#'+view;}
 const N=x=>Number(x);
+/* ================= weekly auction =================
+   Taiwan time: Monday 00:00 to Saturday 00:00 sellers put lots up (Legendary, name on the admin's list, at most
+   4 a week); Saturday 00:00 to Sunday 22:00 bidding. A bid is the bidder's maximum and the site bids for them;
+   a bid in a lot's last 15 minutes moves that lot's end 5 minutes later. The server keeps the clock. */
+let aucOff=0;                                   // server clock minus this device's clock (ms)
+const anow=()=>Date.now()+aucOff;
+function aucSync(now){if(now)aucOff=ts(now)-Date.now();}
+async function loadAuc(){A.auc=await rpc('hv_auctions',{p_token:P.token||null});aucSync(A.auc.now);}
+function cdText(ms){
+  if(ms<=0)return t('auc_done');
+  const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+  if(d>0)return t('auc_cd_d',{d,h});
+  if(h>0)return t('auc_cd_h',{h,m});
+  return m+':'+String(x).padStart(2,'0');
+}
+function cdSpan(end){const ms=ts(end)-anow();return `<span class="cd${ms>0&&ms<15*60e3?' hot':''}" data-cd="${ts(end)}">${cdText(ms)}</span>`;}
+/* weekday, date and time on this device, plus the Taiwan time when the device is in another time zone */
+function whenText(x){
+  const ms=ts(x),o={weekday:'short',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false};
+  let s;try{s=new Intl.DateTimeFormat(htmlLang(),o).format(ms);}catch(e){s=fmtDateTime(ms);}
+  if(new Date(ms).getTimezoneOffset()!==-480){try{s+=' '+t('auc_tw',{t:new Intl.DateTimeFormat(htmlLang(),Object.assign({timeZone:'Asia/Taipei'},o)).format(ms)});}catch(e){}}
+  return s;
+}
+function tsec(x){const d=new Date(ts(x));return fmtDate(d)+' '+d.toTimeString().slice(0,8);}
+const lotPre=l=>l.status==='listed'&&anow()<ts(l.bid_start);
+const lotLive=l=>l.status==='listed'&&anow()>=ts(l.bid_start)&&anow()<ts(l.ends_at);
+/* the countdowns tick every second; when one runs out the page asks the server again (a lot ends, bidding opens) */
+setInterval(()=>{
+  const els=document.querySelectorAll('[data-cd]');if(!els.length)return;
+  const n=anow();let hit=false;
+  els.forEach(e=>{const ms=N(e.dataset.cd)-n;e.textContent=cdText(ms);e.classList.toggle('hot',ms>0&&ms<15*60e3);if(ms<=0&&!e.dataset.done){e.dataset.done='1';hit=true;}});
+  if(hit&&UI.view==='auction')setTimeout(aucTick,1500);
+},1000);
+/* while bidding runs the page refreshes itself: every 20 s, every 5 s for a lot in its last 15 minutes */
+let aucTimer=null;
+function aucSchedule(){
+  clearTimeout(aucTimer);aucTimer=null;
+  if(UI.view!=='auction'||!A.auc)return;
+  const n=anow(),run=A.auc.lots.filter(l=>l.status==='listed'&&n>=ts(l.bid_start));
+  if(!run.length)return;
+  const hot=run.some(l=>ts(l.ends_at)-n<15*60e3)||(A.lot&&UI.lotId&&A.lot.status==='listed'&&ts(A.lot.ends_at)-n<15*60e3);
+  aucTimer=setTimeout(aucTick,hot?5000:20000);
+}
+async function aucTick(){
+  if(UI.view!=='auction'||document.hidden||UI.busy){aucSchedule();return;}
+  try{
+    if(UI.lotId&&$('#modal-root .lot')){A.lot=await rpc('hv_auc_lot',{p_token:P.token||null,p_id:UI.lotId});aucSync(A.lot.now);renderLotDyn();await loadAuc();}
+    else if(!$('#modal-root').innerHTML){
+      const f=document.activeElement;if(f&&f.matches&&f.matches('#main input')){aucSchedule();return;}
+      await loadAuc();renderMain();
+    }
+  }catch(e){}
+  aucSchedule();
+}
+
+/* ---- page ---- */
+function aucBanner(D){
+  const w=D.week,run=D.lots.filter(l=>l.status==='listed'&&anow()>=ts(l.bid_start)).length;
+  let h;
+  if(w.phase==='listing')h=t('auc_ph_listing',{when:whenText(w.bid_start),cd:{html:cdSpan(w.bid_start)}});
+  else if(w.phase==='bidding')h=t('auc_ph_bidding',{when:whenText(w.ends_at),cd:{html:cdSpan(w.ends_at)}});
+  else if(run)h=t('auc_ph_overtime',{n:run});
+  else h=t('auc_ph_closed',{when:whenText(w.next_open),cd:{html:cdSpan(w.next_open)}});
+  return `<div class="notice info auc-banner">${h}</div>`;
+}
+function viewAuction(){
+  const head=`<div class="mhead"><h1>${t('auc_title')}</h1><span class="muted">${t('auc_sub')}</span></div>`;
+  const D=A.auc;if(!D)return head+LOADING();
+  const mineN=(D.mine||[]).filter(l=>l.week===D.week.week).length;
+  const tabs=[['lots','auc_tab_lots',D.lots.length],['mine','auc_tab_mine',A.me?mineN:null],['last','auc_tab_last',D.last.length],['rules','auc_tab_rules',null]];
+  return head+aucBanner(D)+`<div class="tabs">${tabs.map(([v,k,n])=>`<button class="tab ${UI.aucTab===v?'on':''}" data-act="auc-tab" data-v="${v}">${t(k)}${n!=null?` <span class="cnt">${n}</span>`:''}</button>`).join('')}</div><div class="panel" id="auc-body">${aucBodyHTML()}</div>`;
+}
+function aucBodyHTML(){switch(UI.aucTab){case 'mine':return aucMineHTML();case 'last':return aucLastHTML();case 'rules':return aucRulesHTML();default:return aucLotsHTML();}}
+function aucStar(l,big){
+  if(!A.me||l.mine||l.status!=='listed')return '';
+  const k=l.fav?'fav_remove':'fav_add';
+  return `<button type="button" class="star ${l.fav?'on':''} ${big?'big':''}" data-act="auc-fav" data-aid="${l.id}" aria-pressed="${!!l.fav}" title="${t(k)}" aria-label="${t(k)}">${l.fav?'★':'☆'}</button>`;
+}
+function lotPriceCell(l){
+  if(l.status==='unsold')return `<span class="muted">${t('auc_st_unsold')}</span>`;
+  return l.bid_n?priceHTML(l.price)+`<div class="sub">${t('auc_bids_n',{n:l.bid_n})}</div>`:priceHTML(l.start_price)+`<div class="sub">${t('auc_start_lbl')}</div>`;
+}
+function lotLeftCell(l){
+  if(l.status!=='listed')return `<span class="muted">${t('auc_done')}</span>`;
+  if(lotPre(l))return `<span class="muted">${t('auc_starts_in')}</span> ${cdSpan(l.bid_start)}`;
+  return cdSpan(l.ends_at)+(l.ext_n?`<div class="warn-t">${t('auc_ext_n',{n:l.ext_n})}</div>`:'');
+}
+function lotMe(l){
+  if(l.mine)return `<span class="tag">${t('auc_yours')}</span>`;
+  if(l.status==='ended')return l.leading?`<span class="pill available">${t('auc_st_won')}</span>`:`<span class="pill done">${t('auc_st_ended')}</span>`;
+  if(l.status==='unsold')return `<span class="pill cancelled">${t('auc_st_unsold')}</span>`;
+  if(lotPre(l))return `<span class="pill cancelled">${t('auc_st_preview')}</span>`;
+  if(l.leading)return `<span class="pill available">${t('auc_st_leading')}</span>`;
+  if(l.my_max)return `<span class="pill bad">${t('auc_st_outbid')}</span>`;
+  return '';
+}
+function aucLotsHTML(){
+  const D=A.auc,L=D.lots;
+  if(!L.length)return `<div class="empty">${t(D.week.phase==='listing'?'auc_none_yet':'auc_none')}</div>`;
+  return `<div class="tablewrap"><table><thead><tr><th>${t('col_equip')}</th><th class="num">${t('col_lv')}</th><th>${t('col_attr')}</th><th>${t('col_avg')}</th><th>${t('col_seller')}</th><th class="num">${t('auc_col_price')}</th><th>${t('auc_col_left')}</th><th>${t('col_status')}</th></tr></thead><tbody>${L.map(l=>`<tr class="row" data-act="auc-open" data-aid="${l.id}"><td>${nameCell(l)}</td><td class="num">${l.level??'—'}</td><td>${attrCell(l)}</td><td>${avgHTML(l.roll)}</td><td>${esc(l.seller)}</td><td class="num">${lotPriceCell(l)}</td><td class="small">${lotLeftCell(l)}</td><td><span class="rowact">${lotMe(l)}${aucStar(l)}</span></td></tr>`).join('')}</tbody></table></div>`;
+}
+function aucLastHTML(){
+  const L=A.auc.last;
+  if(!L.length)return `<div class="empty">${t('auc_last_none')}</div>`;
+  return `<div class="tablewrap"><table><thead><tr><th>${t('col_equip')}</th><th class="num">${t('col_lv')}</th><th>${t('col_attr')}</th><th>${t('col_avg')}</th><th>${t('col_seller')}</th><th class="num">${t('auc_col_final')}</th><th>${t('auc_col_winner')}</th></tr></thead><tbody>${L.map(l=>`<tr class="row" data-act="auc-open" data-aid="${l.id}"><td>${nameCell(l)}</td><td class="num">${l.level??'—'}</td><td>${attrCell(l)}</td><td>${avgHTML(l.roll)}</td><td>${esc(l.seller)}</td><td class="num">${lotPriceCell(l)}</td><td>${l.status==='ended'?esc(l.leader||'')+(l.leading?` <span class="tag">${t('auc_me')}</span>`:''):'—'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+const RULE_SEC=[['cats','cat'],['types','type'],['slots','slot'],['pres','pre'],['sufs','suf']];
+function ruleText(f){
+  f=f||{};
+  return RULE_SEC.filter(([k])=>Array.isArray(f[k])&&f[k].length).map(([k,sec])=>`<span class="rl"><b>${esc(t('eqf_s_'+sec))}</b> ${f[k].map(o=>esc(eqText(sec,o))).join('／')}</span>`).join(' · ');
+}
+function aucRulesHTML(){
+  const R=A.auc.rules;
+  return `<div class="pad auc-rules">${t('auc_rules_html')}<h3>${t('auc_rules_list')}</h3><p class="muted small" style="margin:0 0 6px">${t('auc_rules_list_hint')}</p>${R.length?`<ul class="rule-list">${R.map(r=>`<li>${ruleText(r.f)}${r.note?` <span class="muted small">（${esc(r.note)}）</span>`:''}</li>`).join('')}</ul>`:`<p class="muted">${t('auc_rules_none')}</p>`}</div>`;
+}
+/* my lots this week and last week, and the drafts I can put up */
+function aucMineHTML(){
+  if(!A.me)return needLogin('login_needed');
+  const D=A.auc,w=D.week,listing=w.phase==='listing';
+  const cur=D.mine.filter(l=>l.week===w.week),prev=D.mine.filter(l=>l.week!==w.week);
+  let h=`<div class="pad auc-mine">`;
+  if(D.banned)h+=`<div class="notice bad" style="margin-top:0">${t('auc_banned_note')}</div>`;
+  h+=`<h3>${t('auc_my_lots')}</h3><p class="muted small" style="margin:0 0 6px">${t('auc_slots',{n:Math.max(0,D.max-D.used),max:D.max})}</p>`;
+  h+=cur.length?aucMyTable(cur):`<div class="empty">${t('auc_my_none')}</div>`;
+  h+=`<h3>${t('auc_add_title')}</h3>`;
+  if(!listing)h+=`<div class="notice" style="margin-top:0">${t('auc_closed_add',{when:whenText(w.phase==='closed'||w.phase==='bidding'?w.next_open:w.open_at)})}</div>`;
+  else if(D.banned)h+='';
+  else if(!D.rules.length)h+=`<div class="notice" style="margin-top:0">${t('auc_rules_none')}</div>`;
+  else{
+    const ok=D.drafts.filter(d=>d.ok),no=D.drafts.filter(d=>!d.ok),full=D.used>=D.max;
+    h+=`<p class="muted small" style="margin:0 0 6px">${t('auc_add_hint')}</p>`;
+    h+=ok.length?`<div class="tablewrap"><table><thead><tr><th>${t('col_equip')}</th><th class="num">${t('col_lv')}</th><th>${t('col_attr')}</th><th>${t('col_avg')}</th><th>${t('auc_start_col')}</th><th>${t('col_actions')}</th></tr></thead><tbody>${ok.map(d=>`<tr><td>${nameCell(d)}</td><td class="num">${d.level??'—'}</td><td>${attrCell(d)}</td><td>${avgHTML(d.roll)}</td><td>${d.dup?`<span class="pill bad">${t('E_DUP')}</span>`:`<label class="sr" for="as-${d.id}">${t('auc_start_col')}</label><input id="as-${d.id}" class="sm price-in" data-aucstart="${d.id}" inputmode="decimal" autocomplete="off" placeholder="50k" style="width:96px">`}</td><td class="acts">${d.dup?'':`<button class="btn small primary" data-act="auc-add" data-did="${d.id}" ${full?'disabled':''}>${t('auc_add_btn')}</button>`}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${t('auc_add_none')}</div>`;
+    if(no.length)h+=`<details class="auc-no"><summary>${t('auc_not_ok_n',{n:no.length})}</summary><ul class="hist">${no.map(d=>`<li>${qName(d)}</li>`).join('')}</ul></details>`;
+  }
+  if(prev.length)h+=`<h3>${t('auc_my_last')}</h3>`+aucMyTable(prev);
+  return h+'</div>';
+}
+function aucMyTable(L){
+  const B=(a,k,l,cls,extra)=>`<button class="btn small ${cls||''}" data-act="${a}" data-aid="${l.id}" data-name="${esc(l.name)}" ${extra||''}>${k}</button>`;
+  const acts=l=>{
+    if(l.status==='listed')return lotPre(l)?B('auc-edit',t('auc_edit_start'),l,'',`data-start="${l.start_price}"`)+B('auc-wd',t('auc_withdraw'),l,'danger'):`<span class="muted small">${t('auc_locked_short')}</span>`;
+    if(l.status==='ended'){let s='';if(l.second)s+=B('auc-second',t('auc_second_btn',{name:l.second.name,p:fmtPrice(l.second.price)}),l,'primary',`data-who="${esc(l.second.name)}" data-p="${l.second.price}"`);if(l.listing_id)s+=`<button class="btn small" data-act="open" data-lid="${l.listing_id}">${t('auc_go_trade')}</button>`;return s;}
+    return '';
+  };
+  const info=l=>{
+    if(l.status==='listed')return lotPre(l)?`<span class="muted">${t('auc_starts_in')}</span> ${cdSpan(l.bid_start)}`:cdSpan(l.ends_at)+(l.ext_n?` <span class="warn-t">${t('auc_ext_n',{n:l.ext_n})}</span>`:'');
+    if(l.status==='ended')return t('auc_won_by',{name:l.leader||'?'})+(l.backout?` <span class="pill bad">${t('auc_backout_tag')}</span>`:'')+(l.second_given?` <span class="tag">${t('auc_second_given')}</span>`:'');
+    if(l.status==='unsold')return t('auc_unsold_note');
+    if(l.status==='cancelled')return `<span class="bad-t">${t('auc_cancelled_note',{note:l.cancel_note||'—'})}</span>`;
+    return '';
+  };
+  const st=l=>l.status==='listed'?(lotPre(l)?`<span class="pill cancelled">${t('auc_st_preview')}</span>`:`<span class="pill active">${t('auc_st_live')}</span>`):l.status==='ended'?`<span class="pill available">${t('auc_st_sold')}</span>`:l.status==='unsold'?`<span class="pill cancelled">${t('auc_st_unsold')}</span>`:`<span class="pill bad">${t('auc_st_cancelled')}</span>`;
+  return `<div class="tablewrap"><table><thead><tr><th>${t('col_equip')}</th><th class="num">${t('auc_start_col')}</th><th class="num">${t('auc_col_price')}</th><th>${t('col_status')}</th><th>${t('col_info')}</th><th>${t('col_actions')}</th></tr></thead><tbody>${L.map(l=>`<tr class="row" data-act="auc-open" data-aid="${l.id}"><td>${nameCell(l)}</td><td class="num">${priceHTML(l.start_price)}</td><td class="num">${l.bid_n?priceHTML(l.price)+`<div class="sub">${t('auc_bids_n',{n:l.bid_n})}</div>`:'<span class="muted">—</span>'}</td><td>${st(l)}</td><td class="small">${info(l)}</td><td class="acts" data-act="noop">${acts(l)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---- one lot ---- */
+async function openLot(id){
+  UI.lotId=id;UI.bidConfirm=null;A.lot=null;
+  openModal(t('auc_lot'),`<div class="lot"><div class="empty">${t('loading')}</div></div>`,{wide:true});
+  try{const l=await rpc('hv_auc_lot',{p_token:P.token||null,p_id:id});aucSync(l.now);if(UI.lotId!==id)return;A.lot=l;renderLot();aucSchedule();}
+  catch(e){if(UI.lotId===id)closeModal();handleErr(e);}
+}
+function lotMode(l){
+  if(l.status!=='listed'||anow()>=ts(l.ends_at))return 'ended';
+  if(l.mine)return 'own';
+  if(anow()<ts(l.bid_start))return 'pre';
+  if(!A.me)return 'login';
+  if(A.auc&&A.auc.banned)return 'banned';
+  return l.leading?'raise':'bid';
+}
+function lotHint(l){return lotMode(l)==='raise'?t('auc_raise_hint',{max:fmtPrice(l.my_max)}):t('auc_bid_hint',{min:fmtPrice(l.min_next)});}
+function lotHeadHTML(l){
+  return `<div class="lot-h"><div class="lot-nm">${nameCell(l)}</div><div class="muted small">${esc(eqZh(l.type)||'')}${l.type?' · ':''}${esc(catLabel(l.cat))} · Lv ${l.level??'—'} · ${attrCell(l)} · ROLL ${avgHTML(l.roll)}</div><div class="small">${t('auc_lot_seller')}${isZh()?'：':': '}<b>${esc(l.seller)}</b>${l.favs?` <span class="muted">· ${t('auc_favs_n',{n:l.favs})}</span>`:''}</div></div>`;
+}
+function lotDynHTML(l){
+  const pre=lotPre(l),open=l.status==='listed';
+  let h=`<div class="lot-p"><div><span>${t(l.bid_n?'auc_lot_price':'auc_lot_start')}</span>${l.status==='unsold'?`<b class="muted">${t('auc_st_unsold')}</b>`:priceHTML(l.bid_n?l.price:l.start_price)}</div><div><span>${t('auc_lot_bids')}</span><b>${l.bid_n}</b></div><div><span>${t(pre?'auc_lot_starts':'auc_lot_end')}</span><b>${whenText(pre?l.bid_start:l.ends_at)}</b>${open?`<div>${cdSpan(pre?l.bid_start:l.ends_at)}</div>`:''}</div></div>`;
+  if(l.ext_n)h+=`<div class="warn-t small">${t('auc_ext_n_long',{n:l.ext_n})}</div>`;
+  if(l.status==='ended'){
+    if(l.leading)h+=`<div class="notice ok">${t('auc_won_you',{p:fmtPrice(l.price),name:l.seller})}</div>`;
+    else if(l.mine)h+=`<div class="notice ok">${t('auc_sold_you',{p:fmtPrice(l.price),name:l.leader||'?'})}</div>`;
+    else h+=`<div class="notice info">${t('auc_ended_win',{name:l.leader||'?',p:fmtPrice(l.price)})}</div>`;
+  }
+  else if(l.status==='unsold')h+=`<div class="notice info">${t('auc_ended_none')}</div>`;
+  else if(l.status==='cancelled')h+=`<div class="notice bad">${t('auc_cancelled_note',{note:l.cancel_note||'—'})}</div>`;
+  else if(l.mine)h+=`<div class="notice info">${t('auc_your_lot')}</div>`;
+  else if(l.leading)h+=`<div class="notice ok">${t('auc_you_lead',{max:fmtPrice(l.my_max)})}</div>`;
+  else if(l.my_max)h+=`<div class="notice bad">${t('auc_you_outbid',{max:fmtPrice(l.my_max)})}</div>`;
+  return h;
+}
+function lotFormHTML(l){
+  const m=lotMode(l);let h='';
+  if(m==='pre')h=`<div class="bidbox"><p class="muted" style="margin:0">${t('auc_not_yet')}</p>${A.me?`<div>${aucStar(l,true)}</div>`:''}</div>`;
+  else if(m==='login')h=`<div class="bidbox"><p style="margin:0">${t('auc_need_login')}</p><div class="row-btns"><button class="btn primary" data-act="login">${t('login')}</button><button class="btn" data-act="register">${t('register')}</button></div></div>`;
+  else if(m==='banned')h=`<div class="notice bad">${t('auc_banned_note')}</div>`;
+  else if(m==='raise'||m==='bid'){
+    const ph=m==='raise'?l.my_max+1000:l.min_next;
+    h=`<div class="bidbox"><label for="bid-in"><b>${t(m==='raise'?'auc_raise_label':'auc_bid_label')}</b></label><div class="bidrow"><input id="bid-in" class="sm" inputmode="decimal" autocomplete="off" placeholder="${esc(priceInput(ph))}" autofocus><button class="btn primary" data-act="auc-bid">${t(m==='raise'?'auc_raise_btn':'auc_bid_btn')}</button>${aucStar(l,true)}</div><div id="bid-prev" class="small muted"></div><div id="lot-min" class="muted small">${lotHint(l)}</div><div id="m-err" class="err-t small"></div></div>`;
+  }
+  return `<div id="lot-form" data-mode="${m}">${h}</div>`;
+}
+function lotHistHTML(l){
+  const L=l.hist||[];
+  let h=`<div class="section"><h4>${t('auc_hist')}</h4>${L.length?`<ul class="hist auc-hist">${L.map(x=>`<li><span class="muted small">${tsec(x.at)}</span><b>${x.me?t('auc_me'):esc(x.who)}</b>${priceHTML(x.p)}${x.auto?`<span class="tag">${t('auc_hist_auto')}</span>`:''}</li>`).join('')}</ul>`:`<p class="muted" style="margin:0">${t('auc_hist_none')}</p>`}</div>`;
+  if(l.bids&&l.bids.length)h+=`<div class="section"><h4>${t('al_bids',{n:l.bids.length})}</h4><p class="muted small" style="margin:0 0 4px">${t('al_bids_hint')}</p><ul class="hist auc-hist">${l.bids.map(b=>`<li class="${b.cancelled?'muted':''}"><span class="muted small">${tsec(b.at)}</span><b>${esc(b.who)}</b>${t('al_max')} ${priceHTML(b.amount)}${b.same_ip?`<span class="pill bad">${t('al_same_ip')}</span>`:''}${b.cancelled?`<span class="tag">${t('al_cancelled')}</span>`:''}</li>`).join('')}</ul></div>`;
+  return h;
+}
+function renderLot(){
+  const l=A.lot;if(!l)return;UI.bidConfirm=null;
+  openModal(qName(l),`<div class="lot">${lotHeadHTML(l)}<div id="lot-dyn">${lotDynHTML(l)}</div>${lotFormHTML(l)}<div id="lot-hist">${lotHistHTML(l)}</div></div>`,{wide:true,label:l.name});
+}
+/* refresh the numbers in an open lot without touching what is being typed */
+function renderLotDyn(){
+  const l=A.lot;if(!l||!$('#modal-root .lot'))return;
+  const d=$('#lot-dyn'),h=$('#lot-hist'),f=$('#lot-form');
+  if(d)d.innerHTML=lotDynHTML(l);if(h)h.innerHTML=lotHistHTML(l);
+  if(f&&!UI.bidConfirm){if(f.dataset.mode!==lotMode(l))f.outerHTML=lotFormHTML(l);else{const m=$('#lot-min');if(m)m.innerHTML=lotHint(l);}}
+}
+function bidPrev(){const el=$('#bid-prev'),i=$('#bid-in');if(!el||!i)return;const v=priceIn(i.value);el.textContent=v?'= '+fmtNum(v)+' Credits':'';}
+
+/* ---- admin: the auction tab (rules for which names may go up, every lot with its bids) ---- */
+let EQS=null;                                   // the equipment-filter picks being edited (null = the market's)
+const eqSt=()=>EQS||UI.filters.eq;
+function withEqs(st,fn){const o=EQS;EQS=st;try{return fn();}finally{EQS=o;}}
+function adAuction(){
+  const D=A.adAuc;if(!D)return `<div class="empty">${t('loading')}</div>`;
+  let h=`<div class="pad adauc"><h3 style="margin-top:0">${t('ar_title')}</h3><p class="muted small" style="margin:0 0 8px">${t('ar_desc')}</p><div class="row-btns" style="margin-bottom:8px"><button class="btn primary small" data-act="ar-new">${t('ar_add')}</button></div>`;
+  h+=D.rules.length?`<div class="tablewrap"><table><thead><tr><th>${t('ar_rule')}</th><th>${t('ar_note')}</th><th class="num">${t('rs_added')}</th><th>${t('col_actions')}</th></tr></thead><tbody>${D.rules.map(r=>`<tr><td>${ruleText(r.f)}</td><td>${r.note?esc(r.note):'—'}</td><td class="num">${fmtDate(ts(r.created_at))}</td><td class="acts"><button class="btn small" data-act="ar-del" data-id="${r.id}">${t('ar_del')}</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="notice" style="margin-top:0">${t('ar_empty')}</div>`;
+  h+=`<h3>${t('al_title')}</h3><p class="muted small" style="margin:0 0 8px">${t('al_desc')}</p>`;
+  if(!D.lots.length)return h+`<div class="empty">${t('al_none')}</div></div>`;
+  const st=l=>l.status==='listed'?(lotPre(l)?t('auc_st_preview'):t('auc_st_live')):l.status==='ended'?t('auc_st_sold'):l.status==='unsold'?t('auc_st_unsold'):t('auc_st_cancelled');
+  h+=`<div class="cards" style="padding:0">${D.lots.map(l=>`<div class="card"><div class="card-h"><span class="pill ${l.status==='listed'?'active':l.status==='ended'?'available':'cancelled'}">${st(l)}</span><b>${nameCell(l)}</b><span class="muted small">${t('al_week',{d:l.week})} · #${l.id}</span></div>
+  <div class="small">${t('auc_lot_seller')}${isZh()?'：':': '}<b>${esc(l.seller)}</b>${l.seller_banned?` <span class="pill bad">${t('ad_auc_banned')}</span>`:''} · ${t('auc_start_col')} ${priceHTML(l.start_price)} · ${t('auc_col_price')} ${l.bid_n?priceHTML(l.price):'—'} · ${l.status==='listed'?(lotPre(l)?t('auc_starts_in')+' '+cdSpan(l.bid_start):cdSpan(l.ends_at)):esc(l.leader||'')}${l.backout?` <span class="pill bad">${t('auc_backout_tag')}</span>`:''}${l.cancel_note?` <span class="bad-t">${t('auc_cancelled_note',{note:l.cancel_note})}</span>`:''}</div>
+  ${l.bids.length?`<div class="tablewrap"><table><thead><tr><th>${t('al_who')}</th><th class="num">${t('al_max')}</th><th>${t('al_when')}</th><th></th><th>${t('col_actions')}</th></tr></thead><tbody>${l.bids.map(b=>`<tr class="${b.cancelled?'muted':''}"><td><b>${esc(b.who)}</b>${b.auc_ban?` <span class="pill bad">${t('ad_auc_banned')}</span>`:''}</td><td class="num">${priceHTML(b.amount)}</td><td class="small">${tsec(b.at)}</td><td>${b.same_ip?`<span class="pill bad">${t('al_same_ip')}</span>`:''}${b.cancelled?`<span class="tag">${t('al_cancelled')}</span>`:''}</td><td class="acts">${l.status==='listed'&&!b.cancelled?`<button class="btn small" data-act="al-bid-x" data-id="${b.id}" data-who="${esc(b.who)}" data-p="${b.amount}">${t('al_cancel_bid')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:`<div class="muted small">${t('auc_hist_none')}</div>`}
+  ${l.status==='listed'?`<div class="card-a"><button class="btn small danger" data-act="al-lot-x" data-aid="${l.id}" data-name="${esc(l.name)}">${t('al_cancel_lot')}</button></div>`:''}</div>`).join('')}</div>`;
+  return h+'</div>';
+}
+function arF(){const e=UI.ruleEq,f={};RULE_SEC.forEach(([k,s])=>{if(e[s].length)f[k]=e[s].slice();});return f;}
+function arRender(){const b=$('#ar-body'),s=$('#ar-sel');if(b)b.innerHTML=withEqs(UI.ruleEq,eqBodyHTML);if(s)s.innerHTML=withEqs(UI.ruleEq,eqSelHTML);}
+function arModal(){
+  openModal(t('ar_add'),`<div class="ar-build"><p class="muted small" style="margin:0 0 6px">${t('ar_build_hint')}</p><div id="ar-sel" class="eqf-sel">${withEqs(UI.ruleEq,eqSelHTML)}</div><div id="ar-body" class="ar-body">${withEqs(UI.ruleEq,eqBodyHTML)}</div><div id="ar-prev" class="small ar-prev">${t('ar_pick')}</div><div class="form"><label for="ar-note">${t('ar_note')}</label><input id="ar-note" maxlength="200" placeholder="${t('ar_note_ph')}" autocomplete="off"></div><div id="m-err" class="err-t small"></div>${okCancel('ar-save','',t('ar_save'))}</div>`,{wide:true});
+}
+let arTm=null;
+function arPrevSoon(){clearTimeout(arTm);arTm=setTimeout(arPrev,350);}
+async function arPrev(){
+  const el=$('#ar-prev');if(!el)return;const f=arF();
+  if(!Object.keys(f).length){el.innerHTML=t('ar_pick');return;}
+  el.innerHTML=t('loading');
+  try{
+    const q=tab=>rpc('hv_market_search',{p_world:'main',p_tab:tab,p_page:1,p_token:P.token||null,p_f:Object.assign({qual:'Legendary'},f)});
+    const [a,s]=await Promise.all([q('available'),q('sold')]);
+    const el2=$('#ar-prev');if(!el2||JSON.stringify(arF())!==JSON.stringify(f))return;
+    const names=[...new Set([...a.items,...s.items].map(x=>x.name))];
+    el2.innerHTML=(a.total+s.total)?`${t('ar_preview',{a:a.total,s:s.total})}<ul class="hist ar-names">${names.slice(0,12).map(n=>`<li>${eqZhHTML(n)}</li>`).join('')}${names.length>12?`<li class="muted">${t('and_more',{n:names.length-12})}</li>`:''}</ul>`:t('ar_preview_none');
+  }catch(e){el.textContent='';}
+}
+
+const AUC_H={
+  'auc-tab'(el){UI.aucTab=el.dataset.v;renderMain();aucSchedule();},
+  'auc-open'(el){openLot(N(el.dataset.aid));},
+  async 'auc-fav'(el){
+    if(!A.me){mLogin();return;}
+    const id=N(el.dataset.aid),lots=[...(A.auc?A.auc.lots:[]),...(A.lot&&A.lot.id===id?[A.lot]:[])],cur=lots.find(l=>l.id===id),on=!(cur&&cur.fav);
+    try{await api('hv_auc_fav',{p_id:id,p_on:on});}catch(e){handleErr(e);return;}
+    lots.filter(l=>l.id===id).forEach(l=>{l.fav=on;l.favs=Math.max(0,(l.favs||0)+(on?1:-1));});
+    document.querySelectorAll(`[data-act="auc-fav"][data-aid="${id}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';b.title=t(on?'fav_remove':'fav_add');b.setAttribute('aria-label',b.title);});
+    toast(t(on?'auc_fav_on':'auc_fav_off'));
+  },
+  'auc-bid'(){
+    const l=A.lot;if(!l)return;const m=lotMode(l);if(m!=='bid'&&m!=='raise')return;
+    const v=priceIn(val('bid-in'));
+    if(!v){setErr('auc_bid_need');return;}
+    if(m==='raise'?v<=l.my_max:v<l.min_next){setErr(m==='raise'?'auc_raise_low':'E_BID_LOW');return;}
+    UI.bidConfirm={v,raise:m==='raise'};
+    const cur=l.bid_n?l.price:l.start_price,big=m==='bid'&&v>=cur*2;
+    $('#lot-form').innerHTML=`<div class="bidbox"><p style="margin:0">${t(m==='raise'?'auc_confirm_raise':'auc_confirm_body',{amt:fmtPrice(v),full:fmtNum(v)})}</p>${big?`<div class="notice bad">${t('auc_confirm_big',{x:Math.floor(v/cur)})}</div>`:''}<div class="mbtns"><button class="btn" data-act="auc-bid-back">${t('cancel')}</button><button class="btn primary" data-act="auc-bid-go" autofocus>${t('auc_confirm_btn')}</button></div></div>`;
+    const b=$('[data-act="auc-bid-go"]');if(b)b.focus();
+  },
+  'auc-bid-back'(){const c=UI.bidConfirm;UI.bidConfirm=null;const f=$('#lot-form');if(f&&A.lot){f.outerHTML=lotFormHTML(A.lot);const i=$('#bid-in');if(i&&c){i.value=priceInput(c.v);bidPrev();i.focus();}}},
+  async 'auc-bid-go'(){
+    const c=UI.bidConfirm,id=UI.lotId;if(!c||!id)return;let r;
+    const ok=await act(async()=>{r=await api('hv_auc_bid',{p_id:id,p_amount:c.v});});
+    UI.bidConfirm=null;
+    if(ok&&r){
+      toast(c.raise?t('auc_bid_ok_raise'):r.leading?t('auc_bid_ok_lead',{p:fmtPrice(r.price)}):t('auc_bid_ok_out',{p:fmtPrice(r.price)}),!r.leading);
+      if(r.extended)setTimeout(()=>toast(t('auc_ext_toast',{t:whenText(r.ends_at)})),2600);
+    } else if(UI.lotId===id)openLot(id);
+  },
+  async 'auc-add'(el){
+    const id=N(el.dataset.did),inp=document.querySelector(`[data-aucstart="${id}"]`),v=inp?priceIn(inp.value):0;
+    if(!v||v<(A.auc?A.auc.min_start:50000)){if(inp){inp.classList.add('err');inp.focus();}toast(t('E_AUC_START'),true);return;}
+    let r;const ok=await act(async()=>{r=await api('hv_auc_add',{p_items:[{id,start:v}]});});
+    if(ok&&r){if(r.ok)toast(t('auc_added'));else{const e=r.fail[0]&&r.fail[0].e;toast(T.zh[e]!==undefined?t(e):t('E_SERVER'),true);}}
+  },
+  'auc-edit'(el){openModal(t('auc_edit_start'),`<div class="form"><b>${eqNm(el)}</b><label for="m-price">${t('auc_start_col')}</label><input id="m-price" inputmode="decimal" autocomplete="off" value="${esc(priceInput(N(el.dataset.start)))}" autofocus><div class="muted small">${t('auc_start_hint')}</div><div id="m-err" class="err-t small"></div></div>${okCancel('auc-edit-go',`data-aid="${el.dataset.aid}"`)}`);},
+  async 'auc-edit-go'(el){const v=priceIn(val('m-price'));if(!v||v<50000){setErr('E_AUC_START');return;}const ok=await act(()=>api('hv_auc_edit',{p_id:N(el.dataset.aid),p_start:v}),t('toast_done'));if(ok)closeModal();},
+  'auc-wd'(el){openModal(t('auc_withdraw'),`<p style="margin:0 0 6px"><b>${eqNm(el)}</b></p><p style="margin:0">${t('auc_withdraw_q')}</p>${okCancel('auc-wd-go',`data-aid="${el.dataset.aid}"`,t('auc_withdraw'),'danger')}`);},
+  async 'auc-wd-go'(el){const ok=await act(()=>api('hv_auc_withdraw',{p_id:N(el.dataset.aid)}),t('auc_withdrawn'));if(ok)closeModal();},
+  'auc-second'(el){openModal(t('auc_second_title'),`<p style="margin:0 0 6px"><b>${eqNm(el)}</b></p><p style="margin:0">${t('auc_second_q',{name:el.dataset.who,p:fmtPrice(N(el.dataset.p))})}</p>${okCancel('auc-second-go',`data-aid="${el.dataset.aid}"`,t('auc_second_go'))}`);},
+  async 'auc-second-go'(el){const ok=await act(()=>api('hv_auc_second',{p_id:N(el.dataset.aid)}),t('auc_second_done'));if(ok)closeModal();},
+  'go-auc-mine'(){UI.aucTab='mine';go('auction');},
+  /* admin */
+  'ar-new'(){UI.ruleEq={cat:[],type:[],slot:[],pre:[],suf:[]};arModal();},
+  'ar-eqf'(el){const sec=el.dataset.sec,o=el.dataset.opt,arr=UI.ruleEq[sec],i=arr.indexOf(o);if(i>=0)arr.splice(i,1);else arr.push(o);arRender();const again=document.querySelector(`#ar-body [data-sec="${sec}"][data-opt="${CSS.escape(o)}"]`);if(again)again.focus();arPrevSoon();},
+  'ar-eqf-x'(el){const arr=UI.ruleEq[el.dataset.sec],i=arr.indexOf(el.dataset.opt);if(i>=0)arr.splice(i,1);arRender();arPrevSoon();},
+  async 'ar-save'(){const f=arF();if(!Object.keys(f).length){setErr('E_AUC_RULE_EMPTY');return;}const ok=await act(()=>api('hv_admin_auc_rule_add',{p_f:f,p_note:val('ar-note')}),t('ar_saved'));if(ok)closeModal();},
+  'ar-del'(el){const r=(A.adAuc&&A.adAuc.rules||[]).find(x=>x.id===N(el.dataset.id));openModal(t('ar_del'),`<p style="margin:0 0 6px">${r?ruleText(r.f):''}</p><p style="margin:0">${t('ar_del_q')}</p>${okCancel('ar-del-go',`data-id="${el.dataset.id}"`,t('ar_del'),'danger')}`);},
+  async 'ar-del-go'(el){const ok=await act(()=>api('hv_admin_auc_rule_del',{p_id:N(el.dataset.id)}),t('ar_deleted'));if(ok)closeModal();},
+  'al-bid-x'(el){openModal(t('al_cancel_bid'),`<p style="margin:0">${t('al_cancel_bid_q',{who:el.dataset.who,p:fmtPrice(N(el.dataset.p))})}</p>${okCancel('al-bid-x-go',`data-id="${el.dataset.id}"`,t('al_cancel_bid'),'danger')}`);},
+  async 'al-bid-x-go'(el){const ok=await act(()=>api('hv_admin_auc_bid_cancel',{p_bid:N(el.dataset.id)}),t('toast_done'));if(ok)closeModal();},
+  'al-lot-x'(el){openModal(t('al_cancel_lot'),`<div class="form"><b>${eqNm(el)}</b><label for="m-note">${t('al_note')}</label><input id="m-note" maxlength="300" autocomplete="off" autofocus><div id="m-err" class="err-t small"></div></div>${okCancel('al-lot-x-go',`data-aid="${el.dataset.aid}"`,t('al_cancel_lot'),'danger')}`);},
+  async 'al-lot-x-go'(el){const n=val('m-note').trim();if(!n){setErr('al_note_need');return;}const ok=await act(()=>api('hv_admin_auc_cancel',{p_id:N(el.dataset.aid),p_note:n}),t('toast_done'));if(ok)closeModal();},
+  async 'ad-auc-ban'(el){await act(()=>api('hv_admin_auc_ban',{p_user:N(el.dataset.uid),p_on:el.dataset.on==='1'}),t('toast_done'));},
+};
+
 const H={
   noop(){},
   close(){closeModal();},
@@ -3217,6 +4116,7 @@ const H={
     try{if(!n.read)A.me=await api('hv_notif_read',{p_id:n.id});}catch(e){}
     renderHeader();
     if(n.listing_id)openDetail(n.listing_id);
+    else if(n.view==='auction'){UI.aucTab='lots';go('auction');if(n.tab)openLot(Number(n.tab));}
     else if(n.view){if(n.view==='mine'){UI.mineTab='selling';UI.mineStatus='in_trade';}else if(n.tab)UI.adminTab=n.tab;go(n.view);}
   },
   login(){mLogin();},
@@ -3297,6 +4197,7 @@ const H={
   season(){mSeason();},
   'season-ok'(){const v=val('season-next').trim();if(!SEASON_RE.test(v)){toast(t('E_SEASON'),true);return;}closeModal();let r=null;act(async()=>{r=await api('hv_admin_season_end',{p_next:v});}).then(ok=>{if(ok&&r)toast(t('ad_season_done',{n:r.n,s:r.s}));});},
 };
+Object.assign(H,AUC_H);
 async function doLogin(){
   const name=val('m-user').trim(),pw=val('m-pw');
   if(!name){setErr('err_name_req');return;}
@@ -3339,6 +4240,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.datas
 document.addEventListener('input',e=>{
   const el=e.target;
   if(el.dataset.bprice!==undefined){el.classList.remove('bad');el.classList.toggle('chg',el.dataset.was!==undefined&&priceIn(el.value)!==N(el.dataset.was));return;}
+  if(el.id==='bid-in'){const c=el.value.replace(/[^0-9.,kKmMcC]/g,'');if(c!==el.value)el.value=c;bidPrev();const e=$('#m-err');if(e)e.textContent='';return;}
+  if(el.dataset.aucstart!==undefined){el.classList.remove('err');return;}
   if(el.id==='offer-in'){const c=el.value.replace(/[^0-9.,kKmMcC]/g,'');if(c!==el.value)el.value=c;offerPrev();return;}
   if(el.dataset.f){UI.filters[el.dataset.f]=el.value;searchSoon(el.tagName==='SELECT'?0:450);return;}
   if(el.id==='sell-text'){UI.sellText=el.value;return;}
@@ -3370,6 +4273,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target&&e.target.id==='bl-name'){e.preventDefault();H['bl-add']();return;}
   if(e.key==='Enter'&&e.target&&(e.target.id==='rs-name'||e.target.id==='rs-note')){e.preventDefault();H['rs-add']();return;}
   if(e.key==='Enter'&&e.target&&e.target.id==='ps-name'){e.preventDefault();H['preset-save']();return;}
+  if(e.key==='Enter'&&e.target&&e.target.id==='bid-in'){e.preventDefault();const b=$('[data-act="auc-bid"]');if(b)b.click();return;}
+  if(e.key==='Enter'&&e.target&&e.target.dataset&&e.target.dataset.aucstart!==undefined){e.preventDefault();const b=document.querySelector(`[data-act="auc-add"][data-did="${e.target.dataset.aucstart}"]`);if(b)b.click();return;}
   if(e.key==='Enter'&&e.target&&e.target.id==='offer-in'){e.preventDefault();const b=$('[data-act="offer-send"]');if(b)b.click();return;}
   if(e.key==='Escape'&&UI.eqOpen&&!$('#modal-root').innerHTML){eqClose(true);return;}
   if(e.key==='Escape'&&$('#modal-root').innerHTML&&!UI.forcePw){if($('#modal-root .detail'))closeModal();else back();}
@@ -3377,7 +4282,7 @@ document.addEventListener('keydown',e=>{
 });
 function route(){
   const h=(location.hash||'#market').slice(1);
-  UI.view=['market','sell','mine','inbox','admin'].includes(h)?h:'market';
+  UI.view=['market','auction','sell','mine','inbox','admin'].includes(h)?h:'market';
   UI.notifOpen=false;window.scrollTo(0,0);render();
   refresh();
 }
