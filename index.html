@@ -127,6 +127,28 @@ td .sub{font-size:11px;color:var(--muted)}
 .pill.withdrawn,.pill.archived,.pill.expired,.pill.cancelled{background:#E0DBCF;color:var(--muted)}
 .pill.bad{background:var(--bad-bg);color:var(--bad-tx,var(--bad))}
 .pill.ot{background:var(--bad);color:#fff}
+/* problem reports */
+.bug-tabs{margin:-4px 0 10px}
+.bug-f textarea{resize:vertical}
+.bug-see pre{max-height:180px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:var(--panel);border:1px solid var(--line);padding:6px;margin:4px 0 0;font-size:11px}
+.bug-list{display:grid;gap:8px}
+.bug-it,.bug-card{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--panel)}
+.bug-card{margin-bottom:10px;border-left:4px solid var(--line)}
+.bugc-new{border-left-color:var(--bad)}.bugc-doing{border-left-color:var(--q-legendary)}.bugc-done{border-left-color:var(--ok,#2C6A2C)}
+.bug-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:13px}
+.bug-b{white-space:pre-wrap;word-break:break-word;margin:6px 0}
+.bug-r{margin-top:6px;padding:6px 8px;background:var(--panel-2);border-left:3px solid var(--accent);border-radius:3px;white-space:pre-wrap}
+.bug-a{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:start;margin-top:8px}
+.bug-ab{display:flex;gap:4px}
+@media (max-width:640px){.bug-a{grid-template-columns:1fr}}
+.bug-info{font-size:12px;margin-top:6px;border-collapse:collapse}
+.bug-info th{text-align:left;padding:2px 10px 2px 0;color:var(--muted);font-weight:400;vertical-align:top;white-space:nowrap}
+.bug-info td{padding:2px 0;word-break:break-all}
+.bug-errs{margin:0;padding-left:18px}
+.bugst-new{background:var(--bad-bg);color:var(--bad-tx,var(--bad))}
+.bugst-doing{background:color-mix(in srgb,var(--q-legendary) 18%,var(--panel-2))}
+.bugst-done{background:#DCE8D1;color:#2C6A2C}
+.bugst-wontfix{background:var(--panel-2);color:var(--muted)}
 /* auction name list: puzzle pieces */
 :root{--pz-pre:#1E6B63;--pz-suf:#4F6E1C;--pz-num:#4A4378}
 html[data-theme=dark]{--pz-pre:#7CC4B8;--pz-suf:#A9C46A;--pz-num:#B3ACE6}
@@ -1293,6 +1315,61 @@ const T={zh:{
  ad_auc_backout:"跑單 {n} 次",
  log_auc_rule_add:"新增拍賣對名規則：{rule}",
  log_auc_rule_del:"刪除拍賣對名規則：{rule}",
+ bug_link:"回報問題",
+ bug_title:"回報問題",
+ bug_tab_new:"回報問題",
+ bug_tab_mine:"我的回報",
+ bug_intro:"遇到錯誤、畫面顯示怪怪的，或有功能建議，都可以在這裡告訴管理員。",
+ bug_kind:"類型",
+ bug_k_bug:"網站錯誤",
+ bug_k_display:"畫面顯示問題",
+ bug_k_idea:"功能建議",
+ bug_k_other:"其他",
+ bug_body:"說明",
+ bug_body_ph:"發生了什麼事？你當時在做什麼？例如：點「我的拍賣」後一直顯示載入中，然後跳出「伺服器發生錯誤」。",
+ bug_img:"截圖網址（選填）",
+ bug_img_ph:"https://…（先把截圖上傳到圖床，再貼網址）",
+ bug_contact:"遊戲內名稱或聯絡方式（選填）",
+ bug_contact_hint:"你沒有登入，留下名稱才收得到回覆。",
+ bug_info:"附上技術資訊（目前頁面、瀏覽器、畫面大小、最近的錯誤），方便找出問題",
+ bug_info_see:"看看會附上什麼",
+ bug_send:"送出",
+ bug_need_body:"請寫一下發生了什麼事。",
+ E_BUG_IMG:"截圖網址要是 http:// 或 https:// 開頭的網址。",
+ bug_thanks:"已收到回報，謝謝！",
+ bug_thanks_mine:"已收到回報，謝謝！處理進度和回覆會顯示在「我的回報」。",
+ bug_mine_none:"你還沒有回報過問題。",
+ bug_st_new:"待處理",
+ bug_st_doing:"處理中",
+ bug_st_done:"已解決",
+ bug_st_wontfix:"不處理",
+ bug_reply_l:"管理員回覆",
+ bug_img_link:"截圖",
+ n_bug:"{a} 回報了網站問題：「{s}」",
+ n_bug_reply:"你回報的問題有新回覆：「{s}」",
+ ad_bugs:"問題回報",
+ bug_f_open:"未處理",
+ bug_f_all:"全部",
+ bug_none:"目前沒有回報。",
+ bug_anon:"未登入",
+ bug_info_t:"技術資訊",
+ bug_i_page:"頁面",
+ bug_i_ua:"瀏覽器",
+ bug_i_screen:"畫面",
+ bug_i_lang:"語言",
+ bug_i_login:"有登入",
+ bug_i_errs:"最近的錯誤",
+ bug_i_none:"（沒有附上技術資訊）",
+ bug_same_ip:"同一個 IP 另有 {n} 則回報",
+ bug_reply_ph:"回覆會通知回報的人，並顯示在他的「我的回報」",
+ bug_reply_anon:"回報的人沒有登入，看不到這裡的回覆；要回覆請用他留的聯絡方式。",
+ bug_save:"儲存",
+ bug_del:"刪除",
+ bug_del_q:"刪除這則回報？（例如垃圾訊息）刪除後無法復原。",
+ bug_yes:"是",
+ bug_no:"否",
+ log_bug_set:"更新問題回報 #{id}",
+ log_bug_del:"刪除問題回報 #{id}",
  pz_any:"不限",
  pz_any_cat:"不限類別",
  pz_name:"名稱",
@@ -2036,6 +2113,61 @@ hans:{
  ad_auc_backout:"跑单 {n} 次",
  log_auc_rule_add:"新增拍卖对名规则：{rule}",
  log_auc_rule_del:"删除拍卖对名规则：{rule}",
+ bug_link:"回报问题",
+ bug_title:"回报问题",
+ bug_tab_new:"回报问题",
+ bug_tab_mine:"我的回报",
+ bug_intro:"遇到错误、画面显示怪怪的，或有功能建议，都可以在这里告诉管理员。",
+ bug_kind:"类型",
+ bug_k_bug:"网站错误",
+ bug_k_display:"画面显示问题",
+ bug_k_idea:"功能建议",
+ bug_k_other:"其他",
+ bug_body:"说明",
+ bug_body_ph:"发生了什么事？你当时在做什么？例如：点「我的拍卖」后一直显示加载中，然后弹出「服务器发生错误」。",
+ bug_img:"截图网址（选填）",
+ bug_img_ph:"https://…（先把截图上传到图床，再贴网址）",
+ bug_contact:"游戏内名称或联系方式（选填）",
+ bug_contact_hint:"你没有登录，留下名称才收得到回复。",
+ bug_info:"附上技术信息（当前页面、浏览器、画面大小、最近的错误），方便找出问题",
+ bug_info_see:"看看会附上什么",
+ bug_send:"提交",
+ bug_need_body:"请写一下发生了什么事。",
+ E_BUG_IMG:"截图网址要是 http:// 或 https:// 开头的网址。",
+ bug_thanks:"已收到回报，谢谢！",
+ bug_thanks_mine:"已收到回报，谢谢！处理进度和回复会显示在「我的回报」。",
+ bug_mine_none:"你还没有回报过问题。",
+ bug_st_new:"待处理",
+ bug_st_doing:"处理中",
+ bug_st_done:"已解决",
+ bug_st_wontfix:"不处理",
+ bug_reply_l:"管理员回复",
+ bug_img_link:"截图",
+ n_bug:"{a} 回报了网站问题：「{s}」",
+ n_bug_reply:"你回报的问题有新回复：「{s}」",
+ ad_bugs:"问题回报",
+ bug_f_open:"未处理",
+ bug_f_all:"全部",
+ bug_none:"目前没有回报。",
+ bug_anon:"未登录",
+ bug_info_t:"技术信息",
+ bug_i_page:"页面",
+ bug_i_ua:"浏览器",
+ bug_i_screen:"画面",
+ bug_i_lang:"语言",
+ bug_i_login:"有登录",
+ bug_i_errs:"最近的错误",
+ bug_i_none:"（没有附上技术信息）",
+ bug_same_ip:"同一个 IP 另有 {n} 则回报",
+ bug_reply_ph:"回复会通知回报的人，并显示在他的「我的回报」",
+ bug_reply_anon:"回报的人没有登录，看不到这里的回复；要回复请用他留的联系方式。",
+ bug_save:"保存",
+ bug_del:"删除",
+ bug_del_q:"删除这则回报？（例如垃圾信息）删除后无法恢复。",
+ bug_yes:"是",
+ bug_no:"否",
+ log_bug_set:"更新问题回报 #{id}",
+ log_bug_del:"删除问题回报 #{id}",
  pz_any:"不限",
  pz_any_cat:"不限类别",
  pz_name:"名称",
@@ -2809,6 +2941,62 @@ en:{
  ad_auc_backout:"backed out {n}×",
  log_auc_rule_add:"Added auction name rule: {rule}",
  log_auc_rule_del:"Deleted auction name rule: {rule}",
+ bug_link:"Report a problem",
+ bug_title:"Report a problem",
+ bug_tab_new:"Report a problem",
+ bug_tab_mine:"My reports",
+ bug_intro:"Found an error, something that looks wrong, or have an idea? Tell the admin here.",
+ bug_kind:"Type",
+ bug_k_bug:"Something broke",
+ bug_k_display:"Looks wrong",
+ bug_k_idea:"Idea",
+ bug_k_other:"Other",
+ bug_body:"What happened",
+ bug_body_ph:"What happened, and what were you doing? For example: after opening My auctions it kept loading, then said \"Server error\".",
+ bug_img:"Screenshot link (optional)",
+ bug_img_ph:"https://… (upload the screenshot to an image host first)",
+ bug_contact:"In-game name or how to reach you (optional)",
+ bug_contact_hint:"You're not logged in; leave a name if you want a reply.",
+ bug_info:"Attach technical details (page, browser, screen size, recent errors) to help find the problem",
+ bug_info_see:"See what is attached",
+ bug_send:"Send",
+ bug_need_body:"Please describe what happened.",
+ E_BUG_IMG:"The screenshot link must start with http:// or https://.",
+ bug_thanks:"Thanks, report received!",
+ bug_thanks_mine:"Thanks, report received! Progress and replies show under My reports.",
+ bug_mine_none:"You haven't reported anything yet.",
+ bug_st_new:"New",
+ bug_st_doing:"Working on it",
+ bug_st_done:"Fixed",
+ bug_st_wontfix:"Won't fix",
+ bug_reply_l:"Admin reply",
+ bug_img_link:"Screenshot",
+ n_bug:"{a} reported a problem: \"{s}\"",
+ n_bug_reply:"Your problem report has a new reply: \"{s}\"",
+ ad_bugs:"Problem reports",
+ bug_f_open:"Open",
+ bug_f_all:"All",
+ bug_none:"No reports.",
+ bug_anon:"not logged in",
+ bug_info_t:"Technical details",
+ bug_i_page:"Page",
+ bug_i_ua:"Browser",
+ bug_i_screen:"Screen",
+ bug_i_lang:"Language",
+ bug_i_login:"Logged in",
+ bug_i_errs:"Recent errors",
+ bug_i_none:"(no technical details attached)",
+ bug_same_ip:"{n} more reports from the same IP",
+ bug_same_ip_1:"1 more report from the same IP",
+ bug_reply_ph:"The reply notifies the sender and shows under their My reports",
+ bug_reply_anon:"The sender wasn't logged in and can't see replies here; use the contact they left.",
+ bug_save:"Save",
+ bug_del:"Delete",
+ bug_del_q:"Delete this report (e.g. spam)? This cannot be undone.",
+ bug_yes:"Yes",
+ bug_no:"No",
+ log_bug_set:"Updated problem report #{id}",
+ log_bug_del:"Deleted problem report #{id}",
  pz_any:"Any",
  pz_any_cat:"Any category",
  pz_name:"Name",
@@ -2864,21 +3052,30 @@ const MK_SORTS=['new','price_asc','price_desc','avg','lv'];
 const mkSort=()=>MK_SORTS.includes(P.sort)?P.sort:'price_desc';
 const mfSortPref=()=>['new','price_desc','price_asc','avg','lv','buyer'].includes(P.mfSort)?P.mfSort:'';
 function defaultFilters(){return {q:'',qual:'',lvMin:'',lvMax:'',pMin:'',pMax:'',rMin:'',rMax:'',attrs:[],sort:mkSort(),seller:'',eq:{cat:[],type:[],slot:[],pre:[],suf:[]}};}
-const UI={aucF:'all',aucQ:'',aucQt:null,aucLastF:'all',ruleLv:{min:'',max:''},ruleQ:['Legendary'],ruleR:'',annOpen:false,annShown:null,aucTab:'lots',lotId:null,bidConfirm:null,ruleEq:null,ruleEdit:null,ruleCopy:false,view:'market',tab:'available',page:1,eqOpen:false,filters:defaultFilters(),mineTab:'selling',mineStatus:'all',adminTab:'reports',repStatus:'open',
+const UI={aucF:'all',aucQ:'',aucQt:null,aucLastF:'all',ruleLv:{min:'',max:''},ruleQ:['Legendary'],ruleR:'',annOpen:false,annShown:null,aucTab:'lots',lotId:null,bidConfirm:null,ruleEq:null,ruleEdit:null,ruleCopy:false,bugTab:'new',bugF:'open',bugKeep:null,view:'market',tab:'available',page:1,eqOpen:false,filters:defaultFilters(),mineTab:'selling',mineStatus:'all',adminTab:'reports',repStatus:'open',
   sellText:'',sellBad:[],importMsg:'',importWarn:null,dsel:new Set(),notifOpen:false,detailId:null,buyConfirm:null,forcePw:false,busy:false};
 UI.msel=new Map();UI.ssel=new Set();UI.dselBack=null;UI.pageItems=[];UI.mf={q:'',qual:'',type:'',world:'',sort:''};UI.dq={qual:'',type:'',q:''};
 
 /* ================= server ================= */
 class ApiErr extends Error{constructor(code){super(code);this.code=code;}}
+/* the last few things that went wrong on this page, for "Report a problem" (no passwords or tokens: only the call's
+   name, the error code and the page) */
+const ERRS=[];
+function localStamp(){const d=new Date(),o=-d.getTimezoneOffset(),p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())} UTC${o>=0?'+':'-'}${Math.floor(Math.abs(o)/60)}${Math.abs(o)%60?':'+p(Math.abs(o)%60):''}`;}
+function noteErr(x){try{ERRS.push(Object.assign({at:localStamp(),view:UI.view},x));if(ERRS.length>8)ERRS.shift();}catch(e){}}
+window.addEventListener('error',e=>noteErr({js:String(e.message||'').slice(0,160),src:String(e.filename||'').split('/').pop()+':'+(e.lineno||'')}));
+window.addEventListener('unhandledrejection',e=>{const r=e.reason;if(r instanceof ApiErr)return;noteErr({js:String(r&&r.message||r).slice(0,160)});});
 async function rpc(fn,args){
   if(!CFG.url||!CFG.key)throw new ApiErr('E_CFG');
   const h={'Content-Type':'application/json','apikey':CFG.key};
   if(/^eyJ/.test(CFG.key))h.Authorization='Bearer '+CFG.key;   // legacy anon key is a JWT; publishable keys go in apikey only
   let r;
   try{r=await fetch(CFG.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args||{})});}
-  catch(e){throw new ApiErr('E_NET');}
+  catch(e){noteErr({fn,code:'E_NET'});throw new ApiErr('E_NET');}
   let j=null;try{j=await r.json();}catch(e){}
-  if(!r.ok){const m=(j&&j.message)||'';console.warn(fn,r.status,j);throw new ApiErr(/^E_[A-Z_]+$/.test(m)?m:'E_SERVER');}
+  if(!r.ok){const m=(j&&j.message)||'';console.warn(fn,r.status,j);const code=/^E_[A-Z_]+$/.test(m)?m:'E_SERVER';
+    noteErr({fn,code,status:r.status,msg:code==='E_SERVER'?String(m||(j&&j.code)||'').slice(0,120):undefined});throw new ApiErr(code);}
   return j;
 }
 const api=(fn,args)=>rpc(fn,Object.assign({p_token:P.token},args||{}));
@@ -2913,7 +3110,7 @@ async function loadViewData(){
     case 'market':await loadMarket();break;
     case 'mine':if(A.me){[A.mine,A.blocks,A.favs]=await Promise.all([api('hv_mine'),api('hv_blocks'),api('hv_favs')]);}else{A.mine=null;A.blocks=null;A.favs=null;}break;
     case 'inbox':A.inbox=A.me?await api('hv_inbox'):null;break;
-    case 'admin':if(isAdmin()){[A.admin,A.adAuc,A.ann]=await Promise.all([api('hv_admin_data'),api('hv_admin_auctions'),api('hv_announcements')]);annAt=Date.now();aucSync(A.adAuc.now);}else{A.admin=null;A.adAuc=null;}break;
+    case 'admin':if(isAdmin()){[A.admin,A.adAuc,A.ann,A.bugs]=await Promise.all([api('hv_admin_data'),api('hv_admin_auctions'),api('hv_announcements'),api('hv_admin_bugs')]);annAt=Date.now();aucSync(A.adAuc.now);}else{A.admin=null;A.adAuc=null;A.bugs=null;}break;
     case 'auction':await loadAuc();A.aucPick=null;if(UI.aucTab==='mine')await loadAucPick();break;
     case 'sell':
       A.drafts=A.me?await api('hv_drafts'):null;
@@ -4023,9 +4220,10 @@ function viewAdmin(){
   const D=A.admin;const head=`<div class="mhead"><h1>${t('nav_admin')}</h1><button class="btn small" data-act="reload">${t('refresh')}</button></div>`;
   if(!D)return head+LOADING();
   const openN=D.reports.filter(r=>r.status==='open').length,ipN=D.ip_groups.filter(g=>!g.dismissed).length,tryN=(D.attempts||[]).filter(g=>!g.done).length;
-  const tabs=[['reports','ad_reports',openN],['users','ad_users',0],['ann','ad_ann',0],['auction','ad_auction',0],['reserved','ad_reserved',tryN],['ip','ad_ip',ipN],['trades','ad_trades',0],['season','ad_season',0],['log','ad_log',0]];
+  const bugN=(A.bugs||[]).filter(b=>b.status==='new').length;
+  const tabs=[['reports','ad_reports',openN],['bugs','ad_bugs',bugN],['users','ad_users',0],['ann','ad_ann',0],['auction','ad_auction',0],['reserved','ad_reserved',tryN],['ip','ad_ip',ipN],['trades','ad_trades',0],['season','ad_season',0],['log','ad_log',0]];
   let body='';
-  switch(UI.adminTab){case 'users':body=adUsers(D);break;case 'auction':body=adAuction();break;case 'ann':body=adAnn();break;case 'reserved':body=adReserved(D);break;case 'ip':body=adIp(D);break;case 'trades':body=adTrades(D);break;case 'season':body=adSeason(D);break;case 'log':body=adLogView(D);break;default:body=adReports(D);}
+  switch(UI.adminTab){case 'bugs':body=adBugs();break;case 'users':body=adUsers(D);break;case 'auction':body=adAuction();break;case 'ann':body=adAnn();break;case 'reserved':body=adReserved(D);break;case 'ip':body=adIp(D);break;case 'trades':body=adTrades(D);break;case 'season':body=adSeason(D);break;case 'log':body=adLogView(D);break;default:body=adReports(D);}
   return head+`<div class="tabs">${tabs.map(([v,k,n])=>`<button class="tab ${UI.adminTab===v?'on':''}" data-act="admin-tab" data-v="${v}">${t(k)}${n?` <span class="cnt hot">${n}</span>`:''}</button>`).join('')}</div><div class="panel">${body}</div>`;
 }
 const statsText=(name,s)=>t('ad_target_stats',{name,buy:s.buy,cancel:s.cancel,rep:s.rep,age:s.age});
@@ -4728,7 +4926,65 @@ function annShow(L){
 function renderFoot(){
   const f=$('#foot');if(!f)return;
   const n=annUnread().length;
-  f.innerHTML=esc(t('footer')+(isZh()?' '+t('eq_credit'):''))+` <button type="button" class="link ann-link" data-act="ann-list">${t('ann_link')}${n?` <span class="cnt hot">${n}</span>`:''}</button>`;
+  f.innerHTML=esc(t('footer')+(isZh()?' '+t('eq_credit'):''))+` <button type="button" class="link ann-link" data-act="ann-list">${t('ann_link')}${n?` <span class="cnt hot">${n}</span>`:''}</button> · <button type="button" class="link bug-link" data-act="bug-open">${t('bug_link')}</button>`;
+}
+/* ---- Report a problem ---- */
+const BUG_KINDS=['bug','display','idea','other'],BUG_ST=['new','doing','done','wontfix'];
+function bugPage(){const sub={auction:UI.aucTab,admin:UI.adminTab,mine:UI.mineTab,market:UI.tab}[UI.view];return [UI.view,sub].filter(Boolean).join(' / ');}
+function bugInfo(){return {page:bugPage(),ua:navigator.userAgent.slice(0,200),screen:`${innerWidth}×${innerHeight} @${Math.round((devicePixelRatio||1)*100)/100}`,lang:P.lang,login:!!A.me,errs:ERRS.slice(-8)};}
+const bugSt=st=>`<span class="pill bugst-${st}">${t('bug_st_'+st)}</span>`;
+function bugFormHTML(){
+  return `<div class="form bug-f"><p class="muted small" style="margin:0">${t('bug_intro')}</p>
+    <label for="bug-kind">${t('bug_kind')}</label><select id="bug-kind">${BUG_KINDS.map(k=>`<option value="${k}">${t('bug_k_'+k)}</option>`).join('')}</select>
+    <label for="bug-body">${t('bug_body')}</label><textarea id="bug-body" rows="6" maxlength="2000" placeholder="${esc(t('bug_body_ph'))}" autofocus></textarea>
+    <label for="bug-img">${t('bug_img')}</label><input id="bug-img" maxlength="300" placeholder="${esc(t('bug_img_ph'))}" autocomplete="off">
+    ${A.me?'':`<label for="bug-contact">${t('bug_contact')}</label><input id="bug-contact" maxlength="60" autocomplete="off"><p class="muted small" style="margin:0">${t('bug_contact_hint')}</p>`}
+    <label class="ck-line"><input type="checkbox" id="bug-info" checked> ${t('bug_info')}</label>
+    <details class="small bug-see"><summary>${t('bug_info_see')}</summary><pre>${esc(JSON.stringify(bugInfo(),null,1))}</pre></details>
+    <p class="err" id="m-err"></p></div><div class="mbtns"><button class="btn" data-act="close">${t('cancel')}</button><button class="btn primary" data-act="bug-send">${t('bug_send')}</button></div>`;
+}
+function bugMineHTML(){
+  const L=A.myBugs;if(!L)return `<div class="empty">${t('loading')}</div>`;
+  if(!L.length)return `<div class="empty">${t('bug_mine_none')}</div>`;
+  return `<div class="bug-list">${L.map(b=>`<div class="bug-it"><div class="bug-h"><b>#${b.id}</b> · ${fmtDate(ts(b.at))} · ${t('bug_k_'+b.kind)} ${bugSt(b.status)}</div><div class="bug-b">${esc(b.body)}</div>${b.img?`<a class="small" href="${esc(b.img)}" target="_blank" rel="noopener noreferrer nofollow">${t('bug_img_link')}</a>`:''}${b.reply?`<div class="bug-r"><b>${t('bug_reply_l')}</b>${b.replied_at?` <span class="muted small">${fmtDate(ts(b.replied_at))}</span>`:''}<div>${esc(b.reply)}</div></div>`:''}</div>`).join('')}</div>`;
+}
+function bugBodyHTML(){
+  if(!A.me)return bugFormHTML();
+  const tabs=[['new','bug_tab_new'],['mine','bug_tab_mine']];
+  return `<div class="tabs bug-tabs">${tabs.map(([v,k])=>`<button class="tab ${UI.bugTab===v?'on':''}" data-act="bug-tab" data-v="${v}">${t(k)}${v==='mine'&&A.myBugs&&A.myBugs.length?` <span class="cnt">${A.myBugs.length}</span>`:''}</button>`).join('')}</div><div class="bug-pane">${UI.bugTab==='mine'?bugMineHTML():bugFormHTML()}</div>`;
+}
+async function bugModal(tab){
+  UI.bugTab=tab||'new';
+  openModal(t('bug_title'),bugBodyHTML(),{wide:true,label:t('bug_title')});
+  if(A.me){try{A.myBugs=await api('hv_my_bugs');}catch(e){A.myBugs=[];}const b=$('#modal-root .bug-tabs');if(b){const body=$('#modal-root .body');const keep=UI.bugTab==='new'?bugKeep():null;body.innerHTML=bugBodyHTML();if(keep)bugRestore(keep);}}
+}
+/* keep what was typed when the window redraws */
+function bugKeep(){const g=id=>{const e=$('#'+id);return e?(e.type==='checkbox'?e.checked:e.value):null;};return {k:g('bug-kind'),b:g('bug-body'),i:g('bug-img'),c:g('bug-contact'),x:g('bug-info')};}
+function bugRestore(v){const s=(id,x)=>{const e=$('#'+id);if(e&&x!=null){if(e.type==='checkbox')e.checked=x;else e.value=x;}};s('bug-kind',v.k);s('bug-body',v.b);s('bug-img',v.i);s('bug-contact',v.c);s('bug-info',v.x);}
+
+/* ---- admin: problem reports ---- */
+function adBugs(){
+  const L=A.bugs||[],f=UI.bugF||'open';
+  const shown=L.filter(b=>f==='all'?true:f==='open'?(b.status==='new'||b.status==='doing'):b.status===f);
+  const cnt=k=>L.filter(b=>k==='all'?true:k==='open'?(b.status==='new'||b.status==='doing'):b.status===k).length;
+  let h=`<div class="pad"><div class="chips" style="margin-bottom:10px">${['open','all',...BUG_ST].map(k=>`<button class="chip ${f===k?'on':''}" data-act="bug-f" data-v="${k}">${t(k==='open'?'bug_f_open':k==='all'?'bug_f_all':'bug_st_'+k)} <span class="muted">${cnt(k)}</span></button>`).join('')}</div>`;
+  if(!shown.length)return h+`<div class="empty">${t('bug_none')}</div></div>`;
+  const who=b=>b.user?`<b>${esc(b.user)}</b>`:`<span class="muted">${b.contact?esc(b.contact)+' · ':''}${t('bug_anon')}</span>`;
+  const info=b=>{const i=b.info||{};if(!Object.keys(i).length)return `<span class="muted">${t('bug_i_none')}</span>`;
+    const row=(k,v)=>`<tr><th>${t(k)}</th><td>${v}</td></tr>`;
+    return `<table class="bug-info">${row('bug_i_page',esc(i.page||b.page||'—'))}${row('bug_i_ua',esc(i.ua||'—'))}${row('bug_i_screen',esc(i.screen||'—'))}${row('bug_i_lang',esc(i.lang||'—'))}${row('bug_i_login',t(i.login?'bug_yes':'bug_no'))}${row('bug_i_errs',(i.errs&&i.errs.length)?`<ol class="bug-errs">${i.errs.map(e=>`<li><code>${esc([e.at,e.view,e.fn||'',e.code||'',e.status||'',e.msg||'',e.js||'',e.src||''].filter(Boolean).join(' · '))}</code></li>`).join('')}</ol>`:'—')}</table>`;};
+  h+=shown.map(b=>`<div class="bug-card bugc-${b.status}" data-bid="${b.id}">
+    <div class="bug-h"><b>#${b.id}</b> · ${fmtDate(ts(b.at))} ${new Date(ts(b.at)).toTimeString().slice(0,5)} · ${who(b)} · <span class="pill">${t('bug_k_'+b.kind)}</span> ${bugSt(b.status)}${b.same_ip?` <span class="warn-t small">${t('bug_same_ip',{n:b.same_ip})}</span>`:''}</div>
+    ${b.page?`<div class="muted small">${t('bug_i_page')}：${esc(b.page)}</div>`:''}
+    <div class="bug-b">${esc(b.body)}</div>
+    ${b.img?`<a class="small" href="${esc(b.img)}" target="_blank" rel="noopener noreferrer nofollow">${t('bug_img_link')}：${esc(b.img)}</a>`:''}
+    <details class="small"><summary>${t('bug_info_t')}</summary>${info(b)}</details>
+    <div class="bug-a"><select data-bugst="${b.id}" aria-label="${t('col_status')}">${BUG_ST.map(st=>`<option value="${st}" ${b.status===st?'selected':''}>${t('bug_st_'+st)}</option>`).join('')}</select>
+      <textarea data-bugreply="${b.id}" rows="2" maxlength="2000" placeholder="${esc(t('bug_reply_ph'))}" aria-label="${t('bug_reply_l')}">${esc(b.reply||'')}</textarea>
+      <div class="bug-ab"><button class="btn small primary" data-act="bug-save" data-id="${b.id}">${t('bug_save')}</button><button class="btn small danger" data-act="bug-del" data-id="${b.id}">${t('bug_del')}</button></div></div>
+    ${b.user_id?'':`<p class="muted small" style="margin:4px 0 0">${t('bug_reply_anon')}</p>`}
+  </div>`).join('');
+  return h+'</div>';
 }
 function annListHTML(){const L=A.ann||[];return L.length?`<div class="ann-pop">${L.map(a=>annArticle(a,a.active&&!annRead(a))).join('')}</div>`:`<p class="muted" style="margin:0">${t('ann_none')}</p>`;}
 
@@ -4856,6 +5112,7 @@ const H={
     renderHeader();
     if(n.listing_id)openDetail(n.listing_id);
     else if(n.view==='auction'){UI.aucTab='lots';go('auction');if(n.tab)openLot(Number(n.tab));}
+    else if(n.view==='bugs')bugModal('mine');
     else if(n.view){if(n.view==='mine'){UI.mineTab='selling';UI.mineStatus='in_trade';}else if(n.tab)UI.adminTab=n.tab;go(n.view);}
   },
   login(){mLogin();},
@@ -4910,6 +5167,26 @@ const H={
   'bl-remove'(el){act(()=>api('hv_unblock',{p_name:el.dataset.name}),t('bl_removed')).then(ok=>{if(ok)A.market=null;});},
   'mine-status'(el){UI.mineStatus=el.dataset.v;renderMain();},
   'admin-tab'(el){UI.adminTab=el.dataset.v;renderMain();},
+  'bug-open'(){bugModal('new');},
+  'bug-tab'(el){const keep=UI.bugTab==='new'?bugKeep():UI.bugKeep;if(UI.bugTab==='new')UI.bugKeep=keep;UI.bugTab=el.dataset.v;const b=$('#modal-root .body');if(b){b.innerHTML=bugBodyHTML();if(UI.bugTab==='new'&&UI.bugKeep)bugRestore(UI.bugKeep);}},
+  async 'bug-send'(el){
+    const body=val('bug-body').trim(),img=val('bug-img').trim();
+    if(!body){setErr('bug_need_body');return;}
+    if(img&&!/^https?:\/\/\S+$/i.test(img)){setErr('E_BUG_IMG');return;}
+    if(UI.busy)return;UI.busy=true;el.disabled=true;
+    try{
+      await rpc('hv_bug_report',{p_token:P.token||null,p_kind:val('bug-kind'),p_body:body,p_img:img||null,p_page:bugPage(),
+        p_info:$('#bug-info')&&$('#bug-info').checked?bugInfo():{},p_contact:$('#bug-contact')?val('bug-contact').trim():null});
+      UI.bugKeep=null;
+      if(A.me){toast(t('bug_thanks_mine'));try{A.myBugs=await api('hv_my_bugs');}catch(e){}UI.bugTab='mine';const b=$('#modal-root .body');if(b)b.innerHTML=bugBodyHTML();}
+      else{toast(t('bug_thanks'));closeModal();}
+    }catch(e){const c=e&&e.code;if(c&&T.zh[c]!==undefined&&$('#m-err'))setErr(c);else handleErr(e);}
+    finally{UI.busy=false;el.disabled=false;}
+  },
+  'bug-f'(el){UI.bugF=el.dataset.v;renderMain();},
+  'bug-save'(el){const id=el.dataset.id;const st=$(`[data-bugst="${id}"]`).value,re=$(`[data-bugreply="${id}"]`).value;act(()=>api('hv_admin_bug_set',{p_id:N(id),p_status:st,p_reply:re}),t('toast_done'));},
+  'bug-del'(el){const id=el.dataset.id;openModal(t('bug_del'),`<p style="margin:0">${t('bug_del_q')}</p>${okCancel('bug-del-go',`data-id="${id}"`,t('bug_del'),'danger')}`);},
+  'bug-del-go'(el){const id=N(el.dataset.id);closeModal();act(()=>api('hv_admin_bug_del',{p_id:id}),t('toast_done'));},
   'rep-status'(el){UI.repStatus=el.dataset.v;renderMain();},
   'ad-warn'(el){mWarn(el);},
   'warn-ok'(el){const m=val('m-body').trim();if(!m){setErr('warn_need');return;}const uid=N(el.dataset.uid);back();act(()=>api('hv_admin_warn',{p_user:uid,p_msg:m}),t('toast_done'));},
