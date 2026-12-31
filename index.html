@@ -127,6 +127,37 @@ td .sub{font-size:11px;color:var(--muted)}
 .pill.withdrawn,.pill.archived,.pill.expired,.pill.cancelled{background:#E0DBCF;color:var(--muted)}
 .pill.bad{background:var(--bad-bg);color:var(--bad-tx,var(--bad))}
 .pill.ot{background:var(--bad);color:#fff}
+/* auction name list: puzzle pieces */
+:root{--pz-pre:#1E6B63;--pz-suf:#4F6E1C;--pz-num:#4A4378}
+html[data-theme=dark]{--pz-pre:#7CC4B8;--pz-suf:#A9C46A;--pz-num:#B3ACE6}
+.rule-pz{margin-top:4px}
+.rg{margin:0 0 14px;border:1px solid var(--line);border-radius:4px;background:var(--panel);overflow:hidden}
+.rg-h{display:flex;align-items:center;gap:8px;margin:0;padding:7px 12px;background:var(--accent);color:var(--accent-ink);font-size:14px}
+.rg-i{width:18px;height:18px;flex:0 0 auto}
+.rg-n{margin-left:auto;font-size:11px;font-weight:400;opacity:.85}
+.rg-q{margin:8px 12px 2px;padding-left:8px;border-left:3px solid var(--pcc);color:var(--pcc);font-weight:700;font-size:12px}
+.rq{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:5px 12px;border-bottom:1px dashed var(--line)}
+.rq:last-child{border-bottom:0}
+.pz{display:flex;flex-wrap:wrap;align-items:stretch;row-gap:4px;flex:1 1 420px;min-width:0}
+.pc{--pcc:var(--accent);display:inline-flex;align-items:center;flex-wrap:wrap;gap:1px 8px;padding:5px 20px 5px 21px;margin-right:-8px;max-width:100%;
+  background:color-mix(in srgb,var(--pcc) 14%,var(--panel-2));color:var(--ink);line-height:1.45;
+  clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%,11px 50%)}
+.pc:first-child{clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%);padding-left:10px}
+.pc:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,11px 50%);padding-right:12px;margin-right:0}
+.pc:only-child{clip-path:none;padding:5px 12px}
+.pc>i{font-style:normal;font-size:11px;font-weight:700;color:var(--pcc)}
+.pc em{font-style:normal;white-space:nowrap}
+.pc em:not(:last-child)::after{content:'／';color:var(--muted);margin-left:6px}
+.pc em small{font-size:10.5px;color:var(--muted);margin-left:2px}
+.pc.q em{font-weight:700}
+.pc.c{--pcc:var(--accent)}
+.pc.p{--pcc:var(--pz-pre)}
+.pc.s{--pcc:var(--pz-suf)}
+.pc.n{--pcc:var(--pz-num)}
+.pc.any em{color:var(--muted)}
+.rq-a{display:flex;gap:4px;flex:0 0 auto;margin-left:auto}
+.rq-n{flex-basis:100%;margin-top:-2px}
+.ar-pz{margin:0 0 10px;padding:8px;border:1px dashed var(--line);border-radius:4px;background:var(--panel)}
 .bids-t tr.ob td{background:var(--bad-bg)}
 .bids-t .mymax-m,.bids-t .left-m{display:none}
 @media (max-width:640px){.bids-t th:nth-child(3),.bids-t td:nth-child(3),.bids-t th:nth-child(5),.bids-t td:nth-child(5),.bids-t th:nth-child(6),.bids-t td:nth-child(6){display:none}.bids-t .mymax-m,.bids-t .left-m{display:block}.bids-t .left-m{margin-top:4px}}
@@ -1195,7 +1226,7 @@ const T={zh:{
  auc_wd_note:"拍賣得標者未完成交易，可以轉給次高出價者。",
  btn_auc_second:"轉給次高出價者…",
  auc_rules_list:"拍賣對名清單",
- auc_rules_list_hint:"符合任一條就可以上拍：品質要對、名稱要符合那條的條件（同一區的選項任一符合即可，不同區都要符合），有等級範圍的等級要在範圍內，有 ROLL 下限的 ROLL 也要達到。寫「任何名稱」的，代表那個品質的裝備名稱都可以。",
+ auc_rules_list_hint:"符合任一條就可以上拍。每條規則從左到右的每一塊都要符合；同一塊裡的選項符合任一個即可。寫「任何名稱」的，代表那個品質的裝備名稱都可以。",
  auc_rules_none:"管理員還沒設定拍賣對名清單，暫時不能上拍。",
  auc_rules_html:"<ul class=\"rules\"><li><b>時間（台灣時間）</b>：每週一 00:00 到週五 23:59 上架，週六 00:00 到週日 22:00 競價。網站會用你裝置的時區顯示時間。</li><li><b>拍品</b>：只收主世界、符合下方對名清單的裝備（清單寫明品質、名稱條件，以及等級範圍或 ROLL 下限，例如 L 要名稱對、無雙則全部都可以）；每人每週最多上拍 4 件。同一件裝備不能同時在市場上架。</li><li><b>出價</b>：起標價由賣家自訂，最低 50k。第一標可以直接出起標價，之後每次至少要比目前價格多 5%（無條件進位到整 k）。</li><li><b>代理出價</b>：你輸入的是你的最高出價。系統只會出到剛好領先的價格，有人出價時再自動往上加，最多到你的上限。上限一樣時，先出價的人領先。上限不會公開。</li><li><b>防燒秒</b>：最後 15 分鐘內（週日 21:45～22:00）有人出價，那件拍品改到 22:10 結束；22:00 前再有人出價，不會再延長。過了 22:00 進入加長賽，每次有人出價，結束時間就重新倒數 10 分鐘（例如 22:02 出價，就改到 22:12 結束）。每件分開算；出價包括第一次設定代理上限，系統替別人自動跟上的價和領先者自己調高上限都不算。</li><li><b>不能反悔</b>：出價不能取消或調低，真的按錯請聯絡管理員。週六開始競價後，賣家也不能修改或撤下拍品。</li><li><b>結標</b>：得標的拍品會變成「交易中」，賣家在 3 天內用 MoogleMail 以 CoD 寄給得標者，付款即完成。沒人出價會自動退回賣家的未上架區。</li><li><b>跑單</b>：得標者放棄或沒有回應會留下紀錄，管理員可以停用他的拍賣權限；賣家可以用次高出價者出過的最高價轉給對方。</li><li><b>隱私</b>：出價紀錄公開，但名字會打碼；賣家在結標後才看得到得標者。</li></ul>",
  E_AUC_NOT_YET:"還沒開始競價（每週六 00:00 台灣時間開始）。",
@@ -1262,6 +1293,18 @@ const T={zh:{
  ad_auc_backout:"跑單 {n} 次",
  log_auc_rule_add:"新增拍賣對名規則：{rule}",
  log_auc_rule_del:"刪除拍賣對名規則：{rule}",
+ pz_any:"不限",
+ pz_any_cat:"不限類別",
+ pz_name:"名稱",
+ ar_del_s:"刪除",
+ ar_edit:"編輯",
+ ar_copy:"複製",
+ ar_edit_t:"編輯規則",
+ ar_copy_t:"複製成新規則",
+ ar_updated:"規則已更新。",
+ ar_edit_hint:"改規則不影響已經上拍的拍品。",
+ pz_n:"{n} 條",
+ log_auc_rule_edit:"修改拍賣對名規則：{rule}",
  log_auc_cancel:"取消 {u} 的拍品 {item}：{note}",
  log_auc_bid_cancel:"取消 {u} 對 {item} 的出價（{p}）",
  log_auc_ban:"停用 {name} 的拍賣權限",
@@ -1926,7 +1969,7 @@ hans:{
  auc_wd_note:"拍卖得标者未完成交易，可以转给次高出价者。",
  btn_auc_second:"转给次高出价者…",
  auc_rules_list:"拍卖对名清单",
- auc_rules_list_hint:"符合任一条就可以上拍：品质要对、名称要符合那条的条件（同一区的选项任一符合即可，不同区都要符合），有等级范围的等级要在范围内，有 ROLL 下限的 ROLL 也要达到。写「任何名称」的，代表那个品质的装备名称都可以。",
+ auc_rules_list_hint:"符合任一条就可以上拍。每条规则从左到右的每一块都要符合；同一块里的选项符合任一个即可。写「任何名称」的，代表那个品质的装备名称都可以。",
  auc_rules_none:"管理员还没设置拍卖对名清单，暂时不能上拍。",
  auc_rules_html:"<ul class=\"rules\"><li><b>时间（台湾时间）</b>：每周一 00:00 到周五 23:59 上架，周六 00:00 到周日 22:00 竞价。网站会用你设备的时区显示时间。</li><li><b>拍品</b>：只收主世界、符合下方对名清单的装备（清单写明品质、名称条件，以及等级范围或 ROLL 下限，例如 L 要名称对、无双则全部都可以）；每人每周最多上拍 4 件。同一件装备不能同时在市场上架。</li><li><b>出价</b>：起标价由卖家自定，最低 50k。第一标可以直接出起标价，之后每次至少要比目前价格多 5%（无条件进位到整 k）。</li><li><b>代理出价</b>：你输入的是你的最高出价。系统只会出到刚好领先的价格，有人出价时再自动往上加，最多到你的上限。上限一样时，先出价的人领先。上限不会公开。</li><li><b>防秒杀</b>：最后 15 分钟内（周日 21:45～22:00）有人出价，那件拍品改到 22:10 结束；22:00 前再有人出价，不会再延长。过了 22:00 进入加时赛，每次有人出价，结束时间就重新倒数 10 分钟（例如 22:02 出价，就改到 22:12 结束）。每件分开算；出价包括第一次设置代理上限，系统替别人自动跟上的价和领先者自己调高上限都不算。</li><li><b>不能反悔</b>：出价不能取消或调低，真的按错请联系管理员。周六开始竞价后，卖家也不能修改或撤下拍品。</li><li><b>结标</b>：得标的拍品会变成「交易中」，卖家在 3 天内用 MoogleMail 以 CoD 寄给得标者，付款即完成。没人出价会自动退回卖家的未上架区。</li><li><b>跑单</b>：得标者放弃或没有回应会留下记录，管理员可以停用他的拍卖权限；卖家可以用次高出价者出过的最高价转给对方。</li><li><b>隐私</b>：出价记录公开，但名字会打码；卖家在结标后才看得到得标者。</li></ul>",
  E_AUC_NOT_YET:"还没开始竞价（每周六 00:00 台湾时间开始）。",
@@ -1993,6 +2036,18 @@ hans:{
  ad_auc_backout:"跑单 {n} 次",
  log_auc_rule_add:"新增拍卖对名规则：{rule}",
  log_auc_rule_del:"删除拍卖对名规则：{rule}",
+ pz_any:"不限",
+ pz_any_cat:"不限类别",
+ pz_name:"名称",
+ ar_del_s:"删除",
+ ar_edit:"编辑",
+ ar_copy:"复制",
+ ar_edit_t:"编辑规则",
+ ar_copy_t:"复制成新规则",
+ ar_updated:"规则已更新。",
+ ar_edit_hint:"改规则不影响已经上拍的拍品。",
+ pz_n:"{n} 条",
+ log_auc_rule_edit:"修改拍卖对名规则：{rule}",
  log_auc_cancel:"取消 {u} 的拍品 {item}：{note}",
  log_auc_bid_cancel:"取消 {u} 对 {item} 的出价（{p}）",
  log_auc_ban:"停用 {name} 的拍卖权限",
@@ -2754,6 +2809,19 @@ en:{
  ad_auc_backout:"backed out {n}×",
  log_auc_rule_add:"Added auction name rule: {rule}",
  log_auc_rule_del:"Deleted auction name rule: {rule}",
+ pz_any:"Any",
+ pz_any_cat:"Any category",
+ pz_name:"Name",
+ ar_del_s:"Delete",
+ ar_edit:"Edit",
+ ar_copy:"Copy",
+ ar_edit_t:"Edit rule",
+ ar_copy_t:"Copy as a new rule",
+ ar_updated:"Rule updated.",
+ ar_edit_hint:"Changing a rule does not affect lots already put up.",
+ pz_n:"{n} rules",
+ pz_n_1:"1 rule",
+ log_auc_rule_edit:"Edited auction name rule: {rule}",
  log_auc_cancel:"Cancelled {u}'s lot {item}: {note}",
  log_auc_bid_cancel:"Took back {u}'s bid on {item} ({p})",
  log_auc_ban:"Turned off auction access for {name}",
@@ -2796,7 +2864,7 @@ const MK_SORTS=['new','price_asc','price_desc','avg','lv'];
 const mkSort=()=>MK_SORTS.includes(P.sort)?P.sort:'price_desc';
 const mfSortPref=()=>['new','price_desc','price_asc','avg','lv','buyer'].includes(P.mfSort)?P.mfSort:'';
 function defaultFilters(){return {q:'',qual:'',lvMin:'',lvMax:'',pMin:'',pMax:'',rMin:'',rMax:'',attrs:[],sort:mkSort(),seller:'',eq:{cat:[],type:[],slot:[],pre:[],suf:[]}};}
-const UI={aucF:'all',aucQ:'',aucQt:null,aucLastF:'all',ruleLv:{min:'',max:''},ruleQ:['Legendary'],ruleR:'',annOpen:false,annShown:null,aucTab:'lots',lotId:null,bidConfirm:null,ruleEq:null,view:'market',tab:'available',page:1,eqOpen:false,filters:defaultFilters(),mineTab:'selling',mineStatus:'all',adminTab:'reports',repStatus:'open',
+const UI={aucF:'all',aucQ:'',aucQt:null,aucLastF:'all',ruleLv:{min:'',max:''},ruleQ:['Legendary'],ruleR:'',annOpen:false,annShown:null,aucTab:'lots',lotId:null,bidConfirm:null,ruleEq:null,ruleEdit:null,ruleCopy:false,view:'market',tab:'available',page:1,eqOpen:false,filters:defaultFilters(),mineTab:'selling',mineStatus:'all',adminTab:'reports',repStatus:'open',
   sellText:'',sellBad:[],importMsg:'',importWarn:null,dsel:new Set(),notifOpen:false,detailId:null,buyConfirm:null,forcePw:false,busy:false};
 UI.msel=new Map();UI.ssel=new Set();UI.dselBack=null;UI.pageItems=[];UI.mf={q:'',qual:'',type:'',world:'',sort:''};UI.dq={qual:'',type:'',q:''};
 
@@ -4232,9 +4300,47 @@ function ruleText(f){
     ...(f.lvmin!=null||f.lvmax!=null?[`<span class="rl"><b>${esc(t('ar_lv'))}</b> ${f.lvmin!=null&&f.lvmax!=null?`${f.lvmin}–${f.lvmax}`:f.lvmin!=null?`≥ ${f.lvmin}`:`≤ ${f.lvmax}`}</span>`]:[]),
     ...(f.rmin!=null?[`<span class="rl"><b>ROLL</b> ≥ ${esc(String(f.rmin))}%</span>`]:[])].join(' · ');
 }
+/* ---- the auction name list as puzzle pieces: one block per category (any-category rules first), quality groups inside,
+   each rule a chain of pieces read left to right (every piece must match; inside a piece, any one option) ---- */
+const PZ_CATS=['One-handed Weapon','Two-handed Weapon','Staff','Shield','Cloth Armor','Light Armor','Heavy Armor'];
+const ruleQuals=f=>AUC_QUALS.filter(q=>(f.quals&&f.quals.length?f.quals:['Legendary']).includes(q));
+/* the one category a rule belongs to (its category, or the category of all its types), '' when none or several */
+function ruleCat(f){const c=new Set(f.cats||[]);if(!c.size)(f.types||[]).forEach(k=>{const ty=EQ_TYPES.find(x=>x.key===k);if(ty)c.add(ty.cat);});return c.size===1?[...c][0]:'';}
+/* options in the site's own order, so rules read the same way */
+const PZ_ORDER={cat:()=>CATS,type:()=>EQ_TYPES.map(x=>x.key),slot:()=>EQ_SLOTS,pre:()=>EQ_PRE_GROUPS.flatMap(g=>g[1]),suf:()=>EQ_SUF_GROUPS.flatMap(g=>g[1])};
+const pzSort=(sec,a)=>{const o=PZ_ORDER[sec]();return [...a].sort((x,y)=>{const i=o.indexOf(x),k=o.indexOf(y);return (i<0?999:i)-(k<0?999:k);});};
+function pzOpt(sec,o){const z=eqText(sec,o),m=isZh()&&/^(.*?)\((.*)\)$/.exec(z);return `<em>${esc(m?m[1]:z)}${m?`<small>${esc(m[2])}</small>`:''}</em>`;}
+const pzPiece=(cls,label,body,css)=>`<span class="pc ${cls}"${css?` style="${css}"`:''}><i>${esc(label)}</i>${body}</span>`;
+function rulePuzzle(f,cat){
+  f=f||{};const qs=ruleQuals(f),out=[];
+  out.push(pzPiece('q',t('ar_qual'),qs.map(q=>`<em style="color:${QCOLOR[q]}" title="${esc(q)}">${esc(isZh()?eqZh(q):q)}</em>`).join(''),`--pcc:${QCOLOR[qs[0]]}`));
+  const has=k=>Array.isArray(f[k])&&f[k].length,named=RULE_SEC.some(([k])=>has(k));
+  const opts=(k,sec)=>pzSort(sec,f[k]).map(o=>pzOpt(sec,o)).join('');
+  if(has('cats')&&!(cat&&f.cats.length===1&&f.cats[0]===cat))out.push(pzPiece('c',t('eqf_s_cat'),opts('cats','cat')));
+  if(has('types'))out.push(pzPiece('c',t('eqf_s_type'),opts('types','type')));
+  else if(cat)out.push(pzPiece('c any',t('eqf_s_type'),`<em>${esc(t('pz_any'))}</em>`));
+  if(has('slots'))out.push(pzPiece('c',t('eqf_s_slot'),opts('slots','slot')));
+  if(has('pres'))out.push(pzPiece('p',t('eqf_s_pre'),opts('pres','pre')));
+  if(has('sufs'))out.push(pzPiece('s',t('eqf_s_suf'),opts('sufs','suf')));
+  if(!named&&!cat)out.push(pzPiece('c any',t('pz_name'),`<em>${esc(t('pz_any'))}</em>`));
+  if(f.lvmin!=null||f.lvmax!=null)out.push(pzPiece('n',t('ar_lv'),`<em>${f.lvmin!=null&&f.lvmax!=null?`${f.lvmin}–${f.lvmax}`:f.lvmin!=null?`≥ ${f.lvmin}`:`≤ ${f.lvmax}`}</em>`));
+  if(f.rmin!=null)out.push(pzPiece('n','ROLL',`<em>≥ ${esc(String(f.rmin))}%</em>`));
+  return `<div class="pz">${out.join('')}</div>`;
+}
+/* rules grouped: any-category first, then 單手 雙手 法杖 盾牌 布甲 輕甲 重甲; inside, 無雙 → 傳說 → 史詩…; then by type */
+function rulesGroupedHTML(R,rowFn){
+  const by={};R.forEach(r=>{const c=ruleCat(r.f||{});(by[c]=by[c]||[]).push(r);});
+  const typeIdx=f=>{const o=EQ_TYPES.map(x=>x.key),ix=(f.types||[]).map(k=>o.indexOf(k)).filter(i=>i>=0);return ix.length?Math.min(...ix):-1;};
+  return ['',...PZ_CATS].filter(c=>by[c]).map(c=>{
+    const L=by[c].map(r=>({r,q:AUC_QUALS.indexOf(ruleQuals(r.f||{})[0]),ti:typeIdx(r.f||{})})).sort((a,b)=>a.q-b.q||a.ti-b.ti||a.r.id-b.r.id);
+    let h=`<section class="rg"><h4 class="rg-h">${c?`<svg class="rg-i" viewBox="0 0 24 24" aria-hidden="true">${CAT_ICON[c]}</svg>${esc(isZh()?eqZh(c):c)}`:esc(t('pz_any_cat'))}<span class="rg-n">${esc(t('pz_n',{n:L.length}))}</span></h4>`,lastQ=-2;
+    L.forEach(({r,q})=>{if(q!==lastQ){h+=`<div class="rg-q" style="--pcc:${QCOLOR[AUC_QUALS[q]]}">${esc(qualText(AUC_QUALS[q]))}</div>`;lastQ=q;}h+=rowFn(r,c);});
+    return h+'</section>';
+  }).join('');
+}
 function aucRulesHTML(){
   const R=A.auc.rules;
-  return `<div class="pad auc-rules">${t('auc_rules_html')}<h3>${t('auc_rules_list')}</h3><p class="muted small" style="margin:0 0 6px">${t('auc_rules_list_hint')}</p>${R.length?`<ul class="rule-list">${R.map(r=>`<li>${ruleText(r.f)}${r.note?` <span class="muted small">（${esc(r.note)}）</span>`:''}</li>`).join('')}</ul>`:`<p class="muted">${t('auc_rules_none')}</p>`}</div>`;
+  return `<div class="pad auc-rules">${t('auc_rules_html')}<h3>${t('auc_rules_list')}</h3><p class="muted small" style="margin:0 0 6px">${t('auc_rules_list_hint')}</p>${R.length?`<div class="rule-pz">${rulesGroupedHTML(R,(r,c)=>`<div class="rq">${rulePuzzle(r.f,c)}${r.note?`<div class="rq-n muted small">${esc(r.note)}</div>`:''}</div>`)}</div>`:`<p class="muted">${t('auc_rules_none')}</p>`}</div>`;
 }
 /* every lot I bid on: outbid ones first, then the ones I lead, then the ended ones */
 function aucBidsHTML(){
@@ -4385,7 +4491,7 @@ function withEqs(st,fn){const o=EQS;EQS=st;try{return fn();}finally{EQS=o;}}
 function adAuction(){
   const D=A.adAuc;if(!D)return `<div class="empty">${t('loading')}</div>`;
   let h=`<div class="pad adauc"><h3 style="margin-top:0">${t('ar_title')}</h3><p class="muted small" style="margin:0 0 8px">${t('ar_desc')}</p><div class="row-btns" style="margin-bottom:8px"><button class="btn primary small" data-act="ar-new">${t('ar_add')}</button></div>`;
-  h+=D.rules.length?`<div class="tablewrap"><table><thead><tr><th>${t('ar_rule')}</th><th>${t('ar_note')}</th><th class="num">${t('rs_added')}</th><th>${t('col_actions')}</th></tr></thead><tbody>${D.rules.map(r=>`<tr><td>${ruleText(r.f)}</td><td>${r.note?esc(r.note):'—'}</td><td class="num">${fmtDate(ts(r.created_at))}</td><td class="acts"><button class="btn small" data-act="ar-del" data-id="${r.id}">${t('ar_del')}</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="notice" style="margin-top:0">${t('ar_empty')}</div>`;
+  h+=D.rules.length?`<div class="rule-pz">${rulesGroupedHTML(D.rules,(r,c)=>`<div class="rq" data-rid="${r.id}" title="${esc(t('rs_added'))} ${esc(fmtDate(ts(r.created_at)))}">${rulePuzzle(r.f,c)}<div class="rq-a"><button class="btn small" data-act="ar-edit" data-id="${r.id}">${t('ar_edit')}</button><button class="btn small" data-act="ar-copy" data-id="${r.id}">${t('ar_copy')}</button><button class="btn small" data-act="ar-del" data-id="${r.id}">${t('ar_del_s')}</button></div>${r.note?`<div class="rq-n muted small">${esc(r.note)}</div>`:''}</div>`)}</div>`:`<div class="notice" style="margin-top:0">${t('ar_empty')}</div>`;
   h+=`<h3>${t('al_title')}</h3><p class="muted small" style="margin:0 0 8px">${t('al_desc')}</p>`;
   if(!D.lots.length)return h+`<div class="empty">${t('al_none')}</div></div>`;
   const st=l=>l.status==='listed'?(lotPre(l)?t('auc_st_preview'):t('auc_st_live')):l.status==='ended'?t('auc_st_sold'):l.status==='unsold'?t('auc_st_unsold'):t('auc_st_cancelled');
@@ -4405,11 +4511,14 @@ function arQualHTML(){return `<div class="eqf-sec ar-q"><h3>${t('ar_qual')}<smal
 function arLvHTML(){return `<div class="eqf-sec ar-r"><h3>${t('ar_lv')}<small>${t('ar_optional')}</small></h3><div class="ar-rrow"><label class="sr" for="ar-lvmin">${t('ar_lv')} min</label><input id="ar-lvmin" class="sm" inputmode="numeric" autocomplete="off" placeholder="min" value="${esc(UI.ruleLv.min)}" style="width:80px"> – <label class="sr" for="ar-lvmax">${t('ar_lv')} max</label><input id="ar-lvmax" class="sm" inputmode="numeric" autocomplete="off" placeholder="max" value="${esc(UI.ruleLv.max)}" style="width:80px"><span class="muted small">${t('ar_lv_hint')}</span></div></div>`;}
 function arRollHTML(){return `<div class="eqf-sec ar-r"><h3><label for="ar-rmin">${t('ar_rmin')}</label><small>${t('ar_optional')}</small></h3><div class="ar-rrow"><input id="ar-rmin" class="sm" inputmode="decimal" autocomplete="off" placeholder="${esc(t('ar_rmin_ph'))}" value="${esc(UI.ruleR||'')}" style="width:96px"> %<span class="muted small">${t('ar_rmin_hint')}</span></div></div>`;}
 function arRender(){const q=$('#ar-qual');if(q)q.innerHTML=arQualHTML();const b=$('#ar-body'),s=$('#ar-sel');if(b)b.innerHTML=withEqs(UI.ruleEq,eqBodyHTML);if(s)s.innerHTML=withEqs(UI.ruleEq,eqSelHTML);}
-function arModal(){
-  openModal(t('ar_add'),`<div class="ar-build"><p class="muted small" style="margin:0 0 6px">${t('ar_build_hint')}</p><div id="ar-qual">${arQualHTML()}</div>${arLvHTML()}${arRollHTML()}<div id="ar-sel" class="eqf-sel">${withEqs(UI.ruleEq,eqSelHTML)}</div><div id="ar-body" class="ar-body">${withEqs(UI.ruleEq,eqBodyHTML)}</div><div id="ar-prev" class="small ar-prev">${t('ar_pick')}</div><div class="form"><label for="ar-note">${t('ar_note')}</label><input id="ar-note" maxlength="200" placeholder="${t('ar_note_ph')}" autocomplete="off"></div><div id="m-err" class="err-t small"></div>${okCancel('ar-save','',t('ar_save'))}</div>`,{wide:true});
+function arModal(note){
+  openModal(t(UI.ruleEdit?'ar_edit_t':UI.ruleCopy?'ar_copy_t':'ar_add'),`<div class="ar-build"><p class="muted small" style="margin:0 0 6px">${t('ar_build_hint')}${UI.ruleEdit?' '+t('ar_edit_hint'):''}</p><div id="ar-pz" class="ar-pz">${rulePuzzle(arF(),'')}</div><div id="ar-qual">${arQualHTML()}</div>${arLvHTML()}${arRollHTML()}<div id="ar-sel" class="eqf-sel">${withEqs(UI.ruleEq,eqSelHTML)}</div><div id="ar-body" class="ar-body">${withEqs(UI.ruleEq,eqBodyHTML)}</div><div id="ar-prev" class="small ar-prev">${t('ar_pick')}</div><div class="form"><label for="ar-note">${t('ar_note')}</label><input id="ar-note" maxlength="200" placeholder="${t('ar_note_ph')}" autocomplete="off" value="${esc(note||'')}"></div><div id="m-err" class="err-t small"></div>${okCancel('ar-save','',t('ar_save'))}</div>`,{wide:true});
 }
 let arTm=null;
-function arPrevSoon(){clearTimeout(arTm);arTm=setTimeout(arPrev,350);}
+function arPrevSoon(){const z=$('#ar-pz');if(z)z.innerHTML=rulePuzzle(arF(),'');clearTimeout(arTm);arTm=setTimeout(arPrev,350);}
+/* open the builder on an existing rule: to change it (id) or to start a new one from it (copy) */
+function arLoad(f,id,copy){f=f||{};const e={cat:[],type:[],slot:[],pre:[],suf:[]};RULE_SEC.forEach(([k,sec])=>{e[sec]=(f[k]||[]).slice();});
+  UI.ruleEq=e;UI.ruleQ=ruleQuals(f);UI.ruleR=f.rmin!=null?String(f.rmin):'';UI.ruleLv={min:f.lvmin!=null?String(f.lvmin):'',max:f.lvmax!=null?String(f.lvmax):''};UI.ruleEdit=id||null;UI.ruleCopy=!!copy;}
 async function arPrev(){
   const el=$('#ar-prev');if(!el)return;const f=arF();
   if(Number.isNaN(arRmin())){el.innerHTML=`<span class="bad-t">${t('E_AUC_RMIN')}</span>`;return;}
@@ -4549,12 +4658,14 @@ const AUC_H={
     if(ok&&r){closeModal();if(r.ok)toast(t('auc_moved'));else{const e=r.fail[0]&&r.fail[0].e;toast(T.zh[e]!==undefined?t(e):t('E_SERVER'),true);}}
   },
   /* admin */
-  'ar-new'(){UI.ruleEq={cat:[],type:[],slot:[],pre:[],suf:[]};UI.ruleQ=['Legendary'];UI.ruleR='';UI.ruleLv={min:'',max:''};arModal();arPrevSoon();},
+  'ar-new'(){UI.ruleEq={cat:[],type:[],slot:[],pre:[],suf:[]};UI.ruleQ=['Legendary'];UI.ruleR='';UI.ruleLv={min:'',max:''};UI.ruleEdit=null;UI.ruleCopy=false;arModal();arPrevSoon();},
+  'ar-edit'(el){const r=(A.adAuc&&A.adAuc.rules||[]).find(x=>x.id===N(el.dataset.id));if(!r)return;arLoad(r.f,r.id,false);arModal(r.note);arPrevSoon();},
+  'ar-copy'(el){const r=(A.adAuc&&A.adAuc.rules||[]).find(x=>x.id===N(el.dataset.id));if(!r)return;arLoad(r.f,null,true);arModal(r.note);arPrevSoon();},
   'ar-q'(el){const q=el.dataset.q,i=UI.ruleQ.indexOf(q);if(i>=0)UI.ruleQ.splice(i,1);else UI.ruleQ.push(q);arRender();const again=document.querySelector(`#ar-qual [data-q="${q}"]`);if(again)again.focus();arPrevSoon();},
   'ar-eqf'(el){const sec=el.dataset.sec,o=el.dataset.opt,arr=UI.ruleEq[sec],i=arr.indexOf(o);if(i>=0)arr.splice(i,1);else arr.push(o);arRender();const again=document.querySelector(`#ar-body [data-sec="${sec}"][data-opt="${CSS.escape(o)}"]`);if(again)again.focus();arPrevSoon();},
   'ar-eqf-x'(el){const arr=UI.ruleEq[el.dataset.sec],i=arr.indexOf(el.dataset.opt);if(i>=0)arr.splice(i,1);arRender();arPrevSoon();},
-  async 'ar-save'(){if(Number.isNaN(arRmin())){setErr('E_AUC_RMIN');return;}if(arLvBad()){setErr('E_AUC_LV');return;}const f=arF();if(!f.quals){setErr('ar_need_qual');return;}const ok=await act(()=>api('hv_admin_auc_rule_add',{p_f:f,p_note:val('ar-note')}),t('ar_saved'));if(ok)closeModal();},
-  'ar-del'(el){const r=(A.adAuc&&A.adAuc.rules||[]).find(x=>x.id===N(el.dataset.id));openModal(t('ar_del'),`<p style="margin:0 0 6px">${r?ruleText(r.f):''}</p><p style="margin:0">${t('ar_del_q')}</p>${okCancel('ar-del-go',`data-id="${el.dataset.id}"`,t('ar_del'),'danger')}`);},
+  async 'ar-save'(){if(Number.isNaN(arRmin())){setErr('E_AUC_RMIN');return;}if(arLvBad()){setErr('E_AUC_LV');return;}const f=arF();if(!f.quals){setErr('ar_need_qual');return;}const id=UI.ruleEdit;const ok=await act(()=>id?api('hv_admin_auc_rule_edit',{p_id:id,p_f:f,p_note:val('ar-note')}):api('hv_admin_auc_rule_add',{p_f:f,p_note:val('ar-note')}),t(id?'ar_updated':'ar_saved'));if(ok){UI.ruleEdit=null;closeModal();}},
+  'ar-del'(el){const r=(A.adAuc&&A.adAuc.rules||[]).find(x=>x.id===N(el.dataset.id));openModal(t('ar_del'),`<div style="margin:0 0 8px">${r?rulePuzzle(r.f,''):''}</div><p style="margin:0">${t('ar_del_q')}</p>${okCancel('ar-del-go',`data-id="${el.dataset.id}"`,t('ar_del'),'danger')}`);},
   async 'ar-del-go'(el){const ok=await act(()=>api('hv_admin_auc_rule_del',{p_id:N(el.dataset.id)}),t('ar_deleted'));if(ok)closeModal();},
   'al-bid-x'(el){openModal(t('al_cancel_bid'),`<p style="margin:0">${t('al_cancel_bid_q',{who:el.dataset.who,p:fmtPrice(N(el.dataset.p))})}</p>${okCancel('al-bid-x-go',`data-id="${el.dataset.id}"`,t('al_cancel_bid'),'danger')}`);},
   async 'al-bid-x-go'(el){const ok=await act(()=>api('hv_admin_auc_bid_cancel',{p_bid:N(el.dataset.id)}),t('toast_done'));if(ok)closeModal();},
