@@ -2914,7 +2914,7 @@ async function loadViewData(){
     case 'mine':if(A.me){[A.mine,A.blocks,A.favs]=await Promise.all([api('hv_mine'),api('hv_blocks'),api('hv_favs')]);}else{A.mine=null;A.blocks=null;A.favs=null;}break;
     case 'inbox':A.inbox=A.me?await api('hv_inbox'):null;break;
     case 'admin':if(isAdmin()){[A.admin,A.adAuc,A.ann]=await Promise.all([api('hv_admin_data'),api('hv_admin_auctions'),api('hv_announcements')]);annAt=Date.now();aucSync(A.adAuc.now);}else{A.admin=null;A.adAuc=null;}break;
-    case 'auction':await loadAuc();break;
+    case 'auction':await loadAuc();A.aucPick=null;if(UI.aucTab==='mine')await loadAucPick();break;
     case 'sell':
       A.drafts=A.me?await api('hv_drafts'):null;
       if(A.drafts&&UI.dselBack){const b=UI.dselBack;UI.dselBack=null;UI.dq={qual:'',type:'',q:''};UI.dsel=new Set(A.drafts.filter(d=>b.has(d.listing_id)).map(d=>d.id));}
@@ -4172,6 +4172,8 @@ const N=x=>Number(x);
 let aucOff=0;                                   // server clock minus this device's clock (ms)
 const anow=()=>Date.now()+aucOff;
 function aucSync(now){if(now)aucOff=ts(now)-Date.now();}
+/* my drafts and listings that could go up, for "My auctions" (checked against every rule, so not part of the 20-second refresh) */
+async function loadAucPick(){A.aucPick=A.me?await rpc('hv_auc_pick',{p_token:P.token}):null;}
 async function loadAuc(){const prev=A.auc;A.auc=await rpc('hv_auctions',{p_token:P.token||null});aucSync(A.auc.now);aucOutbidCheck(prev,A.auc);setTitle();}
 /* lots I bid on this week: still running and someone's maximum is above mine */
 const myBidLots=D=>A.me&&D?D.lots.filter(l=>l.my_max&&!l.mine):[];
@@ -4388,11 +4390,13 @@ function aucMineHTML(){
   else if(D.banned)h+='';
   else if(!D.rules.length)h+=`<div class="notice" style="margin-top:0">${t('auc_rules_none')}</div>`;
   else{
-    const ok=D.drafts.filter(d=>d.ok),no=D.drafts.filter(d=>!d.ok),full=D.used>=D.max;
+    const K=A.aucPick;
+    if(!K)return h+`<div class="empty">${t('loading')}</div></div>`;
+    const ok=K.drafts.filter(d=>d.ok),no=K.drafts.filter(d=>!d.ok),full=D.used>=D.max;
     h+=`<p class="muted small" style="margin:0 0 6px">${t('auc_add_hint')}</p>`;
     h+=ok.length?`<div class="tablewrap"><table><thead><tr><th>${t('col_equip')}</th><th class="num">${t('col_lv')}</th><th>${t('col_attr')}</th><th>${t('col_avg')}</th><th>${t('auc_start_col')}</th><th>${t('col_actions')}</th></tr></thead><tbody>${ok.map(d=>`<tr><td>${nameCell(d)}</td><td class="num">${d.level??'—'}</td><td>${attrCell(d)}</td><td>${avgHTML(d.roll)}</td><td>${d.dup?`<span class="pill bad">${t('E_DUP')}</span>`:`<label class="sr" for="as-${d.id}">${t('auc_start_col')}</label><input id="as-${d.id}" class="sm price-in" data-aucstart="${d.id}" inputmode="decimal" autocomplete="off" placeholder="50k" style="width:96px">`}</td><td class="acts">${d.dup?'':`<button class="btn small primary" data-act="auc-add" data-did="${d.id}" ${full?'disabled':''}>${t('auc_add_btn')}</button>`}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${t('auc_add_none')}</div>`;
     if(no.length)h+=`<details class="auc-no"><summary>${t('auc_not_ok_n',{n:no.length})}</summary><ul class="hist">${no.map(d=>`<li>${qName(d)}</li>`).join('')}</ul></details>`;
-    const mk=D.listings||[],mok=mk.filter(l=>l.ok),mno=mk.filter(l=>!l.ok);
+    const mk=K.listings||[],mok=mk.filter(l=>l.ok),mno=mk.filter(l=>!l.ok);
     h+=`<h3>${t('auc_from_market')}</h3><p class="muted small" style="margin:0 0 6px">${t('auc_from_market_hint')}</p>`;
     h+=mok.length?`<div class="tablewrap"><table><thead><tr><th>${t('col_equip')}</th><th class="num">${t('col_lv')}</th><th>${t('col_attr')}</th><th>${t('col_avg')}</th><th class="num">${t('auc_mk_price')}</th><th>${t('auc_start_col')}</th><th>${t('col_actions')}</th></tr></thead><tbody>${mok.map(l=>`<tr><td>${nameCell(l)}${l.expired?` <span class="pill bad">${t('st_expired')}</span>`:''}${l.offers?` <span class="warn-t small">${t('offers_n',{n:l.offers})}</span>`:''}</td><td class="num">${l.level??'—'}</td><td>${attrCell(l)}</td><td>${avgHTML(l.roll)}</td><td class="num">${priceHTML(l.price)}</td><td><label class="sr" for="am-${l.id}">${t('auc_start_col')}</label><input id="am-${l.id}" class="sm price-in" data-aucmove="${l.id}" inputmode="decimal" autocomplete="off" placeholder="50k" style="width:96px"></td><td class="acts"><button class="btn small primary" data-act="auc-move" data-lid="${l.id}" data-name="${esc(l.name)}" ${full?'disabled':''}>${t('auc_move_btn')}</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${t('auc_market_none')}</div>`;
     if(mno.length)h+=`<details class="auc-no"><summary>${t('auc_market_not_ok_n',{n:mno.length})}</summary><ul class="hist">${mno.map(l=>`<li>${qName(l)}</li>`).join('')}</ul></details>`;
@@ -4601,7 +4605,8 @@ function aucBarHTML(last){
 function renderAucGroups(){const el=$('#auc-groups');if(!el)return;const last=UI.aucTab==='last';el.innerHTML=aucGroupsHTML(last);const bar=$('#auc-bar-chips');}
 
 const AUC_H={
-  'auc-tab'(el){UI.aucTab=el.dataset.v;renderMain();aucSchedule();},
+  async 'auc-tab'(el){UI.aucTab=el.dataset.v;renderMain();aucSchedule();
+    if(UI.aucTab==='mine'&&A.me&&!A.aucPick){try{await loadAucPick();}catch(e){handleErr(e);}if(UI.aucTab==='mine')renderMain();}},
   'auc-cat'(el){const c=el.dataset.c,o=aucOpenSet(),i=o.indexOf(c);if(i>=0)o.splice(i,1);else o.push(c);savePrefs();renderAucGroups();},
   'auc-cat-all'(el){P.aucOpen=el.dataset.on==='1'?[...CATS,'other']:[];savePrefs();renderAucGroups();},
   'auc-f'(el){if(el.dataset.last==='1')UI.aucLastF=el.dataset.v;else UI.aucF=el.dataset.v;document.querySelectorAll('[data-act="auc-f"]').forEach(b=>b.classList.toggle('on',b===el));renderAucGroups();},
