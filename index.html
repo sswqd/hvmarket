@@ -528,6 +528,16 @@ html:lang(zh-Hans){--font-body: Verdana, "Microsoft YaHei", "PingFang SC", "Noto
 tr.tgrp th{background:var(--info-bg);text-align:left;font-size:13px;padding:6px 10px;border-top:1px solid var(--line)}
 tr.tgrp th small{font-weight:400;color:var(--muted);font-size:11px}
 tr.tgrp:first-child th{border-top:0}
+.hist-hint{margin:0 0 10px}
+.hist-ed .acat-n small{display:inline-block;margin-left:8px;font-weight:400}
+.hist-ed.open .acat-h .pill.ot{background:var(--accent-ink);color:var(--accent)}
+.hist-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px;margin:14px 4px 6px;font-size:15px}
+.hist-h:first-child{margin-top:10px}
+.hist-h small{font-weight:400;font-size:12px}
+.hist-none{padding:4px 6px 8px}
+.hist-t td .pill.cancelled{margin-left:4px}
+.hist-t .hist-m{display:none}
+@media (max-width:640px){.hist-t th:nth-child(n+2):nth-child(-n+5),.hist-t td:nth-child(n+2):nth-child(-n+5){display:none}.hist-t .hist-m{display:block;margin-top:3px}.hist-t td:first-child{white-space:normal}.hist-t td.num,.hist-t td.num .sub{white-space:nowrap}.hist-ed .acat-n small{display:block;margin-left:0}.hist-ed .acat-x{margin-left:auto}}
 @media (max-width:600px){.acat-h{flex-wrap:wrap;gap:4px 8px}.acat-s{flex-basis:100%;order:3}.auc-bar #auc-q{min-width:0;width:100%;max-width:none}}
 </style>
 </head>
@@ -1081,7 +1091,7 @@ const T={zh:{
  log_ann_save:"發佈／修改公告：{t}",
  log_ann_del:"刪除公告：{t}",
  auc_from_market:"上拍：從上架中的商品移過來",
- auc_from_market_hint:"這裡列出你在市場上架中（含已過期）、品質在對名清單內的主世界裝備。移到拍賣後會自動從市場下架，追蹤這件的人會收到下架通知；之後撤下或流標的話，裝備會回到未上架區。",
+ auc_from_market_hint:"這裡列出你在市場上架中（含已過期）、品質在對名清單內的主世界裝備。移到拍賣後會自動從市場下架，追蹤這件的人會收到下架通知；之後撤下或流拍的話，裝備會回到未上架區。",
  auc_market_none:"上架中沒有符合拍賣對名的裝備。",
  auc_market_not_ok_n:"另有 {n} 件上架中的裝備不符合拍賣對名清單（名稱或 ROLL 不符）",
  auc_mk_price:"市場售價",
@@ -1105,7 +1115,7 @@ const T={zh:{
  auc_f_fav:"我的最愛",
  auc_f_soon:"1 小時內結束",
  auc_f_sold:"成交",
- auc_f_unsold:"流標",
+ auc_f_unsold:"流拍",
  auc_open_all:"全部展開",
  auc_close_all:"全部收合",
  auc_cat_n:"{n} 件",
@@ -1129,6 +1139,22 @@ const T={zh:{
  auc_tab_lots:"本週拍品",
  auc_tab_mine:"我的拍賣",
  auc_tab_last:"上週結果",
+ auc_tab_hist:"歷屆紀錄",
+ hist_no:"第 {n} 屆",
+ hist_unsold_n:"流拍 {n} 件",
+ hist_cancel_n:"取消 {n} 件",
+ hist_total:"成交總額 {p}",
+ hist_ot:"加長賽到 {t}",
+ hist_sec_sold:"成交",
+ hist_sec_unsold:"流拍",
+ hist_sec_unsold_s:"沒有人出價，裝備已退回賣家；價格為起標價",
+ hist_sec_cancel:"已取消",
+ hist_sec_cancel_s:"被管理員取消的拍品",
+ hist_col_start:"起標價",
+ hist_cancel_tag:"取消",
+ hist_sold_none:"這屆沒有成交的拍品。",
+ hist_none:"還沒有結束的拍賣。第一屆結束後，結果會列在這裡。",
+ hist_hint:"每屆一個區塊，點開看所有成交價和流拍的裝備；點裝備可以看出價紀錄。得標者只顯示部分名字。",
  auc_tab_rules:"規則與對名",
  auc_col_price:"目前價格",
  auc_col_left:"剩餘時間",
@@ -1166,7 +1192,7 @@ const T={zh:{
  auc_me:"你",
  auc_st_won:"你得標",
  auc_st_ended:"已結標",
- auc_st_unsold:"流標",
+ auc_st_unsold:"流拍",
  auc_st_preview:"預展",
  auc_st_leading:"領先",
  auc_st_outbid:"被超標",
@@ -1187,7 +1213,7 @@ const T={zh:{
  auc_won_you:"你以 {p} C 得標！請等賣家 {name} 用 MoogleMail 以 CoD 寄給你，收到後付款完成交易（3 天內）。",
  auc_sold_you:"你的拍品由 {name} 以 {p} C 得標，已變成交易中。請在 3 天內用 MoogleMail 以 CoD 寄給 {name}。",
  auc_ended_win:"已結標：{name} 以 {p} C 得標。",
- auc_ended_none:"流標：沒有人出價，已退回賣家。",
+ auc_ended_none:"流拍：沒有人出價，已退回賣家。",
  auc_cancelled_note:"已被管理員取消：{note}",
  auc_your_lot:"這是你的拍品。",
  auc_you_lead:"你目前領先。你的代理上限是 {max} C，別人出價時系統會自動幫你往上加。",
@@ -1927,6 +1953,22 @@ hans:{
  auc_tab_lots:"本周拍品",
  auc_tab_mine:"我的拍卖",
  auc_tab_last:"上周结果",
+ auc_tab_hist:"历届纪录",
+ hist_no:"第 {n} 届",
+ hist_unsold_n:"流拍 {n} 件",
+ hist_cancel_n:"取消 {n} 件",
+ hist_total:"成交总额 {p}",
+ hist_ot:"加时赛到 {t}",
+ hist_sec_sold:"成交",
+ hist_sec_unsold:"流拍",
+ hist_sec_unsold_s:"没有人出价，装备已退回卖家；价格为起拍价",
+ hist_sec_cancel:"已取消",
+ hist_sec_cancel_s:"被管理员取消的拍品",
+ hist_col_start:"起拍价",
+ hist_cancel_tag:"取消",
+ hist_sold_none:"这届没有成交的拍品。",
+ hist_none:"还没有结束的拍卖。第一届结束后，结果会列在这里。",
+ hist_hint:"每届一个区块，点开看所有成交价和流拍的装备；点装备可以看出价记录。得标者只显示部分名字。",
  auc_tab_rules:"规则与对名",
  auc_col_price:"目前价格",
  auc_col_left:"剩余时间",
@@ -2751,6 +2793,22 @@ en:{
  auc_tab_lots:"This week",
  auc_tab_mine:"My auctions",
  auc_tab_last:"Last week",
+ auc_tab_hist:"History",
+ hist_no:"Auction #{n}",
+ hist_unsold_n:"{n} unsold",
+ hist_cancel_n:"{n} cancelled",
+ hist_total:"total {p}",
+ hist_ot:"overtime until {t}",
+ hist_sec_sold:"Sold",
+ hist_sec_unsold:"Unsold",
+ hist_sec_unsold_s:"No bids; the item went back to the seller. Prices shown are starting prices.",
+ hist_sec_cancel:"Cancelled",
+ hist_sec_cancel_s:"Lots cancelled by the admin",
+ hist_col_start:"Starting price",
+ hist_cancel_tag:"Cancelled",
+ hist_sold_none:"Nothing sold in this auction.",
+ hist_none:"No auction has finished yet. Results appear here after the first one ends.",
+ hist_hint:"One block per auction. Open one to see every final price and the unsold items; click an item for its bid history. Winners' names are partly hidden.",
  auc_tab_rules:"Rules & names",
  auc_col_price:"Current price",
  auc_col_left:"Time left",
@@ -3052,7 +3110,7 @@ const MK_SORTS=['new','price_asc','price_desc','avg','lv'];
 const mkSort=()=>MK_SORTS.includes(P.sort)?P.sort:'price_desc';
 const mfSortPref=()=>['new','price_desc','price_asc','avg','lv','buyer'].includes(P.mfSort)?P.mfSort:'';
 function defaultFilters(){return {q:'',qual:'',lvMin:'',lvMax:'',pMin:'',pMax:'',rMin:'',rMax:'',attrs:[],sort:mkSort(),seller:'',eq:{cat:[],type:[],slot:[],pre:[],suf:[]}};}
-const UI={aucF:'all',aucQ:'',aucQt:null,aucLastF:'all',ruleLv:{min:'',max:''},ruleQ:['Legendary'],ruleR:'',annOpen:false,annShown:null,aucTab:'lots',lotId:null,bidConfirm:null,ruleEq:null,ruleEdit:null,ruleCopy:false,bugTab:'new',bugF:'open',bugKeep:null,view:'market',tab:'available',page:1,eqOpen:false,filters:defaultFilters(),mineTab:'selling',mineStatus:'all',adminTab:'reports',repStatus:'open',
+const UI={aucF:'all',aucQ:'',aucQt:null,aucLastF:'all',histOpen:null,ruleLv:{min:'',max:''},ruleQ:['Legendary'],ruleR:'',annOpen:false,annShown:null,aucTab:'lots',lotId:null,bidConfirm:null,ruleEq:null,ruleEdit:null,ruleCopy:false,bugTab:'new',bugF:'open',bugKeep:null,view:'market',tab:'available',page:1,eqOpen:false,filters:defaultFilters(),mineTab:'selling',mineStatus:'all',adminTab:'reports',repStatus:'open',
   sellText:'',sellBad:[],importMsg:'',importWarn:null,dsel:new Set(),notifOpen:false,detailId:null,buyConfirm:null,forcePw:false,busy:false};
 UI.msel=new Map();UI.ssel=new Set();UI.dselBack=null;UI.pageItems=[];UI.mf={q:'',qual:'',type:'',world:'',sort:''};UI.dq={qual:'',type:'',q:''};
 
@@ -3111,7 +3169,7 @@ async function loadViewData(){
     case 'mine':if(A.me){[A.mine,A.blocks,A.favs]=await Promise.all([api('hv_mine'),api('hv_blocks'),api('hv_favs')]);}else{A.mine=null;A.blocks=null;A.favs=null;}break;
     case 'inbox':A.inbox=A.me?await api('hv_inbox'):null;break;
     case 'admin':if(isAdmin()){[A.admin,A.adAuc,A.ann,A.bugs]=await Promise.all([api('hv_admin_data'),api('hv_admin_auctions'),api('hv_announcements'),api('hv_admin_bugs')]);annAt=Date.now();aucSync(A.adAuc.now);}else{A.admin=null;A.adAuc=null;A.bugs=null;}break;
-    case 'auction':await loadAuc();A.aucPick=null;if(UI.aucTab==='mine')await loadAucPick();break;
+    case 'auction':await loadAuc();A.aucPick=null;if(UI.aucTab==='mine')await loadAucPick();if(UI.aucTab==='hist')await loadAucHist();break;
     case 'sell':
       A.drafts=A.me?await api('hv_drafts'):null;
       if(A.drafts&&UI.dselBack){const b=UI.dselBack;UI.dselBack=null;UI.dq={qual:'',type:'',q:''};UI.dsel=new Set(A.drafts.filter(d=>b.has(d.listing_id)).map(d=>d.id));}
@@ -3541,7 +3599,7 @@ let mkSeq=0,mkTimer=null;
 /* only the newest request may update the page, so a slow answer never overwrites a newer one */
 /* pages of results seen in the last minute (tab, page, filters) are reused instead of asked for again */
 const mkCache=new Map();
-function clearCaches(){for(const k in viewAt)delete viewAt[k];mkCache.clear();}
+function clearCaches(){for(const k in viewAt)delete viewAt[k];mkCache.clear();A.aucHist=null;A.aucWeeks={};}
 async function loadMarket(){
   const seq=++mkSeq,args=searchArgs(),key=JSON.stringify(args),hit=mkCache.get(key);
   let d;
@@ -4448,11 +4506,11 @@ function viewAuction(){
   const D=A.auc;if(!D)return head+LOADING();
   const mineN=(D.mine||[]).filter(l=>l.week===D.week.week).length;
   const bidN=myBidLots(D).length,ob=aucOutbidN();
-  const tabs=[['lots','auc_tab_lots',D.lots.length],['bids','auc_tab_bids',A.me?bidN:null,ob],['mine','auc_tab_mine',A.me?mineN:null],['last','auc_tab_last',D.last.length],['rules','auc_tab_rules',null]];
+  const tabs=[['lots','auc_tab_lots',D.lots.length],['bids','auc_tab_bids',A.me?bidN:null,ob],['mine','auc_tab_mine',A.me?mineN:null],['hist','auc_tab_hist',A.aucHist?A.aucHist.length:null],['rules','auc_tab_rules',null]];
   const note=ob&&UI.aucTab!=='bids'?`<div class="notice bad auc-ob">${t('auc_outbid_note',{n:ob})} <button class="btn small" data-act="auc-tab" data-v="bids">${t('auc_outbid_go')}</button></div>`:'';
   return head+aucBanner(D)+note+`<div class="tabs">${tabs.map(([v,k,n,hot])=>`<button class="tab ${UI.aucTab===v?'on':''}" data-act="auc-tab" data-v="${v}">${t(k)}${n!=null?` <span class="cnt">${n}</span>`:''}${hot?` <span class="cnt hot" title="${esc(t('auc_outbid_note',{n:hot}))}">${hot}</span>`:''}</button>`).join('')}</div><div class="panel" id="auc-body">${aucBodyHTML()}</div>`;
 }
-function aucBodyHTML(){switch(UI.aucTab){case 'bids':return aucBidsHTML();case 'mine':return aucMineHTML();case 'last':return aucLastHTML();case 'rules':return aucRulesHTML();default:return aucLotsHTML();}}
+function aucBodyHTML(){switch(UI.aucTab){case 'bids':return aucBidsHTML();case 'mine':return aucMineHTML();case 'hist':return aucHistHTML();case 'rules':return aucRulesHTML();default:return aucLotsHTML();}}
 function aucStar(l,big){
   if(!A.me||l.mine||l.status!=='listed')return '';
   const k=l.fav?'fav_remove':'fav_add';
@@ -4482,11 +4540,76 @@ function aucLotsHTML(){
   return `<div class="pad auc-grouped">${aucBarHTML(false)}<div id="auc-groups">${aucGroupsHTML(false)}</div></div>`;
   return `<div class="tablewrap"><table><thead><tr><th>${t('col_equip')}</th><th class="num">${t('col_lv')}</th><th>${t('col_attr')}</th><th>${t('col_avg')}</th><th>${t('col_seller')}</th><th class="num">${t('auc_col_price')}</th><th>${t('auc_col_left')}</th><th>${t('col_status')}</th></tr></thead><tbody>${L.map(l=>`<tr class="row" data-act="auc-open" data-aid="${l.id}"><td>${nameCell(l)}</td><td class="num">${l.level??'—'}</td><td>${attrCell(l)}</td><td>${avgHTML(l.roll)}</td><td>${esc(l.seller)}</td><td class="num">${lotPriceCell(l)}</td><td class="small">${lotLeftCell(l)}</td><td><span class="rowact">${lotMe(l)}${aucStar(l)}</span></td></tr>`).join('')}</tbody></table></div>`;
 }
-function aucLastHTML(){
-  const L=A.auc.last;
-  if(!L.length)return `<div class="empty">${t('auc_last_none')}</div>`;
-  return `<div class="pad auc-grouped">${aucBarHTML(true)}<div id="auc-groups">${aucGroupsHTML(true)}</div></div>`;
-  return `<div class="tablewrap"><table><thead><tr><th>${t('col_equip')}</th><th class="num">${t('col_lv')}</th><th>${t('col_attr')}</th><th>${t('col_avg')}</th><th>${t('col_seller')}</th><th class="num">${t('auc_col_final')}</th><th>${t('auc_col_winner')}</th></tr></thead><tbody>${L.map(l=>`<tr class="row" data-act="auc-open" data-aid="${l.id}"><td>${nameCell(l)}</td><td class="num">${l.level??'—'}</td><td>${attrCell(l)}</td><td>${avgHTML(l.roll)}</td><td>${esc(l.seller)}</td><td class="num">${lotPriceCell(l)}</td><td>${l.status==='ended'?esc(l.leader||'')+(l.leading?` <span class="tag">${t('auc_me')}</span>`:''):'—'}</td></tr>`).join('')}</tbody></table></div>`;
+/* ---- auction history: one block per finished auction, newest first; a block's lots load when it is opened ---- */
+async function loadAucHist(){
+  const H=await rpc('hv_auc_history',{p_token:P.token||null});
+  A.aucHist=H;A.aucHistAt=Date.now();if(!A.aucWeeks)A.aucWeeks={};
+  if(!UI.histOpen)UI.histOpen=new Set(H.length?[H[0].week]:[]);   /* the newest auction starts open */
+  const o=UI.histOpen;
+  await Promise.all([...o].filter(w=>!A.aucWeeks[w]&&H.some(e=>e.week===w)).map(loadAucWeek));
+}
+async function loadAucWeek(w){A.aucWeeks[w]=await rpc('hv_auc_week_lots',{p_token:P.token||null,p_week:w});}
+function histOpenSet(){if(!UI.histOpen)UI.histOpen=new Set();return UI.histOpen;}
+function renderHist(){const el=$('#auc-body');if(el&&UI.view==='auction'&&UI.aucTab==='hist')el.innerHTML=aucHistHTML();}
+/* bidding days of a week (the week is the Sunday date, Taiwan): Saturday – Sunday */
+function histDates(week){
+  const [y,m,d]=String(week).split('-').map(Number),sun=Date.UTC(y,m-1,d),sat=sun-864e5;
+  const p=ms=>{const x=new Date(ms);return [x.getUTCFullYear(),String(x.getUTCMonth()+1).padStart(2,'0'),String(x.getUTCDate()).padStart(2,'0')];};
+  if(isZh()){const a=p(sat),b=p(sun);return `${a.join('/')}（六）～${a[0]===b[0]?b.slice(1).join('/'):b.join('/')}（日）`;}
+  const f=(ms,o)=>{try{return new Intl.DateTimeFormat('en-US',Object.assign({timeZone:'UTC',weekday:'short',month:'short',day:'numeric'},o)).format(ms);}catch(e){return p(ms).join('-');}};
+  return f(sat,{})+' – '+f(sun,{year:'numeric'});
+}
+/* hh:mm on this device, plus the Taiwan time when the device is in another time zone */
+function hmText(x){
+  const ms=ts(x),o={hour:'2-digit',minute:'2-digit',hour12:false};
+  let s;try{s=new Intl.DateTimeFormat(htmlLang(),o).format(ms);}catch(e){s=new Date(ms).toTimeString().slice(0,5);}
+  if(new Date(ms).getTimezoneOffset()!==-480){try{s+=' '+t('auc_tw',{t:new Intl.DateTimeFormat(htmlLang(),Object.assign({timeZone:'Asia/Taipei'},o)).format(ms)});}catch(e){}}
+  return s;
+}
+const HIST_IC='<svg class="cat-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 14h4v4H7z" fill="currentColor"/></svg>';
+function aucHistHTML(){
+  const H=A.aucHist;
+  if(!H)return `<div class="empty">${t('loading')}</div>`;
+  if(!H.length)return `<div class="empty">${t('hist_none')}</div>`;
+  const o=histOpenSet();
+  return `<div class="pad auc-grouped hist"><p class="muted small hist-hint">${t('hist_hint')}</p>${H.map(e=>histEdHTML(e,o.has(e.week))).join('')}</div>`;
+}
+function histEdHTML(e,isOpen){
+  const sum=[t('auc_cat_sold',{n:e.sold}),e.unsold?t('hist_unsold_n',{n:e.unsold}):'',e.cancelled?t('hist_cancel_n',{n:e.cancelled}):'',
+             e.total?t('hist_total',{p:fmtPrice(e.total)}):'',e.top?t('auc_cat_top',{p:fmtPrice(e.top)}):''].filter(Boolean).join(' · ');
+  const ot=e.last_end&&e.sched_end&&ts(e.last_end)>ts(e.sched_end)+1000?` <span class="pill ot">${t('hist_ot',{t:hmText(e.last_end)})}</span>`:'';
+  let h=`<section class="acat hist-ed ${isOpen?'open':''}" data-w="${esc(e.week)}"><button type="button" class="acat-h" data-act="auc-hist" data-w="${esc(e.week)}" aria-expanded="${!!isOpen}">${HIST_IC}<span class="acat-n">${t('hist_no',{n:e.no})}<small>${histDates(e.week)}</small></span><span class="acat-s">${sum}${ot}</span><span class="acat-x" aria-hidden="true">${isOpen?'▾':'▸'}</span></button>`;
+  if(isOpen)h+=`<div class="acat-b">${histBodyHTML(e)}</div>`;
+  return h+'</section>';
+}
+/* category order, then type order, then suffix / quality / name (as in This week) */
+function histSort(L){
+  const ci=l=>{const i=CATS.indexOf(lotCat(l));return i<0?99:i;},ti=l=>{const ty=lotType(l),i=ty?EQ_TYPES.findIndex(x=>x.key===ty.key):-1;return i<0?999:i;};
+  return L.slice().sort((a,b)=>ci(a)-ci(b)||ti(a)-ti(b)||lotSortKey(a).localeCompare(lotSortKey(b)));
+}
+function histTable(L,kind){
+  const cols=kind==='sold'?7:6;let cur=null,h='';
+  histSort(L).forEach(l=>{
+    const c=lotCat(l);
+    if(c!==cur){cur=c;const n=L.filter(x=>lotCat(x)===c).length;h+=`<tr class="tgrp"><th colspan="${cols}">${c?esc(catLabel(c))+(isZh()?` <small>${esc(c)}</small>`:''):t('auc_cat_other')} <span class="muted small">${t('auc_cat_n',{n})}</span></th></tr>`;}
+    const me=l.mine?` <span class="tag">${t('auc_me')}</span>`:'';
+    const m=`<div class="hist-m muted small">Lv ${l.level??'—'} · ROLL ${l.roll!=null?Number(l.roll).toFixed(1)+'%':'—'} · ${esc(l.seller)}${me}</div>`;   /* phones: these columns are hidden */
+    h+=`<tr class="row" data-act="auc-open" data-aid="${l.id}"><td>${nameCell(l)}${kind==='cancel'?` <span class="pill cancelled">${t('hist_cancel_tag')}</span>`:''}${m}</td><td class="num">${l.level??'—'}</td><td>${attrCell(l)}</td><td>${avgHTML(l.roll)}</td><td>${esc(l.seller)}${me}</td>`+
+       (kind==='sold'?`<td class="num">${priceHTML(l.price)}<div class="sub">${t('auc_bids_n',{n:l.bid_n})}</div></td><td>${esc(l.leader||'')}${l.leading?` <span class="tag">${t('auc_me')}</span>`:''}</td>`
+                     :`<td class="num">${priceHTML(l.start_price)}</td>`)+'</tr>';
+  });
+  const head=`<thead><tr><th>${t('col_equip')}</th><th class="num">${t('col_lv')}</th><th>${t('col_attr')}</th><th>${t('col_avg')}</th><th>${t('col_seller')}</th><th class="num">${t(kind==='sold'?'auc_col_final':'hist_col_start')}</th>${kind==='sold'?`<th>${t('auc_col_winner')}</th>`:''}</tr></thead>`;
+  return `<div class="tablewrap"><table class="hist-t">${head}<tbody>${h}</tbody></table></div>`;
+}
+function histBodyHTML(e){
+  const L=A.aucWeeks&&A.aucWeeks[e.week];
+  if(!L)return `<div class="empty">${t('loading')}</div>`;
+  const sold=L.filter(l=>l.status==='ended'),uns=L.filter(l=>l.status==='unsold'),can=L.filter(l=>l.status==='cancelled');
+  const sec=(k,n,sub)=>`<h3 class="hist-h hist-${k}">${t('hist_sec_'+k)} <span class="cnt">${n}</span>${sub?`<small class="muted">${t(sub)}</small>`:''}</h3>`;
+  let h=sec('sold',sold.length)+(sold.length?histTable(sold,'sold'):`<div class="muted small hist-none">${t('hist_sold_none')}</div>`);
+  if(uns.length)h+=sec('unsold',uns.length,'hist_sec_unsold_s')+histTable(uns,'unsold');
+  if(can.length)h+=sec('cancel',can.length,'hist_sec_cancel_s')+histTable(can,'cancel');
+  return h;
 }
 const RULE_SEC=[['cats','cat'],['types','type'],['slots','slot'],['pres','pre'],['sufs','suf']];
 const AUC_QUALS=['Peerless','Legendary','Magnificent','Exquisite','Superior'];
@@ -4804,7 +4927,12 @@ function renderAucGroups(){const el=$('#auc-groups');if(!el)return;const last=UI
 
 const AUC_H={
   async 'auc-tab'(el){UI.aucTab=el.dataset.v;renderMain();aucSchedule();
-    if(UI.aucTab==='mine'&&A.me&&!A.aucPick){try{await loadAucPick();}catch(e){handleErr(e);}if(UI.aucTab==='mine')renderMain();}},
+    if(UI.aucTab==='mine'&&A.me&&!A.aucPick){try{await loadAucPick();}catch(e){handleErr(e);}if(UI.aucTab==='mine')renderMain();}
+    if(UI.aucTab==='hist'&&(!A.aucHist||Date.now()-(A.aucHistAt||0)>60000)){try{await loadAucHist();}catch(e){handleErr(e);}if(UI.aucTab==='hist')renderMain();}},
+  async 'auc-hist'(el){
+    const w=el.dataset.w,o=histOpenSet();if(o.has(w))o.delete(w);else o.add(w);renderHist();
+    if(o.has(w)&&!A.aucWeeks[w]){try{await loadAucWeek(w);}catch(e){o.delete(w);handleErr(e);}renderHist();}
+  },
   'auc-cat'(el){const c=el.dataset.c,o=aucOpenSet(),i=o.indexOf(c);if(i>=0)o.splice(i,1);else o.push(c);savePrefs();renderAucGroups();},
   'auc-cat-all'(el){P.aucOpen=el.dataset.on==='1'?[...CATS,'other']:[];savePrefs();renderAucGroups();},
   'auc-f'(el){if(el.dataset.last==='1')UI.aucLastF=el.dataset.v;else UI.aucF=el.dataset.v;document.querySelectorAll('[data-act="auc-f"]').forEach(b=>b.classList.toggle('on',b===el));renderAucGroups();},
